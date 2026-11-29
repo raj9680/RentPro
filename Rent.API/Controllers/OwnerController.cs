@@ -69,5 +69,33 @@ namespace Rent.API.Controllers
                 Errors = []
             });
         }
+
+
+        [Authorize(Roles = "Owner")]
+        [HttpPost("{id:int}")]
+        public async Task<ActionResult> AddFloor(int id, FloorAddRequest model)
+        {
+            var data = await _ownerService.AddFloorAsync(id, model);
+
+            if(data != null && data.Id > 0)
+            {
+                return Ok(new ApiResponse<FloorHierarchyResponse>
+                {
+                    Success = true,
+                    Data = data,
+                    Message = "Floor added successfully",
+                    Errors = []
+                });
+            }
+
+            return BadRequest(new ApiResponse<FloorHierarchyResponse>
+            {
+                Success = false,
+                Data = new(),
+                Message = "Something went wrong",
+                Errors = []
+            });
+            
+        }
     }
 }

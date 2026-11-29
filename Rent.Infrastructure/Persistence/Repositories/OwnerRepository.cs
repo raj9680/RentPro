@@ -31,6 +31,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
             return (properties, totalRecords);
         }
 
+
         public async Task<Property>? ListPropertiesHierarchyAsync(int id, int page, int pageSize)
         {
             // page = Math.Max(page, 1);
@@ -55,6 +56,45 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 .FirstOrDefaultAsync();
 
             return properties;
+        }
+
+
+        public async Task<int> AddFloorAsync(int propId, Floor request)
+        {
+            bool propertyExists = await _dbContext.Properties.AnyAsync(x => x.Id == propId);
+
+            if (!propertyExists)
+                return 0;
+
+            request.PropId = propId;
+            await _dbContext.Floors.AddAsync(request);
+            await _dbContext.SaveChangesAsync();
+
+            return request.Id;
+        }
+
+
+        public async Task<FloorHierarchyResponse>? ListFloorHierarchyResponse(int propId, int floorId)
+        {
+            var data = await _dbContext.Floors
+                        .Include(fl => fl.Flats)
+                            .ThenInclude(f => f.Rooms)
+                                .ThenInclude(r => r.Beds)
+                        .FirstOrDefaultAsync(x => x.PropId == propId && x.Id == floorId);
+            if (data == null)
+                return new FloorHierarchyResponse();
+
+            return new FloorHierarchyResponse
+            {
+                Id = data.Id,
+                Name = data.Name,
+                Type = "Floor",
+                Capacity = 4,
+                MonthlyRent = 2000,
+                SecurityDeposit = 1500,
+                Status = "Active",
+                Flats = new()
+            };
         }
     }
 }

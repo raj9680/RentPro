@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Rent.API\\Rent.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Rent.UI\\Rent.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

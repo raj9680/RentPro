@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Rent.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43dccd3cdc5086cebf7b23657e3e0b0fa1f4e581")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68fcf6fb39860225f865be94bc2f7bb4350d24a8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Rent.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Rent.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

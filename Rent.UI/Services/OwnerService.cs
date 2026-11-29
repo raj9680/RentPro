@@ -1,6 +1,7 @@
 ﻿using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services.Api;
 using System.Net;
+using System.Text;
 using System.Text.Json;
 
 namespace Rent.UI.Services
@@ -141,6 +142,71 @@ namespace Rent.UI.Services
             if (!result.Success && result.Message == null)
             {
                 result.Message = "Could not load the property. Please try again.";
+            }
+
+            return result;
+        }
+
+        public async Task<ApiResult<FloorHierarchyResponse>> AddFloorResponseAsync(int propId, FloorAddRequest model)
+        {
+            ApiResult<FloorHierarchyResponse> result = new ApiResult<FloorHierarchyResponse>();
+            HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+            string requestJson = JsonSerializer.Serialize(model, _jsonOptions);
+
+            try
+            {
+                // 3. Prepare Body Data & SEND
+                using (StringContent content = new StringContent(requestJson, Encoding.UTF8, "application/json"))
+
+                using (HttpResponseMessage response = await httpClient.PostAsync($"api/owner/addfloor/{propId}", content))
+                {
+                    // Read the body
+                    string responseJson = await response.Content.ReadAsStringAsync();
+
+                    // Json to DTO
+                    if (!string.IsNullOrWhiteSpace(responseJson))
+                    {
+                        try
+                        {
+                            ApiResponse<FloorHierarchyResponse>? body = JsonSerializer.Deserialize<ApiResponse<FloorHierarchyResponse>>(responseJson, _jsonOptions);
+
+                            if(body != null)
+                            {
+                                result.Data = body.Data;
+                                result.Message = body.Message;
+                                result.Errors = body.Errors;
+                            }
+                        }
+                        catch (JsonException)  // not the valid json response
+                        {
+                            result.Success = false;
+                        }
+                    }
+                }
+            } catch(HttpRequestException)
+            {
+                result.StatusCode = HttpStatusCode.ServiceUnavailable;
+                result.Success = false;
+                result.Message = "The service is not available currently";
+                return result;
+            }
+            catch (TaskCanceledException)
+            {
+                result.StatusCode = HttpStatusCode.GatewayTimeout;
+                result.Success = false;
+                result.Message = "The service took too long to respond. Please try again.";
+                return result;
+            }
+
+            // A success must contain null data; a failure must have a message
+            if (result.Success && result.Data == null)
+            {
+                result.Success = false;
+            }
+            if (!result.Success && result.Message == null)
+            {
+                result.Message = "Login failed. Please try again.";
             }
 
             return result;

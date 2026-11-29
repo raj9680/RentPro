@@ -7,7 +7,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Residential apartment property with 2 and 3 BHK units."
+    "Description": "Residential apartment property with 2 and 3 BHK units.",
+    "OwnerId": 100002
   },
   {
     "Id": 600002,
@@ -17,7 +18,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Multi-storey residential building with modern amenities."
+    "Description": "Multi-storey residential building with modern amenities.",
+    "OwnerId": 100002
   },
   {
     "Id": 600003,
@@ -27,7 +29,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Independent residential property with family-sized flats."
+    "Description": "Independent residential property with family-sized flats.",
+    "OwnerId": 100002
   },
   {
     "Id": 600004,
@@ -37,7 +40,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Gated residential community with apartments and parking."
+    "Description": "Gated residential community with apartments and parking.",
+    "OwnerId": 100002
   },
   {
     "Id": 600005,
@@ -47,7 +51,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Residential property with compact and spacious housing options."
+    "Description": "Residential property with compact and spacious housing options.",
+    "OwnerId": 100002
   },
   {
     "Id": 600006,
@@ -57,7 +62,8 @@
     "City": "Gurugram",
     "State": "Haryana",
     "Status": 1,
-    "Description": "Apartment complex with landscaped common areas."
+    "Description": "Apartment complex with landscaped common areas.",
+    "OwnerId": 100002
   },
   {
     "Id": 600007,
@@ -67,7 +73,8 @@
     "City": "Noida",
     "State": "Uttar Pradesh",
     "Status": 1,
-    "Description": "Residential apartment complex near the Noida Expressway."
+    "Description": "Residential apartment complex near the Noida Expressway.",
+    "OwnerId": 100002
   },
   {
     "Id": 600008,
@@ -77,7 +84,8 @@
     "City": "Noida",
     "State": "Uttar Pradesh",
     "Status": 1,
-    "Description": "Modern residential complex with multiple apartment configurations."
+    "Description": "Modern residential complex with multiple apartment configurations.",
+    "OwnerId": 100002
   },
   {
     "Id": 600009,
@@ -87,7 +95,8 @@
     "City": "New Delhi",
     "State": "Delhi",
     "Status": 1,
-    "Description": "Residential property close to local markets and public transport."
+    "Description": "Residential property close to local markets and public transport.",
+    "OwnerId": 100002
   },
   {
     "Id": 600010,
@@ -97,6 +106,7 @@
     "City": "Amritsar",
     "State": "Punjab",
     "Status": 1,
-    "Description": "Residential property in a well-connected urban neighbourhood."
+    "Description": "Residential property in a well-connected urban neighbourhood.",
+    "OwnerId": 100002
   }
 ]

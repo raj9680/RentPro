@@ -16,7 +16,10 @@
       },
       "Rent.Contracts/1.0.0": {
         "runtime": {
-          "Rent.Contracts.dll": {}
+          "Rent.Contracts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }

@@ -47,7 +47,7 @@ namespace Rent.Application.Services
         {
             var user = registerRequest.ToUser();
 
-            user.Role = Role.Renter;
+            user.Role = Role.Owner;
             user.Status = Status.Active;
             user.CreatedAt = DateTime.UtcNow;
 

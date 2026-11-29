@@ -2,6 +2,7 @@
 using Rent.Application.Interfaces.IRepository;
 using Rent.Application.Interfaces.IService;
 using Rent.Contracts.DTOs.Owner;
+using Rent.Domain.Entities;
 
 namespace Rent.Application.Services
 {
@@ -12,6 +13,7 @@ namespace Rent.Application.Services
         {
             _ownerRepository = ownerRepository;
         }
+
 
         public async Task<PropertySummaryResponse> ListProperties(string propType, int page, int pageSize, int id)
         {
@@ -97,6 +99,22 @@ namespace Rent.Application.Services
             #endregion
 
             return result;
+        }
+
+
+        public async Task<FloorHierarchyResponse> AddFloorAsync(int propId, FloorAddRequest model)
+        {
+            Floor data = new Floor
+            {
+                Name = model.Name,
+            };
+
+            int result = await _ownerRepository.AddFloorAsync(propId, data);
+
+            if (result == 0)
+                return new FloorHierarchyResponse();
+
+            return await _ownerRepository.ListFloorHierarchyResponse(propId, result);
         }
     }
 }

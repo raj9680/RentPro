@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services;
 using Rent.UI.Services.Api;
+using Rent.UI.ViewModels;
 
 namespace Rent.UI.Controllers
 {
@@ -44,7 +45,30 @@ namespace Rent.UI.Controllers
                 return RedirectToAction("Properties");
             }
 
-            return View(result.Data);
+            var data = new SinglePropertyViewModel
+            {
+                Property = result.Data,
+                ListFloors = result.Data.Floors,
+                AddFloor = new FloorAddRequest()
+            };
+
+            return View(data);
+        }
+
+
+        [HttpPost]
+        [Authorize(Roles = "Owner")]
+        public async Task<IActionResult> AddFloor(int propId, SinglePropertyViewModel model)
+        {
+            var result = await _ownerService.AddFloorResponseAsync(propId, model.AddFloor);
+
+            if(result != null && result.Data != null && result.Data.Id > 0)
+            {
+                ViewBag.FloorData = result.Data;
+                return new JsonResult(result.Data);
+            }
+
+            return new JsonResult(result);
         }
     }
 }
