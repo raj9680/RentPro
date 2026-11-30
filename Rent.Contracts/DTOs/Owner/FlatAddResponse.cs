@@ -1,6 +1,6 @@
 ﻿namespace Rent.Contracts.DTOs.Owner
 {
-    public class FloorHierarchyResponse
+    public class FlatAddResponse
     {
         public int Id { get; set; }
         public string? Name { get; set; }
@@ -9,6 +9,5 @@
         public int MonthlyRent { get; set; }
         public int SecurityDeposit { get; set; }
         public string? Status { get; set; }
-        public List<FlatResponse>? Flats { get; set; }
     }
 }

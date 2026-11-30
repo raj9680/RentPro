@@ -70,5 +70,15 @@ namespace Rent.UI.Controllers
 
             return new JsonResult(result);
         }
+
+
+        [HttpPost]
+        [Authorize(Roles = "Owner")]
+        public async Task<ActionResult> AddFlat(int floorId, SinglePropertyViewModel model)
+        {
+            var result = await _ownerService.AddFlatAsync(floorId, model.AddFlat);
+
+            return View();
+        }
     }
 }

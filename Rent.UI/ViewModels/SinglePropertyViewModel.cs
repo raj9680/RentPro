@@ -7,5 +7,6 @@ namespace Rent.UI.ViewModels
         public PropertyHierarchyResponse? Property { get; set; }
         public List<FloorResponse>? ListFloors { get; set; }
         public FloorAddRequest? AddFloor { get; set; } = new();
+        public FlatAddRequest? AddFlat { get; set; } = new();
     }
 }

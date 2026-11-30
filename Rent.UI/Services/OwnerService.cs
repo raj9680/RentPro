@@ -147,9 +147,9 @@ namespace Rent.UI.Services
             return result;
         }
 
-        public async Task<ApiResult<FloorHierarchyResponse>> AddFloorResponseAsync(int propId, FloorAddRequest model)
+        public async Task<ApiResult<FloorAddResponse>> AddFloorResponseAsync(int propId, FloorAddRequest model)
         {
-            ApiResult<FloorHierarchyResponse> result = new ApiResult<FloorHierarchyResponse>();
+            ApiResult<FloorAddResponse> result = new ApiResult<FloorAddResponse>();
             HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
 
             string requestJson = JsonSerializer.Serialize(model, _jsonOptions);
@@ -169,7 +169,7 @@ namespace Rent.UI.Services
                     {
                         try
                         {
-                            ApiResponse<FloorHierarchyResponse>? body = JsonSerializer.Deserialize<ApiResponse<FloorHierarchyResponse>>(responseJson, _jsonOptions);
+                            ApiResponse<FloorAddResponse>? body = JsonSerializer.Deserialize<ApiResponse<FloorAddResponse>>(responseJson, _jsonOptions);
 
                             if(body != null)
                             {
@@ -210,6 +210,11 @@ namespace Rent.UI.Services
             }
 
             return result;
+        }
+
+        public async Task<ApiResult<FlatAddResponse>> AddFlatAsync(int floorId, FlatAddRequest model)
+        {
+            return new ApiResult<FlatAddResponse>();
         }
     }
 }

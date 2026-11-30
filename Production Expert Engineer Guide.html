@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Expert Engineer Guide</title>
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --surface-2:#f1f4f8; --border:#dfe5ec;
+  --text:#1d2633; --muted:#5f6b7a; --accent:#1f5fae; --accent-soft:#e7f0fb;
+  --code-bg:#0f1b2d; --code-text:#d8e2ef;
+  --ok:#17803d; --ok-soft:#e5f5eb; --warn:#a15c00; --warn-soft:#fdf1df;
+  --err:#b42318; --err-soft:#fdeceb;
+  --get:#17803d; --post:#1f5fae; --put:#a15c00; --patch:#6b3fb5; --del:#b42318;
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d131c; --surface:#151d29; --surface-2:#1b2533; --border:#2a3647;
+    --text:#e3e9f1; --muted:#9aa7b8; --accent:#6aa8ff; --accent-soft:#1a2b45;
+    --code-bg:#0a1019; --code-text:#d8e2ef;
+    --ok:#4cc27a; --ok-soft:#14301f; --warn:#f0a948; --warn-soft:#33260f;
+    --err:#ff7a6e; --err-soft:#3a1714;
+    --get:#4cc27a; --post:#6aa8ff; --put:#f0a948; --patch:#b58cff; --del:#ff7a6e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d131c; --surface:#151d29; --surface-2:#1b2533; --border:#2a3647;
+  --text:#e3e9f1; --muted:#9aa7b8; --accent:#6aa8ff; --accent-soft:#1a2b45;
+  --code-bg:#0a1019; --code-text:#d8e2ef;
+  --ok:#4cc27a; --ok-soft:#14301f; --warn:#f0a948; --warn-soft:#33260f;
+  --err:#ff7a6e; --err-soft:#3a1714;
+  --get:#4cc27a; --post:#6aa8ff; --put:#f0a948; --patch:#b58cff; --del:#ff7a6e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+code,pre{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px;border-right:1px solid var(--border)}
+nav .brand{font-weight:700;font-size:16px;margin-bottom:4px;line-height:1.3}
+nav .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+nav a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:var(--text);font-size:14px}
+nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+nav .group{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 10px 4px}
+main{padding:32px 36px 80px;min-width:0}
+header.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px;margin-bottom:28px}
+header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.hero p{margin:0 0 8px;color:var(--muted);max-width:80ch}
+.draft{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--err);background:var(--err-soft);padding:2px 8px;border-radius:999px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.stats div{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.stats b{display:block;font-size:22px;color:var(--accent)}
+.stats span{font-size:13px;color:var(--muted)}
+section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:22px}
+section h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.3}
+section h3{margin:22px 0 8px;font-size:16px}
+section p{max-width:85ch}
+section > p.lead{margin:0 0 14px;color:var(--muted)}
+.m{display:inline-block;font:700 11px/1 ui-monospace,Consolas,monospace;padding:5px 7px;border-radius:5px;color:#fff;letter-spacing:.03em}
+.m.get{background:var(--get)} .m.post{background:var(--post)} .m.put{background:var(--put)} .m.patch{background:var(--patch)} .m.del{background:var(--del)}
+.s{display:inline-block;font:700 12px/1 ui-monospace,Consolas,monospace;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.s.ok{color:var(--ok);background:var(--ok-soft)} .s.warn{color:var(--warn);background:var(--warn-soft)} .s.err{color:var(--err);background:var(--err-soft)}
+.t{color:var(--ok);font-weight:600} .f{color:var(--err);font-weight:600}
+.table-wrap{overflow-x:auto;margin:10px 0 6px;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--surface-2);text-align:left;font-weight:600;padding:9px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code,p code,li code,.card code,.note code,summary code,.qa code{background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:5px;font-size:13px;overflow-wrap:anywhere}
+.code{position:relative;margin:10px 0 14px;min-width:0}
+.code .label{position:absolute;top:0;left:0;font:600 11px/1 ui-monospace,Consolas,monospace;color:#9fb3cc;padding:9px 12px}
+.code .label.bad{color:#ff8f86}
+.code .label.good{color:#7fe0a5}
+.code button{position:absolute;top:6px;right:6px;font:12px system-ui,sans-serif;background:#22324a;color:#cfdced;border:1px solid #33475f;border-radius:6px;padding:4px 9px;cursor:pointer}
+.code button:hover{background:#2b3f5c}
+pre{margin:0;background:var(--code-bg);color:var(--code-text);padding:32px 16px 14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.55;height:100%}
+.code.bad pre{box-shadow:inset 3px 0 0 #ff6b6b}
+.code.good pre{box-shadow:inset 3px 0 0 #4cc27a}
+.k{color:#8fc3ff} .str{color:#a5e3a0} .n{color:#f6c177} .b{color:#f29e9e} .kw{color:#c7a6ff} .cm{color:#7d8ea6;font-style:italic}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.vs .code{display:flex;flex-direction:column;margin:10px 0 4px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--surface-2)}
+.card h4{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}
+.rules{counter-reset:r;list-style:none;padding:0;margin:8px 0 0}
+.rules li{counter-increment:r;position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--border)}
+.rules li:last-child{border-bottom:none}
+.rules li::before{content:counter(r);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:13px}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.err{border-color:var(--err);background:var(--err-soft)}
+.case{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0 4px;background:var(--surface-2)}
+.case h4{margin:0 0 4px;font-size:14px}
+.case .tag{font-size:12px;color:var(--muted);margin-bottom:6px}
+.case ol{margin:4px 0 0;padding-left:20px}
+.case li{margin-bottom:4px}
+.lvl{display:inline-block;font:700 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.lvl.mid{color:var(--ok);background:var(--ok-soft)} .lvl.sr{color:var(--warn);background:var(--warn-soft)} .lvl.lead{color:var(--err);background:var(--err-soft)}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.qbar input{flex:1 1 240px;font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-height:44px}
+.qbar input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chip{font:13px system-ui,sans-serif;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text);cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.qcount{font-size:13px;color:var(--muted)}
+.qa{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--surface-2)}
+.qa summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;list-style:none;font-weight:600}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .qn{color:var(--muted);font-weight:500;min-width:2.4em}
+.qa summary .qt{flex:1}
+.qa[open] summary{border-bottom:1px dashed var(--border)}
+.qa .ans{padding:10px 14px 12px 52px;font-size:14px}
+.qa .ans p{margin:0 0 6px}
+.qa .cat{font-size:12px;color:var(--muted);font-weight:500}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin-bottom:4px}
+.theme{position:fixed;right:16px;bottom:16px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 14px;font:13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:10}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px;padding:14px 16px}
+  nav .brand,nav .sub,nav .group{width:100%;margin:2px 0}
+  main{padding:20px 16px 70px}
+  section{padding:18px 16px}
+  .vs{grid-template-columns:1fr}
+  .qa .ans{padding-left:14px}
+}
+@media print{nav,.theme,.code button,.qbar{display:none}.layout{display:block}section{break-inside:avoid-page}.qa .ans{display:block}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav id="nav">
+  <div class="brand">Production Expert &amp; Deployment-Minded Safe Engineer</div>
+  <div class="sub">.NET reference guide · v1 draft</div>
+  <div class="group">Mindset</div>
+  <a href="#mindset">The production mindset</a>
+  <a href="#decide">Choosing a data access tool</a>
+  <div class="group">Data &amp; performance</div>
+  <a href="#ef">EF Core query rules</a>
+  <a href="#nplus1">N+1 and loading</a>
+  <a href="#paging">Pagination</a>
+  <a href="#writes">Writes &amp; bulk operations</a>
+  <a href="#rawsql">Raw SQL in EF Core</a>
+  <a href="#dapper">Dapper</a>
+  <a href="#sproc">Stored procedures</a>
+  <a href="#indexes">Indexes</a>
+  <a href="#sarg">Functions &amp; sargability</a>
+  <a href="#sniff">Parameter sniffing</a>
+  <a href="#concurrency">Transactions &amp; concurrency</a>
+  <div class="group">Runtime</div>
+  <a href="#async">Async &amp; cancellation</a>
+  <a href="#http">HttpClient &amp; resilience</a>
+  <a href="#cache">Caching</a>
+  <a href="#memory">Memory &amp; allocations</a>
+  <a href="#logging">Logging &amp; observability</a>
+  <div class="group">Code design</div>
+  <a href="#iface">Interfaces vs abstract classes</a>
+  <a href="#ext">Extension methods</a>
+  <a href="#types">Records, sealed, static, generics</a>
+  <a href="#di">Dependency injection lifetimes</a>
+  <div class="group">Deployment</div>
+  <a href="#migrations">Safe schema migrations</a>
+  <a href="#deploy">Safe deployments</a>
+  <a href="#checklist">Release checklist</a>
+  <div class="group">Interview</div>
+  <a href="#interview">Interview questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <span class="draft">DRAFT</span>
+  <h1>Production Expert &amp; Deployment-Minded Safe Engineer</h1>
+  <p>A reference for .NET developers on what breaks in production and how to write code that survives it. The focus is performance: when to use EF Core LINQ, raw SQL, Dapper or stored procedures, how indexes and SQL functions decide query speed, and which code design choices hold up under load.</p>
+  <p>Each topic shows the code that works in development and fails in production, next to the production-safe version. Examples use ASP.NET Core, EF Core and SQL Server. Where PostgreSQL behaves differently, it is noted.</p>
+  <div class="stats">
+    <div><b>27</b><span>topics</span></div>
+    <div><b>29</b><span>broken vs safe code pairs</span></div><div><b>72</b><span>code examples</span></div>
+    <div><b id="qTotal">0</b><span>interview questions</span></div>
+    <div><b>.NET 8–10</b><span>EF Core 8–10</span></div>
+  </div>
+</header>
+
+<!-- MINDSET -->
+<section id="mindset">
+  <h2>1. The production mindset</h2>
+  <p class="lead">Dev environments have 10 rows, one user, no latency, and nobody canceling requests. Production has none of those properties. Every rule in this guide comes from that gap.</p>
+  <ol class="rules">
+    <li><strong>Assume data grows.</strong> Every query, loop and cache must still work at 100 times today's row count. If cost grows with data, it will eventually fail.</li>
+    <li><strong>Assume the network fails.</strong> Every outbound call needs a timeout, a cancellation token and a deliberate retry policy.</li>
+    <li><strong>Measure before you optimize.</strong> Read the SQL EF generates and the execution plan. Most slow queries are a missing index or too much data, not the ORM.</li>
+    <li><strong>Every resource has a lifetime.</strong> Connections, HttpClients, DbContexts, cache entries, background tasks. Know who creates it, who disposes it, and when.</li>
+    <li><strong>Failures must be visible.</strong> No swallowed exceptions, no unawaited tasks, no log lines without IDs.</li>
+    <li><strong>Every deploy must be reversible.</strong> Schema and API changes must work with both the old and the new version of the code running at the same time.</li>
+  </ol>
+  <h3>What separates a senior engineer</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Junior question</th><th>Senior question</th></tr>
+    <tr><td>Does it work?</td><td>Does it still work with 10,000 rows, 500 concurrent users and a slow dependency?</td></tr>
+    <tr><td>Which LINQ method do I use?</td><td>What SQL does this produce, and does it use an index?</td></tr>
+    <tr><td>Did the tests pass?</td><td>If this fails at 2 AM, which log line will tell me why?</td></tr>
+    <tr><td>Is the migration written?</td><td>Which locks does it take on the production table, and for how long?</td></tr>
+    <tr><td>Is the feature done?</td><td>Can I roll it back without losing data?</td></tr>
+  </table></div>
+</section>
+
+<!-- DECIDE -->
+<section id="decide">
+  <h2>2. Choosing a data access tool</h2>
+  <p class="lead">These tools are not rivals. Most production systems use EF Core for most work and drop to raw SQL, Dapper or a stored procedure for a small number of hot or complex queries.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tool</th><th>Use it for</th><th>Avoid it for</th><th>Main risk</th></tr>
+    <tr><td><strong>EF Core LINQ</strong></td><td>CRUD, writes with business rules, most reads, anything where refactoring safety matters</td><td>Complex reporting SQL, window functions EF cannot translate well</td><td>Hidden N+1, over-fetching, generated SQL nobody reads</td></tr>
+    <tr><td><strong>EF Core + projection + AsNoTracking</strong></td><td>Read endpoints and lists</td><td>Data you will update in the same unit of work</td><td>Forgetting it, and tracking thousands of rows</td></tr>
+    <tr><td><strong>EF compiled query</strong></td><td>Very hot, simple queries where LINQ translation cost shows in profiles</td><td>Everything else (EF already caches query plans by shape)</td><td>Premature optimization</td></tr>
+    <tr><td><strong>EF <code>FromSql</code> / <code>SqlQuery</code></strong></td><td>One query EF cannot express or generates badly, still inside EF's connection and transaction</td><td>Whole data layers of SQL strings</td><td>SQL injection if you use the <code>Raw</code> variants with concatenation</td></tr>
+    <tr><td><strong>Dapper</strong></td><td>Read-heavy hot paths, reporting, flat DTOs, calling stored procedures, multi-result queries</td><td>Writes with complex domain rules and change tracking</td><td>SQL strings break silently when columns are renamed</td></tr>
+    <tr><td><strong>Stored procedure</strong></td><td>Set-based work on large data, logic owned by a DBA team, tightly restricted permissions, multi-step batch jobs</td><td>Business rules that change often or need unit tests in C#</td><td>Logic split across two codebases, harder deploys and versioning</td></tr>
+    <tr><td><strong>View / inline TVF</strong></td><td>Reusable read shapes, mapped as keyless entities in EF</td><td>Anything that needs parameters a view cannot take (use an inline TVF)</td><td>Hidden expensive joins</td></tr>
+    <tr><td><strong><code>SqlBulkCopy</code></strong></td><td>Loading thousands to millions of rows</td><td>Small inserts</td><td>Bypasses EF validation and some triggers and constraints by default</td></tr>
+  </table></div>
+  <div class="note">The EF Core documentation itself recommends raw SQL only after confirming EF cannot generate the SQL you want and that performance justifies the maintenance cost. A common pattern is EF Core for writes (commands) and Dapper or projected EF queries for reads.</div>
+  <h3>Decision order when a query is slow</h3>
+  <ol class="rules">
+    <li>Capture the actual SQL (EF logging) and the actual execution plan.</li>
+    <li>Fix the shape: project only needed columns, add <code>AsNoTracking</code>, remove N+1, limit rows.</li>
+    <li>Fix the database: add or adjust the index, make predicates sargable, update statistics.</li>
+    <li>Only then change the tool: raw SQL, Dapper or a stored procedure for that one query.</li>
+  </ol>
+</section>
+
+<!-- EF RULES -->
+<section id="ef">
+  <h2>3. EF Core query rules</h2>
+  <p class="lead">Ten rules that cover most EF Core performance problems in production.</p>
+
+  <h3>3.1 Filter in the database, not in memory</h3>
+  <p>Anything after <code>ToList()</code>, <code>AsEnumerable()</code> or a method that takes <code>IEnumerable&lt;T&gt;</code> runs in your process, on every row the database returned.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Loads the whole Orders table, then filters in C#
+var orders = (await _db.Orders.ToListAsync(ct))
+    .Where(o => o.CustomerId == customerId)
+    .OrderByDescending(o => o.CreatedAt)
+    .Take(20)
+    .ToList();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// WHERE, ORDER BY and TOP all run in SQL
+var orders = await _db.Orders
+    .Where(o => o.CustomerId == customerId)
+    .OrderByDescending(o => o.CreatedAt)
+    .Take(20)
+    .ToListAsync(ct);</pre></div>
+  </div>
+
+  <h3>3.2 Project only the columns you need, and do not track read-only data</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// SELECT * on Property, tracked, then mapped in memory.
+// Pulls large text columns, builds change-tracking snapshots.
+var props = await _db.Properties
+    .Include(p => p.Owner)
+    .Where(p => p.City == city)
+    .ToListAsync(ct);
+
+return props.Select(p => new PropertySummary(
+    p.Id, p.Name, p.Owner.Name)).ToList();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// SELECT p.Id, p.Name, o.Name only. No tracking needed
+// because projections to DTOs are never tracked.
+return await _db.Properties
+    .Where(p => p.City == city)
+    .Select(p => new PropertySummary(
+        p.Id, p.Name, p.Owner.Name))
+    .ToListAsync(ct);
+
+// Need entities but read-only? Add .AsNoTracking()</pre></div>
+  </div>
+
+  <h3>3.3 Use <code>AnyAsync</code> to check existence</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Counts every matching row just to compare with 0
+if (await _db.Bookings.CountAsync(b => b.RoomId == id, ct) > 0)
+    return Conflict();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// EXISTS stops at the first match
+if (await _db.Bookings.AnyAsync(b => b.RoomId == id, ct))
+    return Conflict();</pre></div>
+  </div>
+
+  <h3>3.4 Always cap result size</h3>
+  <p>A list endpoint without <code>Take</code> returns every matching row. Test data hides this. Enforce a maximum page size (100 in the RentPro guide) at the API boundary.</p>
+
+  <h3>3.5 Use async APIs end to end</h3>
+  <p>Use <code>ToListAsync</code>, <code>FirstOrDefaultAsync</code>, <code>SaveChangesAsync</code>. Mixing sync and async database calls under load can starve the thread pool.</p>
+
+  <h3>3.6 Pool DbContext instances in high-throughput services</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Program.cs
+builder.Services.AddDbContextPool&lt;AppDbContext&gt;(o =>
+    o.UseSqlServer(cs, sql => sql.EnableRetryOnFailure(maxRetryCount: 5)));
+
+// Pooling resets EF state between uses. Do not store per-request state
+// (tenant id, user id) in fields of the context unless you reset it yourself.</pre></div>
+
+  <h3>3.7 Compile the few queries that are genuinely hot</h3>
+  <p>EF caches translated queries by shape, so most queries do not need this. Compiled queries remove the remaining lookup cost for the handful of queries executed thousands of times per second.</p>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public static class PropertyQueries
+{
+    public static readonly Func&lt;AppDbContext, int, Task&lt;PropertyDto?&gt;&gt; ById =
+        EF.CompileAsyncQuery((AppDbContext db, int id) =>
+            db.Properties
+              .Where(p => p.Id == id)
+              .Select(p => new PropertyDto(p.Id, p.Name, p.City))
+              .FirstOrDefault());
+}
+
+var dto = await PropertyQueries.ById(_db, id);</pre></div>
+
+  <h3>3.8 Avoid cartesian explosion with split queries</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// One JOIN across two collections:
+// rows returned = rooms x bookings per property.
+// 50 rooms x 400 bookings = 20,000 rows for one property.
+var p = await _db.Properties
+    .Include(x => x.Rooms)
+    .Include(x => x.Bookings)
+    .FirstAsync(x => x.Id == id, ct);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Three smaller queries, no duplicated rows.
+// Better still: load only recent bookings with a filtered Include.
+var p = await _db.Properties
+    .Include(x => x.Rooms)
+    .Include(x => x.Bookings
+        .Where(b => b.EndDate >= today)
+        .OrderBy(b => b.StartDate))
+    .AsSplitQuery()
+    .FirstAsync(x => x.Id == id, ct);</pre></div>
+  </div>
+  <div class="note warn">Split queries trade one large result for several round trips, and the separate queries are not taken at the same moment, so data can change between them. Measure both.</div>
+
+  <h3>3.9 Stream very large reads instead of buffering</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// ToListAsync holds every row in memory at once.
+// For exports, stream rows one by one.
+await foreach (var row in _db.Payments
+    .AsNoTracking()
+    .Where(p => p.PaidAt >= from)
+    .Select(p => new PaymentExportRow(p.Id, p.Amount, p.PaidAt))
+    .AsAsyncEnumerable()
+    .WithCancellation(ct))
+{
+    await writer.WriteRowAsync(row, ct);
+}</pre></div>
+
+  <h3>3.10 Read the SQL</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// See the SQL for one query
+var sql = _db.Orders.Where(o => o.Total > 100).ToQueryString();
+
+// See every command with timings (development only)
+builder.Services.AddDbContext&lt;AppDbContext&gt;(o => o
+    .UseSqlServer(cs)
+    .LogTo(Console.WriteLine, LogLevel.Information)
+    .EnableSensitiveDataLogging(builder.Environment.IsDevelopment()));
+
+// Tag queries so DBAs can find them in Query Store and traces
+_db.Orders.TagWith("GetOpenOrders: customer dashboard")...</pre></div>
+</section>
+
+<!-- N+1 -->
+<section id="nplus1">
+  <h2>4. N+1 queries and loading related data</h2>
+  <p class="lead">One query to load a list, then one more per row. 10 rows give 11 fast queries in dev. 10,000 rows give 10,001 queries in production, each paying a network round trip.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">var bills = await _db.Bills
+    .Where(b => b.Month == month)
+    .ToListAsync(ct);
+
+foreach (var bill in bills)
+{
+    // One query per bill
+    bill.TenantName = (await _db.Tenants
+        .FirstAsync(t => t.Id == bill.TenantId, ct)).Name;
+}
+
+// Same problem, hidden: lazy-loading proxies
+// foreach (var b in bills) Console.WriteLine(b.Tenant.Name);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var bills = await _db.Bills
+    .Where(b => b.Month == month)
+    .Select(b => new BillRow(
+        b.Id,
+        b.Amount,
+        b.Tenant.Name))   // JOIN in one query
+    .AsNoTracking()
+    .ToListAsync(ct);
+
+// Need a lookup across many ids? One IN query:
+var names = await _db.Tenants
+    .Where(t => tenantIds.Contains(t.Id))
+    .ToDictionaryAsync(t => t.Id, t => t.Name, ct);</pre></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Loading style</th><th>How</th><th>When</th></tr>
+    <tr><td>Projection</td><td><code>Select(x => new Dto(..., x.Nav.Prop))</code></td><td>Default for reads</td></tr>
+    <tr><td>Eager loading</td><td><code>Include</code> / <code>ThenInclude</code>, filtered <code>Include</code></td><td>You need entities to update, and you know what related data you need</td></tr>
+    <tr><td>Explicit loading</td><td><code>Entry(x).Collection(c => c.Items).LoadAsync()</code></td><td>Related data needed only on some branches</td></tr>
+    <tr><td>Lazy loading</td><td>Proxies load on property access</td><td>Avoid in web apps. The EF docs warn it causes N+1</td></tr>
+  </table></div>
+  <div class="case"><h4>Case study: the dashboard that slowed down every month</h4><div class="tag">Illustrative composite of a common incident pattern</div><ol>
+    <li>A dashboard loads open tickets, then the assignee and last comment for each. Test data has 50 tickets per customer.</li>
+    <li>A year later large customers have thousands of open tickets. Each page load issues thousands of queries.</li>
+    <li>The connection pool runs out. Other endpoints wait for connections and time out, so it looks like a database outage.</li>
+    <li>Fix: one projected, paginated query, plus a test that asserts the query count stays constant as seeded data grows.</li>
+  </ol></div>
+  <p><strong>How to detect it:</strong> repeated identical SQL with different parameter values in EF logs; hundreds of SQL dependency calls under one request in your APM trace; connection pool wait time rising while individual queries stay fast.</p>
+</section>
+
+<!-- PAGING -->
+<section id="paging">
+  <h2>5. Pagination: offset vs keyset</h2>
+  <p class="lead"><code>Skip</code>/<code>Take</code> is simple and fine for small tables and admin screens. On large tables, the database still reads and discards every skipped row, so page 5,000 is much slower than page 1.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Slow on deep pages</span><pre class="cs">// OFFSET 99980 ROWS FETCH NEXT 20:
+// reads ~100,000 rows to return 20.
+var page = await _db.Payments
+    .OrderByDescending(p => p.CreatedAt)
+    .Skip((pageNo - 1) * 20)
+    .Take(20)
+    .ToListAsync(ct);</pre></div>
+    <div class="code good"><span class="label good">Production-safe (keyset)</span><pre class="cs">// Seek from the last row the client saw.
+// Needs an index on (CreatedAt DESC, Id DESC).
+var page = await _db.Payments
+    .Where(p => p.CreatedAt &lt; lastCreatedAt
+        || (p.CreatedAt == lastCreatedAt && p.Id &lt; lastId))
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenByDescending(p => p.Id)   // unique tie-breaker
+    .Take(20)
+    .ToListAsync(ct);</pre></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Offset (<code>Skip</code>/<code>Take</code>)</th><th>Keyset (seek)</th></tr>
+    <tr><td>Jump to page N</td><td class="t">Yes</td><td class="f">No, next/previous only</td></tr>
+    <tr><td>Cost of deep pages</td><td class="f">Grows with offset</td><td class="t">Constant with the right index</td></tr>
+    <tr><td>Rows inserted while paging</td><td class="f">Duplicates or skipped rows</td><td class="t">Stable</td></tr>
+    <tr><td>Good for</td><td>Admin grids, small tables</td><td>Feeds, infinite scroll, exports, APIs over large tables</td></tr>
+  </table></div>
+  <div class="note">Also: <code>totalCount</code> runs a separate <code>COUNT(*)</code> on every page request. On very large filtered tables, consider caching it, returning it only on page 1, or returning <code>hasNext</code> by fetching <code>pageSize + 1</code> rows.</div>
+</section>
+
+<!-- WRITES -->
+<section id="writes">
+  <h2>6. Writes and bulk operations</h2>
+  <h3>6.1 Set-based updates and deletes</h3>
+  <p><code>ExecuteUpdateAsync</code> and <code>ExecuteDeleteAsync</code> (EF Core 7+) run a single SQL statement without loading entities.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Loads 50,000 entities, tracks them, sends 50,000 UPDATEs
+var expired = await _db.Bookings
+    .Where(b => b.Status == BookingStatus.Pending
+             && b.CreatedAt &lt; cutoff)
+    .ToListAsync(ct);
+
+foreach (var b in expired)
+    b.Status = BookingStatus.Expired;
+
+await _db.SaveChangesAsync(ct);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// One UPDATE ... WHERE statement
+var count = await _db.Bookings
+    .Where(b => b.Status == BookingStatus.Pending
+             && b.CreatedAt &lt; cutoff)
+    .ExecuteUpdateAsync(s => s
+        .SetProperty(b => b.Status, BookingStatus.Expired)
+        .SetProperty(b => b.UpdatedAt, DateTime.UtcNow), ct);
+
+// Note: bypasses the change tracker, SaveChanges interceptors
+// and entity events. Audit logic must run separately.</pre></div>
+  </div>
+  <div class="note warn">For very large sets, a single <code>UPDATE</code> holds locks for its whole duration and may escalate to a table lock. Batch it (for example 5,000 rows per statement in a loop) in background jobs.</div>
+
+  <h3>6.2 Bulk inserts</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// SaveChanges inside the loop: one round trip per row
+foreach (var r in readings)
+{
+    _db.MeterReadings.Add(r);
+    await _db.SaveChangesAsync(ct);
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Thousands: add all, save once (EF batches statements)
+_db.MeterReadings.AddRange(readings);
+await _db.SaveChangesAsync(ct);
+
+// Hundreds of thousands: SqlBulkCopy
+using var bulk = new SqlBulkCopy(conn)
+{
+    DestinationTableName = "dbo.MeterReadings",
+    BatchSize = 5000
+};
+await bulk.WriteToServerAsync(table, ct);</pre></div>
+  </div>
+
+  <h3>6.3 Update without loading (when you know the key)</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// PATCH status: one UPDATE, no SELECT first
+var rows = await _db.Properties
+    .Where(p => p.Id == id && p.OwnerId == currentUserId)
+    .ExecuteUpdateAsync(s => s.SetProperty(p => p.Status, req.Status), ct);
+
+return rows == 0 ? NotFound() : Ok();   // also covers "not your property"</pre></div>
+</section>
+
+<!-- RAW SQL -->
+<section id="rawsql">
+  <h2>7. Raw SQL inside EF Core</h2>
+  <p class="lead">Use raw SQL when LINQ cannot express the query or produces poor SQL. Keep it inside EF so it shares the connection, transaction and logging.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Returns</th><th>Parameterized?</th></tr>
+    <tr><td><code>FromSql($"...")</code></td><td>Mapped entities, composable with LINQ</td><td class="t">Yes, interpolated values become parameters</td></tr>
+    <tr><td><code>FromSqlRaw("...", params)</code></td><td>Mapped entities</td><td class="f">Only if you pass parameters. Never concatenate input</td></tr>
+    <tr><td><code>Database.SqlQuery&lt;T&gt;($"...")</code></td><td>Scalars (EF7+) or unmapped types (EF8+)</td><td class="t">Yes</td></tr>
+    <tr><td><code>Database.ExecuteSql($"...")</code></td><td>Rows affected</td><td class="t">Yes</td></tr>
+    <tr><td><code>*Raw</code> variants</td><td>Same as above</td><td class="f">For dynamic SQL only, with validated input</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">SQL injection</span><pre class="cs">// User input concatenated into SQL
+var rows = await _db.Properties
+    .FromSqlRaw("SELECT * FROM Properties WHERE City = '" + city + "'")
+    .ToListAsync(ct);
+
+// Also injectable: FromSqlRaw($"... {city}")
+// The Raw method receives an already-built string.
+
+// Dynamic ORDER BY from the query string
+var sql = $"SELECT * FROM Properties ORDER BY {sortBy}";</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Interpolated FromSql: city becomes @p0
+var rows = await _db.Properties
+    .FromSql($"SELECT * FROM Properties WHERE City = {city}")
+    .Where(p => p.Status == PropertyStatus.Active) // composes
+    .AsNoTracking()
+    .ToListAsync(ct);
+
+// Unmapped DTO (EF8+)
+var report = await _db.Database
+    .SqlQuery&lt;OccupancyRow&gt;($@"
+        SELECT p.Id, p.Name,
+               COUNT(o.Id) AS ActiveTenants
+        FROM Properties p
+        LEFT JOIN Occupancies o ON o.PropertyId = p.Id
+                                AND o.CheckOutDate IS NULL
+        WHERE p.City = {city}
+        GROUP BY p.Id, p.Name")
+    .ToListAsync(ct);
+
+// Column names cannot be parameters: map from an allow-list
+var col = sortBy switch { "name" => "Name", "city" => "City", _ => "CreatedAt" };</pre></div>
+  </div>
+</section>
+
+<!-- DAPPER -->
+<section id="dapper">
+  <h2>8. Dapper</h2>
+  <p class="lead">Dapper runs exactly the SQL you write and maps rows to objects with very little overhead. There is no change tracking, so there is also no hidden N+1 and no unexpected join.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// New connection never disposed, no cancellation,
+// strings sent as nvarchar(4000) against a varchar column
+public async Task&lt;IEnumerable&lt;BillRow&gt;&gt; GetBills(string code)
+{
+    var conn = new SqlConnection(_cs);
+    return await conn.QueryAsync&lt;BillRow&gt;(
+        "SELECT * FROM Bills WHERE TenantCode = @code",
+        new { code });
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public async Task&lt;IReadOnlyList&lt;BillRow&gt;&gt; GetBillsAsync(
+    string code, CancellationToken ct)
+{
+    await using var conn = new SqlConnection(_cs);   // returned to pool
+    var cmd = new CommandDefinition(
+        @"SELECT b.Id, b.Amount, b.DueDate, t.Name AS TenantName
+          FROM Bills b
+          JOIN Tenants t ON t.Id = b.TenantId
+          WHERE t.TenantCode = @Code",
+        new { Code = new DbString { Value = code, IsAnsi = true, Length = 20 } },
+        commandTimeout: 15,
+        cancellationToken: ct);
+
+    return (await conn.QueryAsync&lt;BillRow&gt;(cmd)).AsList();
+}</pre></div>
+  </div>
+  <h3>Stored procedure and table-valued parameter with Dapper</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var ids = new DataTable();
+ids.Columns.Add("Id", typeof(int));
+foreach (var id in billIds) ids.Rows.Add(id);
+
+var result = await conn.QueryAsync&lt;BillStatus&gt;(new CommandDefinition(
+    "dbo.GetBillStatuses",
+    new { Ids = ids.AsTableValuedParameter("dbo.IdList") },
+    commandType: CommandType.StoredProcedure,
+    cancellationToken: ct));</pre></div>
+  <div class="note">Rename a column and Dapper SQL still compiles. Cover Dapper queries with integration tests against a real database, and keep SQL next to the code that uses it.</div>
+</section>
+
+<!-- SPROC -->
+<section id="sproc">
+  <h2>9. Stored procedures: when they help and when they don't</h2>
+  <p class="lead">A common myth is that stored procedures are faster because only they get cached plans. SQL Server also caches and reuses plans for parameterized queries, which is what EF Core and Dapper send. The performance case for procedures is about doing set-based work next to the data, not plan caching.</p>
+  <div class="grid2">
+    <div class="card"><h4><span class="s ok">Use</span> a stored procedure when</h4><ul class="tight">
+      <li>Work touches many rows and many steps (month-end billing, archiving) and round trips would dominate</li>
+      <li>You need temp tables, <code>MERGE</code>, window functions or query hints EF cannot produce</li>
+      <li>Security requires the app account to have EXECUTE rights only, not table access</li>
+      <li>A DBA team owns and tunes the query</li>
+    </ul></div>
+    <div class="card"><h4><span class="s warn">Avoid</span> a stored procedure when</h4><ul class="tight">
+      <li>It contains business rules that change with each feature</li>
+      <li>You need unit tests and refactoring support in C#</li>
+      <li>It is plain CRUD that EF handles well</li>
+      <li>Your team cannot version, review and deploy SQL alongside code</li>
+    </ul></div>
+  </div>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="sql">CREATE PROCEDURE dbo.GenerateMonthlyBills @Month DATE
+AS
+BEGIN
+    -- Row-by-row cursor: one INSERT per occupancy
+    DECLARE c CURSOR FOR
+        SELECT Id, Rent FROM Occupancies WHERE CheckOutDate IS NULL;
+    DECLARE @Id INT, @Rent DECIMAL(12,2);
+    OPEN c; FETCH NEXT FROM c INTO @Id, @Rent;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        INSERT INTO Bills (OccupancyId, Month, Amount)
+        VALUES (@Id, @Month, @Rent);
+        FETCH NEXT FROM c INTO @Id, @Rent;
+    END
+    CLOSE c; DEALLOCATE c;
+END</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="sql">CREATE OR ALTER PROCEDURE dbo.GenerateMonthlyBills @Month DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;   -- roll back on any error
+
+    -- One set-based statement, idempotent on re-run
+    INSERT INTO dbo.Bills (OccupancyId, Month, Amount)
+    SELECT o.Id, @Month, o.Rent
+    FROM dbo.Occupancies AS o
+    WHERE o.CheckOutDate IS NULL
+      AND NOT EXISTS (SELECT 1 FROM dbo.Bills AS b
+                      WHERE b.OccupancyId = o.Id
+                        AND b.Month = @Month);
+END</pre></div>
+  </div>
+  <h3>Calling a procedure from EF Core</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">await _db.Database.ExecuteSqlAsync(
+    $"EXEC dbo.GenerateMonthlyBills @Month = {month}", ct);
+
+// Procedure returning entities: stop EF composing over it
+var rows = await _db.Bills
+    .FromSql($"EXEC dbo.GetOverdueBills @AsOf = {today}")
+    .AsAsyncEnumerable()
+    .ToListAsync(ct);   // System.Linq.Async, or loop with await foreach</pre></div>
+</section>
+
+<!-- INDEXES -->
+<section id="indexes">
+  <h2>10. Indexes</h2>
+  <p class="lead">Whether a query is fast depends mostly on whether it can use an index. That knowledge is the same with or without EF.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Index type</th><th>What it is</th><th>Use for</th></tr>
+    <tr><td>Clustered</td><td>The table itself, sorted by the key. One per table</td><td>Usually the primary key. Prefer narrow, ever-increasing keys (int, bigint, sequential GUID)</td></tr>
+    <tr><td>Nonclustered</td><td>Separate sorted structure pointing to rows</td><td>Columns in <code>WHERE</code>, <code>JOIN</code>, <code>ORDER BY</code></td></tr>
+    <tr><td>Composite</td><td>Several columns in a set order</td><td>Equality columns first, then the range or sort column</td></tr>
+    <tr><td>Covering (<code>INCLUDE</code>)</td><td>Extra columns stored at the leaf level</td><td>Avoid key lookups for the columns a hot query selects</td></tr>
+    <tr><td>Filtered</td><td>Index over a subset of rows</td><td>Soft delete (<code>IsDeleted = 0</code>), open items, nullable columns</td></tr>
+    <tr><td>Unique</td><td>Enforces no duplicates</td><td>Business keys like email. Also catches race conditions code checks miss</td></tr>
+    <tr><td>Columnstore</td><td>Column-oriented compressed storage</td><td>Analytics over millions of rows, not OLTP point lookups</td></tr>
+  </table></div>
+  <h3>Column order matters</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Index not usable for this query</span><pre class="sql">-- Query
+SELECT Id, Amount FROM Bills
+WHERE TenantId = @t AND DueDate >= @from
+ORDER BY DueDate;
+
+-- Index leads with the range column
+CREATE INDEX IX_Bills_DueDate_TenantId
+    ON Bills (DueDate, TenantId);
+-- Must scan every DueDate >= @from for all tenants</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="sql">-- Equality first, then range/sort, then INCLUDE the rest
+CREATE INDEX IX_Bills_TenantId_DueDate
+    ON dbo.Bills (TenantId, DueDate)
+    INCLUDE (Amount)
+    WITH (ONLINE = ON);   -- Enterprise / Azure SQL
+
+-- Seek to TenantId, read DueDate range in order,
+-- Amount comes from the index: no key lookup, no sort</pre></div>
+  </div>
+  <h3>Defining indexes in EF Core</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">protected override void OnModelCreating(ModelBuilder mb)
+{
+    mb.Entity&lt;Bill&gt;()
+      .HasIndex(b => new { b.TenantId, b.DueDate })
+      .IncludeProperties(b => b.Amount)          // SQL Server provider
+      .HasFilter("[IsDeleted] = 0");            // filtered index
+
+    mb.Entity&lt;User&gt;()
+      .HasIndex(u => u.Email)
+      .IsUnique();
+
+    mb.Entity&lt;Payment&gt;()
+      .HasIndex(p => new { p.CreatedAt, p.Id })
+      .IsDescending(true, true);                  // EF7+, for keyset paging
+
+    // Foreign keys: EF creates indexes on FK columns by convention.
+    // Check they exist if you mapped an existing database.
+}</pre></div>
+  <h3>Index costs</h3>
+  <ul class="tight">
+    <li>Every index is updated on every insert, update of its columns, and delete. Write-heavy tables pay for each one.</li>
+    <li>Missing-index suggestions in plans and DMVs are hints, not instructions. They often suggest overlapping indexes. Consolidate.</li>
+    <li>Review unused indexes periodically (<code>sys.dm_db_index_usage_stats</code> on SQL Server, <code>pg_stat_user_indexes</code> on PostgreSQL), but remember usage stats reset on restart.</li>
+    <li>Keep statistics current. A stale statistic can make the optimizer ignore a perfect index.</li>
+  </ul>
+</section>
+
+<!-- SARG -->
+<section id="sarg">
+  <h2>11. SQL functions and sargability</h2>
+  <p class="lead">A predicate is sargable when the database can use an index seek for it. Wrapping the indexed column in a function, converting its type, or starting a <code>LIKE</code> with a wildcard usually forces a scan of every row.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Non-sargable</th><th>Sargable rewrite</th></tr>
+    <tr><td><code>WHERE YEAR(CreatedAt) = 2026</code></td><td><code>WHERE CreatedAt &gt;= '2026-01-01' AND CreatedAt &lt; '2027-01-01'</code></td></tr>
+    <tr><td><code>WHERE CAST(CreatedAt AS DATE) = @d</code></td><td><code>WHERE CreatedAt &gt;= @d AND CreatedAt &lt; DATEADD(day, 1, @d)</code> (SQL Server can sometimes seek on CAST to DATE, but do not rely on it)</td></tr>
+    <tr><td><code>WHERE LOWER(Email) = @e</code></td><td><code>WHERE Email = @e</code> with a case-insensitive collation</td></tr>
+    <tr><td><code>WHERE Name LIKE '%park%'</code></td><td><code>WHERE Name LIKE 'park%'</code>, or full-text search for contains-style search</td></tr>
+    <tr><td><code>WHERE ISNULL(Status, 0) = 1</code></td><td><code>WHERE Status = 1</code></td></tr>
+    <tr><td><code>WHERE Amount * 1.18 &gt; 1000</code></td><td><code>WHERE Amount &gt; 1000 / 1.18</code></td></tr>
+    <tr><td><code>WHERE PhoneVarchar = N'98...'</code> (nvarchar parameter vs varchar column)</td><td>Match parameter type to column type</td></tr>
+  </table></div>
+
+  <h3>The same mistakes written in LINQ</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// DATEPART(year, CreatedAt) = 2026  -> scan
+_db.Bookings.Where(b => b.CreatedAt.Year == 2026);
+
+// LOWER(Email) = @e  -> scan, and unnecessary with a CI collation
+_db.Users.Where(u => u.Email.ToLower() == email.ToLower());
+
+// LIKE '%term%'  -> scan
+_db.Properties.Where(p => p.Name.Contains(term));</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var from = new DateTime(2026, 1, 1);
+var to = from.AddYears(1);
+_db.Bookings.Where(b => b.CreatedAt >= from && b.CreatedAt &lt; to);
+
+// Normalize once when saving, compare directly
+_db.Users.Where(u => u.NormalizedEmail == email.ToUpperInvariant());
+
+// LIKE 'term%'  -> can seek
+_db.Properties.Where(p => p.Name.StartsWith(term));</pre></div>
+  </div>
+
+  <h3>Implicit conversions</h3>
+  <p>.NET strings are Unicode. If a column is <code>varchar</code> and the parameter arrives as <code>nvarchar</code>, SQL Server converts the column side to match, which can prevent an index seek. Map the column type so EF and Dapper send the right type.</p>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// EF Core: column is varchar(20), parameters will be varchar too
+mb.Entity&lt;Tenant&gt;().Property(t => t.TenantCode)
+  .HasMaxLength(20)
+  .IsUnicode(false);
+
+// Dapper: strings default to nvarchar(4000)
+new { Code = new DbString { Value = code, IsAnsi = true, Length = 20 } }</pre></div>
+  <p>Look for <code>CONVERT_IMPLICIT</code> warnings on the scanned column in the execution plan.</p>
+
+  <h3>User-defined functions</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Performance behavior</th><th>Guidance</th></tr>
+    <tr><td>Scalar UDF</td><td>Before SQL Server 2019, runs once per row and prevents parallelism. SQL Server 2019+ (compatibility level 150) can inline eligible scalar UDFs automatically</td><td>Avoid in <code>WHERE</code> and on large result sets. Check <code>is_inlineable</code> in <code>sys.sql_modules</code></td></tr>
+    <tr><td>Multi-statement TVF</td><td>Table variable output; poor row estimates</td><td>Avoid for large data</td></tr>
+    <tr><td>Inline TVF</td><td>Expanded into the calling query like a parameterized view</td><td>Preferred. EF Core can map it with <code>HasDbFunction</code> and compose LINQ on it</td></tr>
+    <tr><td>Computed column (persisted or indexed)</td><td>Expression stored or indexed once</td><td>Best fix when you must filter on an expression</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="sql">CREATE FUNCTION dbo.EmailDomain(@e NVARCHAR(256))
+RETURNS NVARCHAR(256)
+AS BEGIN
+  RETURN SUBSTRING(@e, CHARINDEX('@', @e) + 1, 256);
+END;
+
+-- Called for every row; cannot seek
+SELECT Id FROM Users
+WHERE dbo.EmailDomain(Email) = 'example.com';</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="sql">-- Deterministic computed column, then index it
+ALTER TABLE dbo.Users
+  ADD EmailDomain AS
+    SUBSTRING(Email, CHARINDEX('@', Email) + 1, 256) PERSISTED;
+
+CREATE INDEX IX_Users_EmailDomain
+  ON dbo.Users (EmailDomain);
+
+SELECT Id FROM dbo.Users
+WHERE EmailDomain = 'example.com';   -- index seek</pre></div>
+  </div>
+  <div class="note">PostgreSQL alternative: an expression index, for example <code>CREATE INDEX ON users (lower(email));</code>, which a query using the same expression can use.</div>
+</section>
+
+<!-- SNIFF -->
+<section id="sniff">
+  <h2>12. Parameter sniffing</h2>
+  <p class="lead">SQL Server builds a plan using the parameter values of the first call, then reuses it. If data is skewed (one landlord with 50,000 properties, most with 3), a plan built for the small value can be terrible for the large one, or the reverse.</p>
+  <p><strong>Symptom:</strong> the same query is fast for some inputs and very slow for others, or becomes slow after a restart or statistics update with no code change.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Fix</th><th>How</th><th>Trade-off</th></tr>
+    <tr><td>Query Store plan forcing</td><td>Find the good plan in Query Store and force it</td><td>Fast incident fix. Needs review when data changes</td></tr>
+    <tr><td><code>OPTION (RECOMPILE)</code></td><td>Fresh plan on every execution</td><td>CPU cost. Fine for queries that run a few times a minute, not thousands</td></tr>
+    <tr><td><code>OPTIMIZE FOR (@p = value)</code> or <code>UNKNOWN</code></td><td>Plan for a chosen or average value</td><td>Stable but rarely optimal for outliers</td></tr>
+    <tr><td>Parameter Sensitive Plan optimization</td><td>SQL Server 2022+, compatibility level 160: can keep several plans for one parameterized query</td><td>Covers only eligible equality predicates. Not a complete fix</td></tr>
+    <tr><td>Split the code path</td><td>Different query for known large tenants</td><td>More code, most predictable</td></tr>
+  </table></div>
+  <div class="note warn">Rule out the look-alikes first: blocking, stale statistics, implicit conversions and memory pressure produce the same symptom.</div>
+</section>
+
+<!-- CONCURRENCY -->
+<section id="concurrency">
+  <h2>13. Transactions and concurrency</h2>
+  <h3>13.1 Check-then-insert is a race condition</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Two requests both pass the check, both insert:
+// the room is double-booked.
+var taken = await _db.Bookings.AnyAsync(b =>
+    b.RoomId == req.RoomId &&
+    b.Start &lt; req.End && req.Start &lt; b.End, ct);
+
+if (taken) return Conflict();
+
+_db.Bookings.Add(new Booking(req));
+await _db.SaveChangesAsync(ct);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Let the database enforce the rule.
+// Simple duplicates: unique index + catch the violation.
+try
+{
+    _db.Users.Add(user);
+    await _db.SaveChangesAsync(ct);
+}
+catch (DbUpdateException ex)
+    when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+{
+    return Conflict("An account with this email already exists.");
+}
+
+// Overlapping ranges: serializable transaction or app lock
+// around the check and insert, kept as short as possible.</pre></div>
+  </div>
+
+  <h3>13.2 Optimiztic concurrency</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public class Bill
+{
+    public int Id { get; set; }
+    public decimal PaidAmount { get; set; }
+
+    [Timestamp]                       // SQL Server rowversion
+    public byte[] RowVersion { get; set; } = default!;
+}
+
+try
+{
+    bill.PaidAmount += payment.Amount;
+    await _db.SaveChangesAsync(ct);   // UPDATE ... WHERE Id = @id AND RowVersion = @rv
+}
+catch (DbUpdateConcurrencyException)
+{
+    return Conflict("This bill was changed by someone else. Reload and try again.");
+}</pre></div>
+
+  <h3>13.3 Transactions with retry strategies</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// With EnableRetryOnFailure, a manual transaction
+// throws: the strategy cannot retry part of it.
+await using var tx = await _db.Database.BeginTransactionAsync(ct);
+// ... several SaveChanges ...
+await _http.PostAsync(url, body, ct); // network call inside tx!
+await tx.CommitAsync(ct);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var strategy = _db.Database.CreateExecutionStrategy();
+await strategy.ExecuteAsync(async () =>
+{
+    await using var tx = await _db.Database.BeginTransactionAsync(ct);
+    // database work only; keep it short
+    await _db.SaveChangesAsync(ct);
+    _db.Outbox.Add(OutboxMessage.For(evt)); // send later, not here
+    await _db.SaveChangesAsync(ct);
+    await tx.CommitAsync(ct);
+});</pre></div>
+  </div>
+  <ul class="tight">
+    <li>Never hold a transaction open across an HTTP call, a user prompt or a queue publish.</li>
+    <li>Use an outbox table written in the same transaction for messages that must be sent after commit.</li>
+    <li>Make payment and booking endpoints idempotent with a client-supplied idempotency key and a unique index on it.</li>
+    <li>Access tables in a consistent order across code paths to reduce deadlocks, and treat deadlock victims (SQL error 1205) as retryable.</li>
+  </ul>
+</section>
+
+<!-- ASYNC -->
+<section id="async">
+  <h2>14. Async, cancellation and background work</h2>
+  <h3>14.1 Pass the CancellationToken</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">[HttpGet("report")]
+public async Task&lt;IActionResult&gt; Report(int year)
+{
+    // Keeps running after the user closes the tab
+    var rows = await _db.Sales.Where(s => s.Year == year).ToListAsync();
+    var fx = await _http.GetFromJsonAsync&lt;Rates&gt;("/rates");
+    return Ok(Build(rows, fx));
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">[HttpGet("report")]
+public async Task&lt;IActionResult&gt; Report(int year, CancellationToken ct)
+{
+    // ct is bound to HttpContext.RequestAborted
+    var rows = await _db.Sales.Where(s => s.Year == year).ToListAsync(ct);
+    var fx = await _http.GetFromJsonAsync&lt;Rates&gt;("/rates", ct);
+    return Ok(Build(rows, fx));
+}
+// Do not pass the request token to work that must finish once
+// started (recording a payment that already succeeded).</pre></div>
+  </div>
+
+  <h3>14.2 Never block on async code</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Blocks a thread-pool thread per request.
+// Under load: thread-pool starvation, every request slows.
+var user = _users.GetAsync(id).Result;
+_cache.RefreshAsync().Wait();
+
+// async void: an exception can crash the process
+public async void OnPaymentReceived(Payment p) { ... }</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var user = await _users.GetAsync(id, ct);
+await _cache.RefreshAsync(ct);
+
+// async Task, so callers can await and observe failures
+public async Task OnPaymentReceivedAsync(Payment p, CancellationToken ct) { ... }
+
+// Library code: avoid capturing a context you do not need
+await stream.ReadAsync(buffer, ct).ConfigureAwait(false);</pre></div>
+  </div>
+
+  <h3>14.3 Fire-and-forget loses errors and data</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">var order = await _orders.CreateAsync(req, ct);
+
+// Not awaited: exceptions vanish.
+// Uses the request's scoped DbContext after the request ends.
+_ = _audit.WriteAsync(order.Id);
+Task.Run(() => _email.SendReceiptAsync(order.Id));
+
+return Created($"/orders/{order.Id}", order);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Bounded queue + worker with its own DI scope
+public sealed class ReceiptQueue
+{
+    private readonly Channel&lt;int&gt; _ch = Channel.CreateBounded&lt;int&gt;(1000);
+    public ValueTask EnqueueAsync(int id, CancellationToken ct) => _ch.Writer.WriteAsync(id, ct);
+    public IAsyncEnumerable&lt;int&gt; ReadAllAsync(CancellationToken ct) => _ch.Reader.ReadAllAsync(ct);
+}
+
+public sealed class ReceiptWorker(ReceiptQueue q, IServiceScopeFactory scopes,
+    ILogger&lt;ReceiptWorker&gt; log) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stop)
+    {
+        await foreach (var id in q.ReadAllAsync(stop))
+        {
+            try
+            {
+                using var scope = scopes.CreateScope();
+                var email = scope.ServiceProvider.GetRequiredService&lt;IEmailService&gt;();
+                await email.SendReceiptAsync(id, stop);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                log.LogError(ex, "Receipt failed for order {OrderId}", id);
+            }
+        }
+    }
+}
+// Must survive restarts? Use an outbox table instead of memory.</pre></div>
+  </div>
+
+  <h3>14.4 Run independent I/O concurrently, not on one DbContext</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// DbContext is not thread-safe: throws
+// "A second operation was started on this context instance..."
+var a = _db.Bills.CountAsync(ct);
+var b = _db.Payments.SumAsync(p => p.Amount, ct);
+await Task.WhenAll(a, b);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Sequential on one context (usually fast enough), or
+// separate contexts from IDbContextFactory for real parallelism
+await using var db1 = await _factory.CreateDbContextAsync(ct);
+await using var db2 = await _factory.CreateDbContextAsync(ct);
+var a = db1.Bills.CountAsync(ct);
+var b = db2.Payments.SumAsync(p => p.Amount, ct);
+await Task.WhenAll(a, b);
+
+// Independent HTTP calls: WhenAll is fine
+await Task.WhenAll(_pricing.GetAsync(ct), _stock.GetAsync(ct));</pre></div>
+  </div>
+</section>
+
+<!-- HTTP -->
+<section id="http">
+  <h2>15. HttpClient and resilience</h2>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">public async Task&lt;Quote?&gt; GetQuoteAsync(string sku)
+{
+    // New client per call: each disposed connection sits in
+    // TIME_WAIT. Under load, the host runs out of ports.
+    using var client = new HttpClient();
+    // Default timeout is 100 seconds. No retry, no breaker.
+    return await client.GetFromJsonAsync&lt;Quote&gt;(
+        $"https://pricing.internal/quote/{sku}");
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Program.cs: pooled connections via IHttpClientFactory,
+// standard retry + circuit breaker + timeouts
+// (Microsoft.Extensions.Http.Resilience)
+builder.Services.AddHttpClient&lt;PricingClient&gt;(c =>
+{
+    c.BaseAddress = new Uri("https://pricing.internal");
+})
+.AddStandardResilienceHandler();
+
+public sealed class PricingClient(HttpClient http)
+{
+    public Task&lt;Quote?&gt; GetQuoteAsync(string sku, CancellationToken ct) =>
+        http.GetFromJsonAsync&lt;Quote&gt;($"/quote/{Uri.EscapeDataString(sku)}", ct);
+}</pre></div>
+  </div>
+  <div class="code good"><span class="label good">Without DI: one shared client that still picks up DNS changes</span><pre class="cs">private static readonly HttpClient Shared = new(new SocketsHttpHandler
+{
+    PooledConnectionLifetime = TimeSpan.FromMinutes(2)
+});</pre></div>
+  <ul class="tight">
+    <li>Retry only idempotent operations (GET, PUT with the same body, POST with an idempotency key). Retrying a non-idempotent POST can charge a card twice.</li>
+    <li>Use exponential backoff with jitter so retries from many instances do not arrive at the same moment.</li>
+    <li>A circuit breaker stops hammering a dependency that is already failing, and gives it time to recover.</li>
+    <li>Set a total timeout lower than your own caller's timeout, so you fail before they give up on you.</li>
+  </ul>
+  <p><strong>How to detect socket exhaustion:</strong> many <code>TIME_WAIT</code> connections to one host (<code>netstat</code> or <code>ss</code>), <code>SocketException</code> to a dependency whose own dashboards look healthy.</p>
+</section>
+
+<!-- CACHE -->
+<section id="cache">
+  <h2>16. Caching</h2>
+  <p class="lead">A cache with no expiry and an unbounded key space is a memory leak with a nicer name.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">var key = $"search:{userId}:{q}:{page}";  // unbounded keys
+if (!_cache.TryGetValue(key, out SearchResult? r))
+{
+    r = await _repo.SearchAsync(q, page, ct);
+    _cache.Set(key, r);                        // never expires
+}
+
+// Same problem, more hidden
+private static readonly Dictionary&lt;int, Tenant&gt; _tenants = new();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">builder.Services.AddMemoryCache(o => o.SizeLimit = 10_000);
+
+var r = await _cache.GetOrCreateAsync($"prop:{id}", async e =>
+{
+    e.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+    e.Size = 1;   // required on every entry once SizeLimit is set
+    return await _repo.GetPropertyAsync(id, ct);
+});
+
+// Per-user free-text search: usually do not cache at all.</pre></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Option</th><th>Use for</th><th>Watch out for</th></tr>
+    <tr><td><code>IMemoryCache</code></td><td>Per-instance, small, hot reference data</td><td>Each instance has its own copy; invalidation does not reach other instances</td></tr>
+    <tr><td><code>IDistributedCache</code> (Redis)</td><td>Shared across instances, session-like data</td><td>Network call per read; serialization cost; Redis becomes a dependency to monitor</td></tr>
+    <tr><td><code>HybridCache</code> (.NET 9+)</td><td>Memory + distributed with stampede protection</td><td>Newer API; check package version support</td></tr>
+    <tr><td>Output caching (<code>AddOutputCache</code>)</td><td>Whole GET responses that are the same for many users</td><td>Never cache per-user or authorized responses under a shared key</td></tr>
+  </table></div>
+  <p><strong>Cache stampede:</strong> when a popular entry expires, hundreds of requests miss at once and all hit the database. Use single-flight loading (<code>HybridCache</code> does this), add jitter to expiry times, or refresh entries before they expire.</p>
+</section>
+
+<!-- MEMORY -->
+<section id="memory">
+  <h2>17. Memory and allocations</h2>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// New string on every iteration
+string csv = "";
+foreach (var r in rows) csv += $"{r.Id},{r.Amount}\n";
+
+// Reads a whole upload into one large array
+// (85,000+ bytes goes on the Large Object Heap)
+var bytes = new byte[request.ContentLength!.Value];
+await request.Body.ReadExactlyAsync(bytes, ct);
+
+// LINQ in a tight hot loop: allocations per call
+var total = items.Where(i => i.Active).Sum(i => i.Price);</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">var sb = new StringBuilder(rows.Count * 24);
+foreach (var r in rows) sb.Append(r.Id).Append(',').Append(r.Amount).Append('\n');
+
+// Stream instead of buffering
+await request.Body.CopyToAsync(fileStream, ct);
+
+// Rent and return buffers
+var buffer = ArrayPool&lt;byte&gt;.Shared.Rent(81920);
+try { /* use buffer */ }
+finally { ArrayPool&lt;byte&gt;.Shared.Return(buffer); }
+
+// Hot path: plain loop
+decimal total = 0;
+foreach (var i in items) if (i.Active) total += i.Price;</pre></div>
+  </div>
+  <ul class="tight">
+    <li>Optimize allocations only on measured hot paths. Readable LINQ is right for most code.</li>
+    <li>Return <code>IAsyncEnumerable&lt;T&gt;</code> from an endpoint to stream large JSON arrays instead of building a full list.</li>
+    <li>Tools: <code>dotnet-counters</code> (GC, allocation rate, thread pool), <code>dotnet-trace</code>, <code>dotnet-gcdump</code>, BenchmarkDotNet with <code>[MemoryDiagnoser]</code>.</li>
+  </ul>
+</section>
+
+<!-- LOGGING -->
+<section id="logging">
+  <h2>18. Logging and observability</h2>
+  <p class="lead">At 2 AM there is no debugger. You need to find one request among thousands and follow it across services.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">catch (Exception ex)
+{
+    // Interpolated: no searchable fields.
+    // Message only: stack trace lost. No ids.
+    _logger.LogError($"Error: {ex.Message}");
+    throw;
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">using (_logger.BeginScope(new Dictionary&lt;string, object&gt;
+{
+    ["BillId"] = bill.Id,
+    ["TenantId"] = bill.TenantId
+}))
+{
+    try
+    {
+        var r = await _payments.ChargeAsync(bill, ct);
+        _logger.LogInformation(
+            "Charge {Outcome} via {Provider} in {ElapsedMs} ms",
+            r.Outcome, r.Provider, r.ElapsedMs);
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Charge failed for {Amount} {Currency}",
+            bill.Amount, bill.Currency);
+        throw;
+    }
+}</pre></div>
+  </div>
+  <div class="code good"><span class="label good">Hot paths: source-generated logging avoids allocations</span><pre class="cs">public static partial class Log
+{
+    [LoggerMessage(EventId = 4001, Level = LogLevel.Warning,
+        Message = "Payment retry {Attempt} for bill {BillId}")]
+    public static partial void PaymentRetry(ILogger logger, int attempt, int billId);
+}</pre></div>
+  <div class="grid2">
+    <div class="card"><h4>Log at decision points</h4>Retries, fallbacks, rejections, "outcome unknown", external calls with status and duration.</div>
+    <div class="card"><h4>Correlate</h4>OpenTelemetry tracing puts a trace ID on every log line and flows it through HttpClient and ASP.NET Core.</div>
+    <div class="card"><h4>Use metrics for rates</h4>Request rate, error rate, latency percentiles (p95, p99), queue length. Logs explain; metrics alert.</div>
+    <div class="card"><h4>Never log secrets</h4>No tokens, passwords, full card numbers or personal data you do not need.</div>
+  </div>
+</section>
+
+<!-- INTERFACES -->
+<section id="iface">
+  <h2>19. Interfaces vs abstract classes</h2>
+  <p class="lead">An interface describes what something can do. An abstract class shares how something is done. Pick based on whether you are defining a contract or reusing implementation.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Interface</th><th>Abstract class</th></tr>
+    <tr><td>Purpose</td><td>Contract / capability</td><td>Shared base implementation</td></tr>
+    <tr><td>Multiple inheritance</td><td class="t">A class can implement many</td><td class="f">A class can inherit only one</td></tr>
+    <tr><td>State (fields)</td><td>No instance fields</td><td>Yes</td></tr>
+    <tr><td>Constructors</td><td>No</td><td>Yes, can enforce required setup</td></tr>
+    <tr><td>Default behavior</td><td>Default interface methods (C# 8+), use sparingly</td><td>Virtual and concrete methods</td></tr>
+    <tr><td>Static members</td><td>Static abstract members (C# 11+) for generic math and factories</td><td>Static members, not polymorphic</td></tr>
+    <tr><td>Testing</td><td>Easy to mock</td><td>Mock via virtual members only</td></tr>
+    <tr><td>Versioning</td><td>Adding a member breaks implementers (unless it has a default)</td><td>Adding a concrete method is safe</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h4><span class="s ok">Interface</span> use when</h4><ul class="tight">
+      <li>A boundary you want to swap or mock: <code>IEmailSender</code>, <code>IPaymentGateway</code>, <code>IClock</code></li>
+      <li>Unrelated types share one capability: <code>IAuditable</code>, <code>ISoftDelete</code></li>
+      <li>Application layer defines what Infrastructure must provide (Clean Architecture)</li>
+    </ul></div>
+    <div class="card"><h4><span class="s ok">Abstract class</span> use when</h4><ul class="tight">
+      <li>Several types share real code and state: <code>BaseEntity</code> with <code>Id</code>, <code>CreatedAt</code></li>
+      <li>A fixed algorithm with variable steps (template method): a base report generator or import job</li>
+      <li>You need to enforce constructor arguments for all subtypes</li>
+    </ul></div>
+  </div>
+  <h3>Over-abstraction is also a production problem</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Costs more than it gives</span><pre class="cs">// Generic repository over EF Core: hides IQueryable,
+// so callers load everything then filter in memory.
+public interface IRepository&lt;T&gt;
+{
+    Task&lt;List&lt;T&gt;&gt; GetAllAsync();
+    Task&lt;T?&gt; GetByIdAsync(int id);
+}
+
+var active = (await _repo.GetAllAsync())
+    .Where(p => p.Status == Active)   // whole table in memory
+    .ToList();
+
+// One interface per class "just in case":
+// IPropertyMapper, IPropertyMapperFactory, IPropertyMapperProvider...</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Interfaces at real boundaries, shaped by use cases
+public interface IPropertyReadService
+{
+    Task&lt;PagedResponse&lt;PropertySummary&gt;&gt; SearchAsync(
+        PropertyQuery q, CancellationToken ct);
+}
+
+// Template method where the algorithm is truly shared
+public abstract class ImportJob&lt;TRow&gt;
+{
+    public async Task&lt;ImportResult&gt; RunAsync(Stream file, CancellationToken ct)
+    {
+        var rows = await ParseAsync(file, ct);
+        var errors = Validate(rows);
+        if (errors.Count > 0) return ImportResult.Failed(errors);
+        await SaveAsync(rows, ct);
+        return ImportResult.Ok(rows.Count);
+    }
+    protected abstract Task&lt;IReadOnlyList&lt;TRow&gt;&gt; ParseAsync(Stream s, CancellationToken ct);
+    protected abstract List&lt;string&gt; Validate(IReadOnlyList&lt;TRow&gt; rows);
+    protected abstract Task SaveAsync(IReadOnlyList&lt;TRow&gt; rows, CancellationToken ct);
+}</pre></div>
+  </div>
+  <div class="note">Rule of thumb: introduce an interface when you have a second implementation, a test double you actually need, or a layer boundary. Do not create one per class by default.</div>
+</section>
+
+<!-- EXTENSIONS -->
+<section id="ext">
+  <h2>20. Extension methods</h2>
+  <p class="lead">Extension methods add methods to types you do not own. They are ideal for fluent helpers and DI registration, and dangerous when they silently change where a query runs.</p>
+  <div class="grid2">
+    <div class="card"><h4><span class="s ok">Good uses</span></h4><ul class="tight">
+      <li>DI registration: <code>services.AddInfrastructure(config)</code></li>
+      <li>Reusable query filters on <code>IQueryable&lt;T&gt;</code></li>
+      <li>Small, pure helpers on types you do not own (<code>string</code>, <code>DateTime</code>)</li>
+      <li>Mapping entity to DTO in one place</li>
+    </ul></div>
+    <div class="card"><h4><span class="s warn">Avoid</span></h4><ul class="tight">
+      <li>Extensions with hidden I/O or side effects</li>
+      <li>Extensions on <code>object</code> or very common types that clutter IntelliSense</li>
+      <li>Business logic that needs dependencies (it cannot take injected services)</li>
+      <li>Using them to dodge proper ownership of behavior in your own types</li>
+    </ul></div>
+  </div>
+  <h3>The IEnumerable vs IQueryable trap</h3>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">public static class PropertyFilters
+{
+    // Takes IEnumerable: when called on a DbSet, EF runs
+    // SELECT * FROM Properties, then filters in memory.
+    public static IEnumerable&lt;Property&gt; ActiveIn(
+        this IEnumerable&lt;Property&gt; source, string city) =>
+        source.Where(p => p.Status == PropertyStatus.Active
+                       && p.City == city);
+}
+
+var list = _db.Properties.ActiveIn(city).Take(20).ToList();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public static class PropertyFilters
+{
+    // Takes and returns IQueryable: stays translatable to SQL
+    public static IQueryable&lt;Property&gt; ActiveIn(
+        this IQueryable&lt;Property&gt; source, string city) =>
+        source.Where(p => p.Status == PropertyStatus.Active
+                       && p.City == city);
+
+    public static IQueryable&lt;T&gt; Page&lt;T&gt;(
+        this IQueryable&lt;T&gt; source, int page, int size) =>
+        source.Skip((page - 1) * size).Take(size);
+}
+
+var list = await _db.Properties
+    .ActiveIn(city).OrderBy(p => p.Name).Page(1, 20)
+    .ToListAsync(ct);</pre></div>
+  </div>
+  <h3>DI registration extension</h3>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public static class InfrastructureRegistration
+{
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services, IConfiguration config)
+    {
+        services.AddDbContextPool&lt;AppDbContext&gt;(o =>
+            o.UseSqlServer(config.GetConnectionString("Default")));
+        services.AddScoped&lt;IPropertyReadService, PropertyReadService&gt;();
+        services.AddHttpClient&lt;PricingClient&gt;().AddStandardResilienceHandler();
+        return services;
+    }
+}
+
+// Program.cs
+builder.Services.AddInfrastructure(builder.Configuration);</pre></div>
+  <div class="note">C# 14 (.NET 10) adds extension blocks, which also allow extension properties. The IQueryable rule applies the same way.</div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <h2>21. Records, sealed, static and generics</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Choice</th><th>Use for</th><th>Production note</th></tr>
+    <tr><td><code>record</code> / <code>record struct</code></td><td>DTOs, API contracts, value objects, messages</td><td>Value equality and immutability by default. Avoid records for EF entities with identity and change tracking</td></tr>
+    <tr><td><code>sealed class</code></td><td>Default for classes not designed for inheritance</td><td>Prevents accidental inheritance; lets the JIT devirtualize calls. Analyzer CA1852 flags internal types that can be sealed</td></tr>
+    <tr><td><code>static class</code></td><td>Pure helpers, extension methods, constants</td><td>No state. Static mutable state is shared across all requests and threads</td></tr>
+    <tr><td><code>struct</code></td><td>Small (roughly 16 bytes or less), immutable values</td><td>Large structs are copied on every pass and assignment</td></tr>
+    <tr><td>Generics with constraints</td><td>Reusable code that keeps type safety: <code>where T : BaseEntity</code></td><td>Avoids boxing value types compared with <code>object</code></td></tr>
+    <tr><td><code>IReadOnlyList&lt;T&gt;</code> return types</td><td>Results callers should not modify</td><td>Communicates intent; avoids defensive copies</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">// Static mutable state shared by every request and thread
+public static class CurrentContext
+{
+    public static int TenantId;          // request A overwrites request B
+    public static List&lt;string&gt; Errors = new();   // not thread-safe
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Per-request state through a scoped service
+public sealed class TenantContext
+{
+    public int TenantId { get; set; }
+}
+builder.Services.AddScoped&lt;TenantContext&gt;();
+
+// Immutable DTO
+public sealed record PropertySummary(int Id, string Name, string City);</pre></div>
+  </div>
+</section>
+
+<!-- DI -->
+<section id="di">
+  <h2>22. Dependency injection lifetimes</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Lifetime</th><th>Created</th><th>Use for</th></tr>
+    <tr><td>Transient</td><td>Every resolution</td><td>Lightweight, stateless services</td></tr>
+    <tr><td>Scoped</td><td>Once per request (or per created scope)</td><td><code>DbContext</code>, unit of work, per-request context</td></tr>
+    <tr><td>Singleton</td><td>Once per app</td><td>Thread-safe, stateless or shared caches, configuration, <code>HttpClient</code> handlers via the factory</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Captive dependency</span><pre class="cs">builder.Services.AddSingleton&lt;RateCache&gt;();
+builder.Services.AddDbContext&lt;AppDbContext&gt;();   // scoped
+
+public class RateCache(AppDbContext db)  // scoped captured by singleton
+{
+    // One DbContext shared by all threads for the app's lifetime:
+    // concurrency exceptions, stale data, growing change tracker
+}</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">public sealed class RateCache(IServiceScopeFactory scopes)
+{
+    public async Task RefreshAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService&lt;AppDbContext&gt;();
+        // short-lived context per refresh
+    }
+}
+
+// Fail fast at startup in every environment
+builder.Host.UseDefaultServiceProvider(o =>
+{
+    o.ValidateScopes = true;
+    o.ValidateOnBuild = true;
+});</pre></div>
+  </div>
+</section>
+
+<!-- MIGRATIONS -->
+<section id="migrations">
+  <h2>23. Safe schema migrations</h2>
+  <p class="lead">A migration that takes a second on a dev database can lock a large production table for minutes. Review the generated SQL, not the C# migration.</p>
+  <div class="vs">
+    <div class="code bad"><span class="label bad">Breaks in production</span><pre class="cs">protected override void Up(MigrationBuilder mb)
+{
+    mb.AddColumn&lt;string&gt;("Status", "Bills",
+        nullable: false, defaultValue: "Open");
+
+    // One transaction, every row, locks held throughout
+    mb.Sql("UPDATE Bills SET Status = 'Paid' WHERE PaidAt IS NOT NULL");
+
+    // Offline index build blocks writes
+    mb.CreateIndex("IX_Bills_Status", "Bills", "Status");
+
+    // Rename breaks the old app version still running
+    mb.RenameColumn("Amount", "Bills", "TotalAmount");
+}
+
+// Program.cs: every instance races to migrate on startup
+app.Services.CreateScope().ServiceProvider
+   .GetRequiredService&lt;AppDbContext&gt;().Database.Migrate();</pre></div>
+    <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Expand / contract over several releases:
+// 1. Add nullable column           (release N)
+// 2. Code writes both old and new  (release N)
+// 3. Backfill in batches, outside the migration
+// 4. Build index online
+// 5. Make NOT NULL, drop old column (release N+2)
+
+protected override void Up(MigrationBuilder mb)
+{
+    mb.AddColumn&lt;string&gt;("Status", "Bills", nullable: true);
+
+    mb.Sql(@"SET LOCK_TIMEOUT 5000;
+             CREATE INDEX IX_Bills_Status ON dbo.Bills(Status)
+             WITH (ONLINE = ON);");
+
+    // PostgreSQL: must run outside a transaction
+    // mb.Sql("CREATE INDEX CONCURRENTLY ix_bills_status ON bills(status);",
+    //        suppressTransaction: true);
+}
+
+// Pipeline step, not app startup:
+// dotnet ef migrations script --idempotent -o migrate.sql
+// or: dotnet ef migrations bundle</pre></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Change</th><th>Risk</th><th>Safer approach</th></tr>
+    <tr><td>Add nullable column</td><td>Low on most engines (metadata change)</td><td>Safe to ship</td></tr>
+    <tr><td>Add NOT NULL column with default</td><td>Depends on engine, version and edition; may rewrite the table</td><td>Add nullable, backfill, then add the constraint</td></tr>
+    <tr><td>Create index</td><td>Blocks writes without an online option</td><td><code>ONLINE = ON</code> (SQL Server) or <code>CONCURRENTLY</code> (PostgreSQL)</td></tr>
+    <tr><td>Change column type or shrink length</td><td>Scan or full rewrite; may fail on existing data</td><td>New column, dual write, backfill, switch, drop</td></tr>
+    <tr><td>Rename or drop column</td><td>Breaks the old app version during rollout</td><td>Stop using it first, drop in a later release</td></tr>
+    <tr><td>Large backfill <code>UPDATE</code></td><td>Long locks, log growth, lock escalation</td><td>Batches of a few thousand rows in a background job</td></tr>
+  </table></div>
+</section>
+
+<!-- DEPLOY -->
+<section id="deploy">
+  <h2>24. Safe deployments</h2>
+  <ol class="rules">
+    <li><strong>Backward and forward compatible.</strong> During a rolling deploy, old and new versions run side by side against the same database and the same message queues. Additive changes first, removals later.</li>
+    <li><strong>Health checks that mean something.</strong> Liveness says "the process is alive". Readiness says "I can serve traffic" (database reachable, warm-up done). Do not put dependencies in liveness, or one database blip restarts every instance.</li>
+    <li><strong>Graceful shutdown.</strong> Stop taking new requests, finish in-flight work, honor <code>stoppingToken</code> in background services.</li>
+    <li><strong>Configuration and secrets out of code.</strong> Environment variables, Key Vault or a secret manager. Validate options at startup.</li>
+    <li><strong>Feature flags</strong> to decouple deploy from release, and to turn off a broken feature without a redeploy.</li>
+    <li><strong>Gradual rollout.</strong> Canary or blue-green, watching error rate and latency before full traffic.</li>
+    <li><strong>A rehearsed rollback.</strong> If you cannot roll back the database change, you cannot roll back the release.</li>
+  </ol>
+  <div class="code good"><span class="label good">Production-safe</span><pre class="cs">// Health checks
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck&lt;AppDbContext&gt;(tags: new[] { "ready" });
+
+app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = c => c.Tags.Contains("ready")
+});
+
+// Validate configuration at startup, not on first use
+builder.Services.AddOptions&lt;PaymentOptions&gt;()
+    .Bind(builder.Configuration.GetSection("Payments"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+// Give in-flight work time to finish on shutdown
+builder.Services.Configure&lt;HostOptions&gt;(o => o.ShutdownTimeout = TimeSpan.FromSeconds(30));
+
+// Protect the API from bursts
+builder.Services.AddRateLimiter(o => o.AddFixedWindowLimiter("api", w =>
+{
+    w.PermitLimit = 100;
+    w.Window = TimeSpan.FromSeconds(1);
+}));</pre></div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <h2>25. Release checklist</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Area</th><th>Check</th><th>Expected</th></tr>
+    <tr><td>Queries</td><td>Any database call inside a loop?</td><td>None. Query count does not grow with rows</td></tr>
+    <tr><td>Queries</td><td>Read endpoints project to DTOs?</td><td>Yes, or <code>AsNoTracking</code></td></tr>
+    <tr><td>Queries</td><td>Every list capped?</td><td><code>Take</code> with a max page size</td></tr>
+    <tr><td>Queries</td><td>New filters and sorts backed by an index?</td><td>Checked against the execution plan</td></tr>
+    <tr><td>Queries</td><td>Functions on indexed columns in <code>WHERE</code>?</td><td>None; ranges instead of <code>YEAR()</code>, no <code>ToLower()</code></td></tr>
+    <tr><td>Raw SQL</td><td>Any string concatenation?</td><td>None. <code>FromSql</code>/<code>SqlQuery</code> interpolation or Dapper parameters</td></tr>
+    <tr><td>Writes</td><td>Bulk updates loading entities?</td><td><code>ExecuteUpdate</code>/<code>ExecuteDelete</code> or batches</td></tr>
+    <tr><td>Concurrency</td><td>Uniqueness enforced by the database?</td><td>Unique index, violation mapped to 409</td></tr>
+    <tr><td>Async</td><td>Tokens passed through every async I/O call?</td><td>Yes. CA2016 clean</td></tr>
+    <tr><td>Async</td><td><code>.Result</code>, <code>.Wait()</code>, <code>async void</code>, unawaited tasks?</td><td>None. CS4014 treated as error</td></tr>
+    <tr><td>HTTP</td><td>Clients from <code>IHttpClientFactory</code> with timeouts and resilience?</td><td>Yes</td></tr>
+    <tr><td>Caching</td><td>Every entry has expiry; cache has a size limit?</td><td>Yes</td></tr>
+    <tr><td>Logging</td><td>Structured, with trace ID and business IDs, exception object passed?</td><td>Yes</td></tr>
+    <tr><td>DI</td><td>Scope validation on; no scoped services in singletons?</td><td>Yes</td></tr>
+    <tr><td>Migrations</td><td>Generated SQL reviewed for locks; runs outside app startup?</td><td>Yes</td></tr>
+    <tr><td>Deploy</td><td>Old and new versions work against the new schema?</td><td>Yes</td></tr>
+    <tr><td>Deploy</td><td>Rollback plan written and tested?</td><td>Yes</td></tr>
+  </table></div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interview">
+  <h2>26. Technical interview questions</h2>
+  <p class="lead">Grouped by topic, tagged by level. Answers are short model answers to check yourself against. In a real interview, add a concrete example from your own work.</p>
+  <div class="qbar">
+    <input id="qSearch" type="search" placeholder="Search questions and answers" aria-label="Search interview questions">
+    <span class="qcount" id="qCount"></span>
+  </div>
+  <div class="qbar" id="qChips" role="group" aria-label="Filter by topic"></div>
+  <div id="qList"></div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>27. Sources</h2>
+  <p class="lead">Primary references used for the version-specific facts in this guide. Case studies are illustrative composites, not accounts of specific companies.</p>
+  <ul class="tight">
+    <li><a href="https://learn.microsoft.com/ef/core/performance/efficient-querying">EF Core: Efficient querying</a></li>
+    <li><a href="https://learn.microsoft.com/ef/core/performance/efficient-updating">EF Core: Efficient updating</a></li>
+    <li><a href="https://learn.microsoft.com/ef/core/performance/advanced-performance-topics">EF Core: Advanced performance topics (pooling, compiled queries)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/ef/core/querying/sql-queries">EF Core: SQL queries (FromSql, SqlQuery, injection)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-10.0/whatsnew">What's new in EF Core 10</a></li>
+    <li><a href="https://learn.microsoft.com/sql/relational-databases/user-defined-functions/scalar-udf-inlining">SQL Server: Scalar UDF inlining</a></li>
+    <li><a href="https://learn.microsoft.com/sql/relational-databases/performance/parameter-sensitive-plan-optimization">SQL Server: Parameter Sensitive Plan optimization</a></li>
+    <li><a href="https://milanjovanovic.tech/blog/ef-core-vs-dapper">EF Core vs Dapper: when to use each (Milan Jovanović)</a></li>
+  </ul>
+  <p class="note warn">Database locking and online-operation behavior varies by engine, version and edition. Verify against your platform before relying on it in a production change.</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="themeBtn" type="button">Toggle theme</button>
+
+<script>
+{
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- Interview questions ---------- */
+const Q = [
+// [topic, level, question, answer]
+["EF Core","mid","What is the difference between IQueryable and IEnumerable, and why does it matter for performance?","`IQueryable` builds an expression tree that the provider translates to SQL, so filters run in the database. `IEnumerable` runs in memory. Calling an `IEnumerable` method (or `ToList()`) too early pulls every row into the app before filtering."],
+["EF Core","mid","What is the N+1 problem and how do you fix it in EF Core?","One query for a list plus one per item for related data. Fix with projection (`Select` into a DTO), eager loading (`Include`), or one `IN` query for a set of keys. Avoid lazy loading in web apps."],
+["EF Core","mid","When do you use AsNoTracking?","For read-only queries. It skips change-tracking snapshots and identity resolution, so it uses less memory and CPU. Projections to DTOs are untracked anyway."],
+["EF Core","sr","What is cartesian explosion and how does AsSplitQuery help?","Including two or more collections in one JOIN multiplies rows (rooms × bookings). `AsSplitQuery` loads each collection in a separate query. Trade-off: more round trips and no single consistent snapshot unless you use a transaction."],
+["EF Core","sr","When would you use a compiled query?","For a small number of very hot queries where profiling shows LINQ translation overhead. EF already caches translations by query shape, so most queries gain little."],
+["EF Core","mid","What do ExecuteUpdate and ExecuteDelete do and what do they bypass?","They run one set-based UPDATE or DELETE without loading entities (EF Core 7+). They bypass the change tracker, SaveChanges interceptors and any in-memory domain logic, and already-tracked entities are not updated."],
+["EF Core","sr","Why is DbContext pooling useful and what is the catch?","It reuses context instances to cut allocation and setup cost in high-throughput apps. The catch: state stored in custom fields on the context (like tenant id) is not reset automatically."],
+["EF Core","mid","Is DbContext thread-safe? What happens with Task.WhenAll on one context?","No. Running two operations at once on one context throws \"A second operation was started on this context instance\". Use separate contexts from `IDbContextFactory` for parallel queries."],
+["EF Core","sr","How do you see the SQL that EF Core generates?","`ToQueryString()` for one query, `LogTo` or the `Microsoft.EntityFrameworkCore.Database.Command` log category for all commands, `TagWith` to label queries in traces and Query Store."],
+["EF Core","sr","How do you handle optimiztic concurrency in EF Core?","Add a concurrency token such as a `[Timestamp]` rowversion. EF adds it to the UPDATE's WHERE clause. If no row matches, `DbUpdateConcurrencyException` is thrown; return 409 or reload and merge."],
+["EF Core","lead","Your team uses a generic repository over EF Core that returns List<T>. What problems would you raise?","It hides `IQueryable`, so callers filter in memory and over-fetch; it duplicates what `DbSet` already provides; it makes projection and pagination hard. Prefer use-case-specific query services or using `DbContext` directly in the application layer."],
+["EF Core","sr","Why does EnableRetryOnFailure break manual transactions, and how do you fix it?","The strategy cannot retry a transaction it did not start. Wrap the transaction in `Database.CreateExecutionStrategy().ExecuteAsync(...)` so the whole unit is retried."],
+["EF Core","mid","What is the difference between FromSql and FromSqlRaw?","`FromSql` takes an interpolated string and turns each value into a parameter, so it is safe from injection. `FromSqlRaw` takes a plain string; concatenating input into it is a SQL injection risk."],
+["EF Core","sr","How can you query an unmapped DTO with raw SQL in EF Core?","`Database.SqlQuery<T>($\"...\")` (EF8+) maps results to any type without adding it to the model. EF7 supported scalar results only."],
+["Data access","mid","When would you choose Dapper over EF Core?","Read-heavy hot paths, reporting queries, flat DTOs, stored procedures and multi-result sets where you want exact SQL control and minimal overhead. Keep EF Core for writes with change tracking and domain rules."],
+["Data access","sr","Are stored procedures faster than parameterized queries?","Not inherently. SQL Server caches and reuses plans for parameterized queries too. Procedures help when they keep set-based, multi-step work next to the data and cut round trips, or for security and DBA ownership."],
+["Data access","sr","When would you not use a stored procedure?","For business rules that change often, logic that needs C# unit tests and refactoring, or simple CRUD that EF handles well. Splitting logic across C# and SQL also complicates versioning and deploys."],
+["Data access","lead","How would you design data access for a CQRS-style service?","Commands through EF Core with an aggregate and change tracking; queries through projected EF queries or Dapper returning DTOs, possibly from read-optimized views. Keep both behind use-case services and share the connection string, not the model."],
+["Data access","mid","How do you insert 500,000 rows efficiently?","`SqlBulkCopy` (or a library wrapping it) with batches, inside a transaction if needed. Not `SaveChanges` per row. Disable or account for triggers and validate data first."],
+["Data access","sr","How do you pass a list of 5,000 ids to SQL Server efficiently?","A table-valued parameter (Dapper `AsTableValuedParameter`), a JSON parameter with `OPENJSON`, or a temp table. For `Contains` over a list, EF Core 8 and 9 send one JSON parameter and EF Core 10 defaults to padded scalar parameters, so plans stay reusable. Avoid building a giant `IN (...)` string."],
+["SQL & indexes","mid","What is the difference between a clustered and a nonclustered index?","The clustered index is the table data sorted by its key; only one per table. A nonclustered index is a separate sorted structure with pointers to rows; you can have many."],
+["SQL & indexes","mid","What is a covering index?","An index that contains every column a query needs, usually via `INCLUDE`, so the engine does not need a key lookup back to the table."],
+["SQL & indexes","sr","How do you choose column order in a composite index?","Equality predicates first, then the range or sort column, then `INCLUDE` the selected columns. An index on (A, B) helps queries filtering on A, or A and B, but not B alone."],
+["SQL & indexes","mid","What does sargable mean? Give examples.","A predicate the engine can satisfy with an index seek. `YEAR(Col) = 2026`, `LOWER(Col) = @x`, `LIKE '%x'` and implicit conversions are not sargable; rewrite as ranges, compare directly, use `LIKE 'x%'`, match types."],
+["SQL & indexes","sr","Why can a varchar column be slow when queried from .NET?",".NET sends strings as `nvarchar` by default; comparing to `varchar` causes an implicit conversion on the column, which can prevent a seek. Map with `IsUnicode(false)` in EF or `DbString { IsAnsi = true }` in Dapper."],
+["SQL & indexes","sr","Why are scalar UDFs a performance risk in SQL Server?","Before SQL Server 2019 they execute once per row and block parallelism. 2019+ can inline eligible ones at compatibility level 150. Prefer inline table-valued functions or computed columns."],
+["SQL & indexes","sr","What is parameter sniffing and how do you fix it?","The plan is built for the first parameter values and reused for others; with skewed data that plan can be bad for some inputs. Fixes: Query Store plan forcing, `OPTION (RECOMPILE)`, `OPTIMIZE FOR`, PSP optimization in SQL Server 2022+, or separate code paths."],
+["SQL & indexes","mid","What are the costs of adding an index?","Slower inserts, updates and deletes; more storage; more maintenance. Every index must earn its place through read benefit."],
+["SQL & indexes","sr","Why is OFFSET pagination slow on deep pages, and what is the alternative?","The engine still reads and discards all skipped rows. Keyset pagination seeks from the last seen key using an index, so cost stays constant."],
+["SQL & indexes","sr","How do you read an execution plan to find a problem?","Look for scans on large tables, key lookups in loops, big differences between estimated and actual rows, implicit conversion warnings, sorts and spills, and the operators with the highest cost and actual time."],
+["SQL & indexes","lead","A query is fast in SSMS but slow from the application. Why?","Different SET options (such as ARITHABORT) give a different cached plan, parameter sniffing, different parameter types (nvarchar vs varchar), or the app runs it with different parameter values. Compare the actual plans and parameters."],
+["SQL & indexes","mid","What is a deadlock and how do you reduce them?","Two transactions each hold a lock the other needs. Reduce by accessing tables in a consistent order, keeping transactions short, using appropriate indexes, and retrying deadlock victims (error 1205)."],
+["SQL & indexes","sr","What is a filtered index and when would you use it?","An index over a subset of rows, such as `WHERE IsDeleted = 0` or open orders. Smaller and cheaper to maintain; queries must include a matching predicate."],
+["Async","mid","Why should you avoid .Result and .Wait() in ASP.NET Core?","They block a thread-pool thread while waiting. Under load this causes thread-pool starvation and huge latency. In UI or classic ASP.NET they can also deadlock."],
+["Async","mid","Why is async void dangerous?","Callers cannot await it, and exceptions are raised on the thread pool where they can crash the process. Use it only for event handlers."],
+["Async","mid","What happens to an exception in an unawaited Task?","It is not observed. Since .NET 4.5 the process does not crash; it surfaces only via `TaskScheduler.UnobservedTaskException` when the task is collected. The failure is effectively silent."],
+["Async","mid","How does CancellationToken work in ASP.NET Core?","A `CancellationToken` action parameter binds to `HttpContext.RequestAborted`, which fires when the client disconnects. Pass it to every async I/O call so abandoned work stops."],
+["Async","sr","How do you run background work from a request safely?","Enqueue to a bounded `Channel<T>` consumed by a `BackgroundService` that creates its own DI scope, or use an outbox table for work that must survive restarts. Never `Task.Run` with scoped services."],
+["Async","sr","When would you use ValueTask instead of Task?","On hot paths where the result is often available synchronously (cached values), to avoid allocating a Task. Do not await a ValueTask more than once."],
+["Async","sr","What does ConfigureAwait(false) do and when does it matter?","It tells the continuation not to resume on the captured context. ASP.NET Core has no synchronization context, so it matters mainly in libraries used by UI or legacy apps."],
+["Async","lead","How would you diagnose thread-pool starvation in production?","`dotnet-counters` showing a growing thread-pool queue and thread count, rising latency with low CPU, and dumps showing threads blocked on `.Result` or sync I/O. Fix the blocking calls rather than raising minimum threads."],
+["Performance","mid","Why should HttpClient not be created per request?","Each disposed client closes its connections, which sit in TIME_WAIT; under load the host runs out of ports. Use `IHttpClientFactory` or a shared client with `PooledConnectionLifetime` so DNS changes are picked up."],
+["Performance","sr","What does a circuit breaker do?","After a threshold of failures it stops calling the dependency for a period and fails fast, protecting both sides and letting the dependency recover. `AddStandardResilienceHandler` includes one."],
+["Performance","sr","Which requests are safe to retry?","Idempotent ones: GET, PUT with the same body, DELETE, or POST with an idempotency key. Use exponential backoff with jitter and a total time budget."],
+["Performance","mid","How can an in-memory cache cause an outage?","No expiry and high-cardinality keys make memory grow until the process is killed. Use expiry, a size limit and bounded keys."],
+["Performance","sr","What is a cache stampede and how do you prevent it?","Many requests miss an expired hot key at once and all hit the database. Prevent with single-flight loading (HybridCache), expiry jitter or background refresh."],
+["Performance","sr","What is the Large Object Heap and why care?","Objects of 85,000 bytes or more go there; it is collected only in gen 2 and not compacted by default, so frequent large allocations cause fragmentation and expensive GCs. Stream data and pool buffers."],
+["Performance","mid","How would you profile a slow .NET API?","Start with APM traces to find the slow span (often a query or HTTP call). Then `dotnet-counters` for GC, thread pool and exceptions, `dotnet-trace` for CPU, and BenchmarkDotNet for micro-level changes."],
+["Performance","sr","When is LINQ a performance problem?","In tight hot loops where delegate calls and enumerator allocations add up, or when it hides multiple enumeration of an expensive sequence. Most business code should keep LINQ for readability."],
+["Design","mid","When do you use an interface versus an abstract class?","Interface for a contract or capability, many per class, easy to mock. Abstract class to share real code and state with a constructor and a template method. One base class only."],
+["Design","sr","What are default interface methods and when would you use them?","C# 8+ lets interfaces provide method bodies, mainly so you can add members without breaking existing implementers. Use sparingly; they are not a replacement for a base class."],
+["Design","sr","What are static abstract interface members used for?","C# 11+ lets interfaces declare static members that implementers must provide, enabling generic math (`INumber<T>`) and generic factory methods."],
+["Design","mid","What are extension methods and when should you avoid them?","Static methods callable like instance methods on a type you do not own. Avoid them for logic that needs injected dependencies, hidden I/O, or extending very common types."],
+["Design","sr","Why should a query helper extension take IQueryable<T> rather than IEnumerable<T>?","Called on a DbSet, an `IEnumerable` extension forces the query to execute and filters in memory. An `IQueryable` extension with expression lambdas stays translatable to SQL."],
+["Design","mid","When would you use a record?","For DTOs, API contracts, messages and value objects where value equality and immutability are wanted. Not for EF entities whose identity is their key."],
+["Design","sr","Why seal classes by default?","It prevents unintended inheritance, makes intent clear and allows the JIT to devirtualize calls. CA1852 flags internal types that can be sealed."],
+["Design","sr","Why is static mutable state dangerous in a web app?","It is shared across all requests and threads, so one request can overwrite another's data and collections become corrupted. Use scoped services for per-request state."],
+["Design","lead","How do you decide whether to add an abstraction?","Add it at real boundaries: a second implementation, a needed test double, or a layer boundary in Clean Architecture. Otherwise it adds indirection without value."],
+["Design","sr","Explain the template method pattern with an example.","An abstract base defines the algorithm and calls abstract steps that subclasses implement, such as an import job with Parse, Validate and Save. The sequence stays fixed and tested in one place."],
+["DI","mid","Explain transient, scoped and singleton lifetimes.","Transient: new on every resolution. Scoped: one per request or scope (DbContext). Singleton: one for the app's lifetime and must be thread-safe."],
+["DI","sr","What is a captive dependency?","A longer-lived service holding a shorter-lived one, such as a singleton holding a scoped DbContext. Enable `ValidateScopes` and `ValidateOnBuild` to catch it at startup."],
+["DI","sr","How do you use a scoped service from a singleton or BackgroundService?","Inject `IServiceScopeFactory`, create a scope per unit of work, resolve the scoped service from it and dispose the scope afterwards."],
+["Deployment","mid","What is the difference between liveness and readiness probes?","Liveness: is the process alive (restart if not). Readiness: can it serve traffic now (remove from load balancer if not). Keep dependency checks out of liveness."],
+["Deployment","sr","How do you rename a column without downtime?","Expand/contract: add the new column, write to both, backfill in batches, switch reads, stop writing the old one, drop it in a later release."],
+["Deployment","sr","Why should migrations not run on application startup?","Several instances race to apply them, a long migration blocks the app becoming healthy, and failures crash startup. Run them as a reviewed pipeline step with a script or migration bundle."],
+["Deployment","sr","Which schema changes can lock a large table?","Offline index creation, column type changes, adding NOT NULL columns that rewrite rows (engine and version dependent), and large single-transaction backfills."],
+["Deployment","mid","What is a feature flag and why use one?","A runtime switch that turns code paths on or off. It separates deployment from release, enables gradual rollout and allows turning off a broken feature without redeploying."],
+["Deployment","sr","How does graceful shutdown work in ASP.NET Core?","On SIGTERM the host stops accepting requests, lets in-flight requests finish, and signals `stoppingToken` to background services, up to `HostOptions.ShutdownTimeout`."],
+["Deployment","lead","How do you make a release reversible when it includes a database change?","Make the schema change additive and compatible with the previous app version, deploy it separately or first, keep destructive steps for a later release, and test the rollback path."],
+["Observability","mid","What is structured logging?","Logs with named properties (`\"Order {OrderId} failed\"`, id) rather than interpolated strings, so you can search and aggregate by field."],
+["Observability","sr","What should a good error log line contain?","The exception object (for the stack trace), trace ID, business identifiers, the operation and its inputs that are safe to log, and no secrets."],
+["Observability","sr","Logs, metrics and traces: what is each for?","Metrics tell you something is wrong (rates, latency percentiles) and drive alerts. Traces show where in a request the time went. Logs explain why at a specific point."],
+["Observability","lead","An API's p99 latency doubled after a deploy but averages look fine. How do you investigate?","Compare traces of slow requests before and after, look for a new query or dependency call, check for lock waits or GC pauses, and segment by endpoint and tenant to find the affected subset."],
+["Scenario","sr","Page load time grows month after month with no code changes. What do you suspect?","Queries whose cost grows with data: N+1, missing indexes, unbounded lists, offset pagination on deep pages, or a cache keyed on growing data. Check query counts per request and execution plans."],
+["Scenario","sr","Calls to a healthy downstream service start failing with socket errors under load. Why?","Likely socket exhaustion from creating HttpClient per request. Confirm with TIME_WAIT counts and switch to IHttpClientFactory."],
+["Scenario","sr","Memory grows steadily and the container restarts weekly. How do you investigate?","Take a `dotnet-gcdump` or memory dump, find the types holding the most retained size, check for caches without expiry, static collections, event handler leaks and undisposed resources."],
+["Scenario","lead","A payment was charged but the order shows failed. How do you design against this?","Idempotency keys on the charge, an outbox to record intent before calling the provider, an \"outcome unknown\" state with reconciliation against the provider, and alerts on that state."],
+["Scenario","lead","A migration took production down for 10 minutes. What changes would you make to the process?","Review generated SQL against production row counts, require online index builds and lock timeouts, batch backfills, run migrations as a separate step, test on a production-sized copy, and use expand/contract."],
+["Scenario","sr","Two users booked the same room for the same night. How do you prevent it?","Enforce it in the database: a unique constraint where possible, or a serializable transaction or application lock around check and insert, plus optimiztic concurrency on the room's availability."],
+["Scenario","lead","How would you decide between EF Core, Dapper and a stored procedure for a new monthly billing job over 2 million rows?","Set-based SQL near the data (a stored procedure or a batched `ExecuteSql`) for generation, idempotent so it can be re-run; EF Core for single-bill edits afterward; Dapper or projections for reports. Measure with production-sized data."]
+];
+
+const LV = {mid:"Mid", sr:"Senior", lead:"Lead"};
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const topics = ["All", ...new Set(Q.map(q => q[0]))];
+let topic = "All";
+document.getElementById('qTotal').textContent = Q.length;
+
+const chips = document.getElementById('qChips');
+chips.innerHTML = topics.map(t => '<button type="button" class="chip" aria-pressed="' + (t === "All") + '" data-t="' + esc(t) + '">' + esc(t) + '</button>').join('');
+
+const list = document.getElementById('qList');
+list.innerHTML = Q.map((q, i) =>
+  '<details class="qa" data-t="' + esc(q[0]) + '" data-s="' + esc((q[2] + ' ' + q[3]).toLowerCase()) + '">' +
+  '<summary><span class="qn">Q' + (i + 1) + '</span><span class="qt">' + fmt(q[2]) + ' <span class="cat">· ' + esc(q[0]) + '</span></span><span class="lvl ' + q[1] + '">' + LV[q[1]] + '</span></summary>' +
+  '<div class="ans"><p>' + fmt(q[3]) + '</p></div></details>').join('');
+
+const search = document.getElementById('qSearch');
+const count = document.getElementById('qCount');
+const filter = () => {
+  const term = search.value.trim().toLowerCase();
+  let shown = 0;
+  list.querySelectorAll('.qa').forEach(d => {
+    const ok = (topic === "All" || d.dataset.t === topic) && (!term || d.dataset.s.includes(term));
+    d.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  count.textContent = shown + ' of ' + Q.length + ' questions';
+};
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  topic = b.dataset.t;
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  filter();
+});
+search.addEventListener('input', filter);
+filter();
+
+/* ---------- Syntax highlighting ---------- */
+const KW = {
+  cs: new Set("public private protected internal static readonly const class record struct interface abstract sealed override virtual async await return new var if else foreach for while try catch finally when throw using namespace void int long bool string decimal double object byte true false null this base is not and or switch default out ref in partial get set init where typeof nameof yield break continue params".split(" ")),
+  sql: new Set("select from where and or not in exists join left right inner outer on as group by order asc desc insert into values update set delete create alter drop table index procedure function returns return begin end declare cursor fetch next open close deallocate while if else with include online nocount xact_abort persisted add null is like between case when then top count primary key unique clustered nonclustered concurrently option recompile exec go".split(" "))
+};
+const RE = {
+  cs: /(\/\/[^\n]*)|(\$?@?"(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)')|(\b\d[\d_]*(?:\.\d+)?[mMdDfFL]?\b)|(\b[A-Za-z_]\w*\b)/g,
+  sql: /(--[^\n]*)|(N?'(?:[^'\n]|'')*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)/g
+};
+const hl = (src, lang) => {
+  const re = RE[lang], kw = KW[lang];
+  let out = '', last = 0, m;
+  re.lastIndex = 0;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const t = m[0];
+    if (m[1]) out += '<span class="cm">' + esc(t) + '</span>';
+    else if (m[2] || (lang === 'cs' && m[3])) out += '<span class="str">' + esc(t) + '</span>';
+    else if ((lang === 'cs' && m[4]) || (lang === 'sql' && m[3])) out += '<span class="n">' + esc(t) + '</span>';
+    else if (kw.has(lang === 'sql' ? t.toLowerCase() : t)) out += '<span class="kw">' + esc(t) + '</span>';
+    else out += esc(t);
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+};
+document.querySelectorAll('pre.cs, pre.sql').forEach(pre => {
+  pre.innerHTML = hl(pre.textContent, pre.classList.contains('sql') ? 'sql' : 'cs');
+});
+
+/* ---------- Copy buttons ---------- */
+document.querySelectorAll('.code').forEach(box => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Copy';
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(box.querySelector('pre').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+  });
+  box.appendChild(btn);
+});
+
+/* ---------- Theme toggle (remembered per browser) ---------- */
+const root = document.documentElement;
+try { const saved = localStorage.getItem('pe-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const dark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const next = dark ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('pe-theme', next); } catch (e) {}
+});
+
+/* ---------- Active section in nav ---------- */
+const links = [...document.querySelectorAll('nav a')];
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('main section').forEach(s => navObs.observe(s));
+}
+</script>
+</body>
+</html>

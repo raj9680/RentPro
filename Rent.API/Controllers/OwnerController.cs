@@ -79,7 +79,7 @@ namespace Rent.API.Controllers
 
             if(data != null && data.Id > 0)
             {
-                return Ok(new ApiResponse<FloorHierarchyResponse>
+                return Ok(new ApiResponse<FloorAddResponse>
                 {
                     Success = true,
                     Data = data,
@@ -88,7 +88,7 @@ namespace Rent.API.Controllers
                 });
             }
 
-            return BadRequest(new ApiResponse<FloorHierarchyResponse>
+            return BadRequest(new ApiResponse<FloorAddResponse>
             {
                 Success = false,
                 Data = new(),
@@ -96,6 +96,33 @@ namespace Rent.API.Controllers
                 Errors = []
             });
             
+        }
+
+
+        [Authorize(Roles = "Owner")]
+        [HttpPost("{id:int}")]
+        public async Task<ActionResult> AddFlat(int id, FlatAddRequest model)
+        {
+            var data = await _ownerService.AddFlatAsync(id, model);
+
+            if(data != null && data.Id > 0)
+            {
+                return Ok(new ApiResponse<FlatAddResponse>
+                {
+                    Success = true,
+                    Data = data,
+                    Message = "Flat added succesfully",
+                    Errors = []
+                });
+            }
+
+            return BadRequest(new ApiResponse<FlatAddResponse>
+            {
+                Success = false,
+                Data = new(),
+                Message = "Something goes wrong",
+                Errors = []
+            });
         }
     }
 }

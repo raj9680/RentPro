@@ -11,6 +11,10 @@ namespace Rent.Application.Interfaces.IRepository
 
         Task<int> AddFloorAsync(int id, Floor floor);
 
-        Task<FloorHierarchyResponse> ListFloorHierarchyResponse(int propId, int floorId);
+        Task<FloorAddResponse> ListFloorHierarchyResponse(int propId, int floorId);
+
+        Task<int> AddFlatAsync(int floorId, Flat floor);
+
+        Task<FlatAddResponse> FlatResponseAsync(int floorId, int flatId);
     }
 }

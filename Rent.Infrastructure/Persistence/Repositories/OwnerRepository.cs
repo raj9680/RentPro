@@ -74,7 +74,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
         }
 
 
-        public async Task<FloorHierarchyResponse>? ListFloorHierarchyResponse(int propId, int floorId)
+        public async Task<FloorAddResponse>? ListFloorHierarchyResponse(int propId, int floorId)
         {
             var data = await _dbContext.Floors
                         .Include(fl => fl.Flats)
@@ -82,9 +82,9 @@ namespace Rent.Infrastructure.Persistence.Repositories
                                 .ThenInclude(r => r.Beds)
                         .FirstOrDefaultAsync(x => x.PropId == propId && x.Id == floorId);
             if (data == null)
-                return new FloorHierarchyResponse();
+                return new FloorAddResponse();
 
-            return new FloorHierarchyResponse
+            return new FloorAddResponse
             {
                 Id = data.Id,
                 Name = data.Name,
@@ -92,8 +92,52 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 Capacity = 4,
                 MonthlyRent = 2000,
                 SecurityDeposit = 1500,
-                Status = "Active",
-                Flats = new()
+                Status = "Active"
+            };
+        }
+
+        public async Task<int> AddFlatAsync(int floorId, Flat flat)
+        {
+            try
+            {
+                bool isFloor = await _dbContext.Floors
+                    .AnyAsync(f => f.Id == floorId);
+
+                if (!isFloor)
+                    return 0;
+
+                flat.FloorId = floorId;
+
+                await _dbContext.Flats.AddAsync(flat);
+                await _dbContext.SaveChangesAsync();
+                return flat.Id;
+            }
+            catch (DbUpdateException ex)
+            {
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                return 0;
+            }
+        }
+
+        public async Task<FlatAddResponse> FlatResponseAsync(int floorId, int flatId)
+        {
+            var data = await _dbContext.Flats.Where(fl => fl.Id == flatId && fl.FloorId == floorId).FirstOrDefaultAsync();
+
+            if (data == null)
+                return new FlatAddResponse();
+
+            return new FlatAddResponse
+            {
+                Id = data.Id,
+                Name = data.Name,
+                Type = "Flat",
+                Capacity = 8,
+                MonthlyRent = 2200,
+                SecurityDeposit = 2100,
+                Status = "Active"
             };
         }
     }

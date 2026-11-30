@@ -68,3 +68,27 @@ function buildFloorRow(f) {
         '</div>' +
         '</div>';
 }
+
+
+// Add Flat Js
+let floorId = null;
+$(document).on('click', '[data-modal-open="space-modal-flat"]', function () {
+    floorId = $(this).data('floor-id');
+});
+
+$('#space-form-flat').on('submit', function (e) {
+    e.preventDefault();
+
+    $.ajax({
+        url: '/owner/AddFlat?floorId=' + floorId,
+        type: 'POST',
+        data: $(this).serialize(),
+
+        success: function (res) {
+            console.log(res);
+        },
+        error: function () {
+            console.log("something goes wrong");
+        }
+    });
+});

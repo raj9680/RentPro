@@ -269,6 +269,10 @@
       "PackagePath": "staticwebassets\\assets\\js\\common\\charts.js"
     },
     {
+      "Id": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
+      "PackagePath": "staticwebassets\\assets\\js\\custom\\property.js"
+    },
+    {
       "Id": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\pages\\dropzone.js",
       "PackagePath": "staticwebassets\\assets\\js\\pages\\dropzone.js"
     },
