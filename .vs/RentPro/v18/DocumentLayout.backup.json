@@ -3,40 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\wwwroot\\assets\\js\\custom\\property.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\wwwroot\\assets\\js\\custom\\property.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{047D3B44-CCE5-48BB-BE1E-B70815DD2FCB}|Rent.Infrastructure\\Rent.Infrastructure.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.infrastructure\\persistence\\repositories\\ownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{047D3B44-CCE5-48BB-BE1E-B70815DD2FCB}|Rent.Infrastructure\\Rent.Infrastructure.csproj|solutionrelative:rent.infrastructure\\persistence\\repositories\\ownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\auth\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\auth\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\views\\shared\\_sidebarpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\shared\\_sidebarpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|c:\\users\\aryan\\onedrive\\desktop\\rentpro\\rent.api\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|solutionrelative:rent.api\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,122 +30,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "OwnerController.cs",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
-              "RelativeDocumentMoniker": "Rent.UI\\Controllers\\OwnerController.cs",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
-              "RelativeToolTip": "Rent.UI\\Controllers\\OwnerController.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAADwv0UAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "OwnerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "RelativeDocumentMoniker": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "RelativeToolTip": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAIAwwJYAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T16:14:59.219Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "OwnerService.cs",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
-              "RelativeDocumentMoniker": "Rent.UI\\Services\\OwnerService.cs",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
-              "RelativeToolTip": "Rent.UI\\Services\\OwnerService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T16:15:07.45Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-01T23:07:04.972Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Property.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Owner\\Property.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Owner\\Property.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAHEAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T16:15:22.945Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Auth\\Login.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Auth\\Login.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Auth\\Login.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Auth\\Login.cshtml",
-              "ViewState": "AgIAADEAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T18:06:20.624Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T18:05:35.575Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "property.js",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "RelativeDocumentMoniker": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "RelativeToolTip": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-29T18:04:06.073Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Auth\\Register.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Auth\\Register.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Auth\\Register.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Auth\\Register.cshtml",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAAAA0AAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T18:08:13.881Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "_SidebarPartial.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_SidebarPartial.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Shared\\_SidebarPartial.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_SidebarPartial.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Shared\\_SidebarPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T18:05:12.478Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "_ValidationScriptsPartial.cshtml",
-              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.UI\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAD2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-29T18:06:39.619Z",
+              "Title": "OwnerController.cs",
+              "DocumentMoniker": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.API\\Controllers\\OwnerController.cs",
+              "RelativeDocumentMoniker": "Rent.API\\Controllers\\OwnerController.cs",
+              "ToolTip": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.API\\Controllers\\OwnerController.cs",
+              "RelativeToolTip": "Rent.API\\Controllers\\OwnerController.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAAwIQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T22:57:07.365Z",
               "EditorCaption": ""
             }
           ]

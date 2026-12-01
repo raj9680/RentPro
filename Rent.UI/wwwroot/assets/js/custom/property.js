@@ -144,7 +144,7 @@ function buildFlatRow(f, floorId) {
         '<span>' + escapeHtml(f.name) + '</span>' +
         '</div>' +
         '<div role="cell">' + escapeHtml(f.type) + '</div>' +
-        '<div role="cell">' + escapeHtml(f.capacity) + 'people</div>' +
+        '<div role="cell">' + escapeHtml(f.capacity) + ' people</div>' +
         '<div role="cell">' + escapeHtml(f.monthlyRent) + '</div>' +
         '<div role="cell"><span class="pill pill-grey">Blocked</span></div>' +
         '<div class="tree-actions" role="cell">' +

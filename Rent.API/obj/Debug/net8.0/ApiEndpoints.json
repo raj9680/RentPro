@@ -33,6 +33,27 @@
   },
   {
     "ContainingType": "Rent.API.Controllers.OwnerController",
+    "Method": "AddFlat",
+    "RelativePath": "api/Owner/AddFlat/{id}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "model",
+        "Type": "Rent.Contracts.DTOs.Owner.FlatAddRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.OwnerController",
     "Method": "AddFloor",
     "RelativePath": "api/Owner/AddFloor/{id}",
     "HttpMethod": "POST",
@@ -47,6 +68,27 @@
       {
         "Name": "model",
         "Type": "Rent.Contracts.DTOs.Owner.FloorAddRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.OwnerController",
+    "Method": "AddRoom",
+    "RelativePath": "api/Owner/AddRoom/{flatid}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "flatId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "model",
+        "Type": "Rent.Contracts.DTOs.Owner.RoomAddRequest",
         "IsRequired": true
       }
     ],

@@ -124,5 +124,32 @@ namespace Rent.API.Controllers
                 Errors = []
             });
         }
+
+
+        [Authorize(Roles = "Owner")]
+        [HttpPost("{flatid:int}")]
+        public async Task<ActionResult> AddRoom(int flatId, RoomAddRequest model)
+        {
+            var data = await _ownerService.AddRoomAsync(flatId, model);
+
+            if(data != null && data.Id > 0)
+            {
+                return Ok(new ApiResponse<RoomAddResponse>
+                {
+                    Success = true,
+                    Data = data,
+                    Message = "Room added successfully",
+                    Errors = []
+                });
+            }
+
+            return BadRequest(new ApiResponse<RoomAddResponse>
+            {
+                Success = false,
+                Data = new(),
+                Message = "Something goes wrong!",
+                Errors = []
+            });
+        }
     }
 }

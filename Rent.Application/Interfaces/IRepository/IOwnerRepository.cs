@@ -16,5 +16,9 @@ namespace Rent.Application.Interfaces.IRepository
         Task<int> AddFlatAsync(int floorId, Flat floor);
 
         Task<FlatAddResponse> FlatResponseAsync(int floorId, int flatId);
+
+        Task<int> AddRoomAsync(int flatId, Room model);
+
+        Task<RoomAddResponse> RoomAddResponseAsync(int flatId, int roomId);
     }
 }

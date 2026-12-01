@@ -96,6 +96,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
             };
         }
 
+
         public async Task<int> AddFlatAsync(int floorId, Flat flat)
         {
             try
@@ -122,6 +123,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
             }
         }
 
+
         public async Task<FlatAddResponse> FlatResponseAsync(int floorId, int flatId)
         {
             var data = await _dbContext.Flats.Where(fl => fl.Id == flatId && fl.FloorId == floorId).FirstOrDefaultAsync();
@@ -139,6 +141,53 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 SecurityDeposit = 2100,
                 Status = "Active"
             };
+        }
+
+
+        public async Task<int> AddRoomAsync(int flatId, Room model)
+        {
+            bool data = await _dbContext.Flats.AnyAsync(x => x.Id == flatId);
+
+            if (!data)
+                return 0;
+
+            try
+            {
+                model.FlatId = flatId;
+                _dbContext.Rooms.Add(model);
+                await _dbContext.SaveChangesAsync();
+
+            } catch(DbUpdateException) {
+                return 0;
+
+            } catch (Exception) {
+                return 0;
+            }
+
+            return model.Id;
+        }
+
+
+        public async Task<RoomAddResponse> RoomAddResponseAsync(int flatId, int roomId)
+        {
+            var data = await _dbContext.Rooms.Where(r => r.Id == roomId && r.FlatId == flatId).FirstOrDefaultAsync();
+
+            if(data != null && data.Id == roomId)
+            {
+                return new RoomAddResponse
+                {
+                    Id = data.Id,
+                    Name = data.Name,
+                    Type = "Room",
+                    Capacity = 8,
+                    MonthlyRent = 2200,
+                    SecurityDeposit = 2100,
+                    Status = "Active"
+
+                };
+            }
+
+            return new RoomAddResponse();
         }
     }
 }
