@@ -64,10 +64,8 @@ namespace Rent.UI.Controllers
 
             if(result != null && result.Data != null && result.Data.Id > 0)
             {
-                ViewBag.FloorData = result.Data;
                 return new JsonResult(result.Data);
             }
-
             return new JsonResult(result);
         }
 
@@ -78,7 +76,12 @@ namespace Rent.UI.Controllers
         {
             var result = await _ownerService.AddFlatAsync(floorId, model.AddFlat);
 
-            return View();
+            if(result != null && result.Data != null && result.Data.Id > 0)
+            {
+                return new JsonResult(result.Data);
+            }
+
+            return new JsonResult(result);
         }
     }
 }

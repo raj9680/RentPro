@@ -214,7 +214,62 @@ namespace Rent.UI.Services
 
         public async Task<ApiResult<FlatAddResponse>> AddFlatAsync(int floorId, FlatAddRequest model)
         {
-            return new ApiResult<FlatAddResponse>();
+            ApiResult<FlatAddResponse> result = new ApiResult<FlatAddResponse>();
+            HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+            string requestJson = JsonSerializer.Serialize(model, _jsonOptions);
+
+            try
+            {
+                using (StringContent content = new StringContent(requestJson, Encoding.UTF8, "application/json"))
+                using(HttpResponseMessage response = await httpClient.PostAsync($"api/owner/addflat/{floorId}", content))
+                {
+                    string responseJson = await response.Content.ReadAsStringAsync();
+
+                    if (!string.IsNullOrWhiteSpace(responseJson))
+                    {
+                        try
+                        {
+                            ApiResponse<FlatAddResponse>? body = JsonSerializer.Deserialize<ApiResponse<FlatAddResponse>>(responseJson, _jsonOptions);
+
+                            if (body != null)
+                            {
+                                result.Data = body.Data;
+                                result.Message = body.Message;
+                                result.Errors = body.Errors;
+                            }
+                        } catch (JsonException)
+                        {
+                            result.Success = false;
+                        }
+                    }
+                }
+            } catch (HttpRequestException)
+            {
+                result.StatusCode = HttpStatusCode.ServiceUnavailable;
+                result.Success = false;
+                result.Message = "Service unavailable try later.";
+                return result;
+            }
+            catch (TaskCanceledException)
+            {
+                result.StatusCode = HttpStatusCode.GatewayTimeout;
+                result.Success = false;
+                result.Message = "Service took too long to respond, try later";
+                return result;
+            }
+
+            if(result.Success && result.Data == null)
+            {
+                result.Success = false;
+            }
+
+            if(!result.Success && result.Message == null)
+            {
+                result.Message = "Login failed, try later";
+            }
+
+            return result;
         }
     }
 }
