@@ -150,7 +150,7 @@ function buildFlatRow(f, floorId) {
         '<div role="cell">' + escapeHtml(f.monthlyRent) + '</div>' +
         '<div role="cell"><span class="pill pill-grey">Blocked</span></div>' +
         '<div class="tree-actions" role="cell">' +
-        '<button type="button" class="btn-icon" title="Add space inside ' + escapeHtml(f.name) + '" aria-label="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal">' +
+        '<button type="button" class="btn-icon" title="Add space inside ' + escapeHtml(f.name) + '" aria-label="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal-room">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#plus"></use></svg>' +
         '</button>' +
         '<button type="button" class="btn-icon" aria-label="Edit ' + escapeHtml(f.name) + '" data-modal-open="space-modal">' +
@@ -188,7 +188,7 @@ $('#space-form-room').on('submit', function (e) {
             var $flat = $('.tree-row[data-id="' + flatId + '"][data-depth="1"]');
 
             if (!$flat.length) {
-                console.log('Floor not found:', $flat);
+                console.log('Flat not found:', $flat);
                 return;
             }
 
@@ -196,7 +196,8 @@ $('#space-form-room').on('submit', function (e) {
             var $row = $(buildRoomRow(res, flatId));
 
             // Find the last row before the next Flat
-            var $lastChild = $flat.nextUntil('.tree-row[data-depth="1"]').last();
+            // Rows that belong to this flat = everything until the next row with depth <= 1
+            var $lastChild = $flat.nextUntil('.tree-row[data-depth="0"], .tree-row[data-depth="1"]').last();
 
             // Insert Room under the selected Flat
             if ($lastChild.length) {
@@ -238,7 +239,7 @@ function buildRoomRow(f, flatId) {
         '<span class="pill pill-grey">Blocked</span>' +
         '</div>' +
         '<div class="tree-actions" role="cell">' +
-        '<button type="button" class="btn-icon" title="Add space inside ' + f.name + '" aria-label="Add space inside ' + f.name + '" data-modal-open="space-modal-room">' +
+        '<button type="button" class="btn-icon" title="Add space inside ' + f.name + '" aria-label="Add space inside ' + f.name + '" data-modal-open="space-modal-bed">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#plus"></use></svg>' +
         '</button>' +
         '<button type="button" class="btn-icon" aria-label="Edit ' + f.name + '" data-modal-open="space-modal">' +

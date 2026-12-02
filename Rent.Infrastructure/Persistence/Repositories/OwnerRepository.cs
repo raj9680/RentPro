@@ -189,5 +189,51 @@ namespace Rent.Infrastructure.Persistence.Repositories
 
             return new RoomAddResponse();
         }
+
+
+        public async Task<int> BedAddAsync(int roomId, Bed model)
+        {
+            bool data = await _dbContext.Rooms.Where(r => r.Id == roomId).AnyAsync();
+
+            if (!data)
+                return 0;
+
+            try
+            {
+                model.RoomId = roomId;
+                _dbContext.Beds.Add(model);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                return 0;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+
+            return model.Id;
+        }
+
+
+        public async Task<BedAddResponse> BedAddResponseAsync(int roomId, int bedId)
+        {
+            var data = await _dbContext.Beds.Where(b => b.RoomId == roomId && b.Id == bedId).FirstOrDefaultAsync();
+
+            if (data == null || data.Id != bedId)
+                return new BedAddResponse();
+
+            return new BedAddResponse
+            {
+                Id = data.Id,
+                Name = data.Name,
+                Type = "Bed",
+                Capacity = 8,
+                MonthlyRent = 2200,
+                SecurityDeposit = 2100,
+                Status = "Active"
+            };
+        }
     }
 }

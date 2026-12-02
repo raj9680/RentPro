@@ -33,6 +33,27 @@
   },
   {
     "ContainingType": "Rent.API.Controllers.OwnerController",
+    "Method": "AddBed",
+    "RelativePath": "api/Owner/AddBed/{roomId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roomId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "model",
+        "Type": "Rent.Contracts.DTOs.Owner.BedAddRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.OwnerController",
     "Method": "AddFlat",
     "RelativePath": "api/Owner/AddFlat/{id}",
     "HttpMethod": "POST",

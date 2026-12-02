@@ -144,5 +144,20 @@ namespace Rent.Application.Services
 
             return await _ownerRepository.RoomAddResponseAsync(flaId, result);
         }
+
+        public async Task<BedAddResponse> AddBedAsync(int roomId, BedAddRequest model)
+        {
+            Bed bed = new Bed
+            {
+                Name = model.Name,
+            };
+
+            int result = await _ownerRepository.BedAddAsync(roomId, bed);
+
+            if (result == 0)
+                return new BedAddResponse();
+
+            return await _ownerRepository.BedAddResponseAsync(roomId, result);
+        }
     }
 }

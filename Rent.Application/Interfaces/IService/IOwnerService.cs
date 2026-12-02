@@ -13,5 +13,7 @@ namespace Rent.Application.Interfaces.IService
         Task<FlatAddResponse> AddFlatAsync(int floorId, FlatAddRequest model);
 
         Task<RoomAddResponse> AddRoomAsync(int flaId, RoomAddRequest model);
+
+        Task<BedAddResponse> AddBedAsync(int roomId, BedAddRequest model);
     }
 }
