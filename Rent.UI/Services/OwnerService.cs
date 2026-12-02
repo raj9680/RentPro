@@ -1,5 +1,6 @@
 ﻿using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services.Api;
+using System.Linq.Expressions;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -87,7 +88,6 @@ namespace Rent.UI.Services
                 return result.Data;
             }
         }
-
 
         public async Task<ApiResult<PropertyHierarchyResponse>> GetPropertyHierarchyAsync(int id)
         {
@@ -271,5 +271,77 @@ namespace Rent.UI.Services
 
             return result;
         }
+
+
+        public async Task<ApiResult<RoomAddResponse>> AddRoomAsync(int flatId, RoomAddRequest model)
+        {
+            try
+            {
+                HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+                string requestJson = JsonSerializer.Serialize(model, _jsonOptions);
+
+                using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+
+                using HttpResponseMessage response = await httpClient.PostAsync($"api/owner/addroom/{flatId}", content);
+
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(responseJson))
+                {
+                    return new ApiResult<RoomAddResponse>
+                    {
+                        Success = false,
+                        Message = "API returned an empty response."
+                    };
+                }
+
+                ApiResponse<RoomAddResponse>? body = JsonSerializer.Deserialize<ApiResponse<RoomAddResponse>>(responseJson, _jsonOptions);
+
+                if (body == null)
+                {
+                    return new ApiResult<RoomAddResponse>
+                    {
+                        Success = false,
+                        Message = "Unable to process API response."
+                    };
+                }
+
+                // return
+                return new ApiResult<RoomAddResponse>
+                {
+                    Success = response.IsSuccessStatusCode && body.Success,
+                    Data = body.Data,
+                    Message = body.Message,
+                    Errors = body.Errors
+                };
+
+            }
+            catch (HttpRequestException)
+            {
+                return new ApiResult<RoomAddResponse>
+                {
+                    Success = false,
+                    Message = "Unable to communicate with the API."
+                };
+            }
+            catch (JsonException)
+            {
+                return new ApiResult<RoomAddResponse>
+                {
+                    Success = false,
+                    Message = "Invalid JSON response received from API."
+                };
+            }
+            catch (Exception)
+            {
+                return new ApiResult<RoomAddResponse>
+                {
+                    Success = false,
+                    Message = "An unexpected error occurred."
+                };
+            }
+        }
+
     }
 }

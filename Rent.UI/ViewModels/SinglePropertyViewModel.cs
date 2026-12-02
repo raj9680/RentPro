@@ -8,5 +8,6 @@ namespace Rent.UI.ViewModels
         public List<FloorResponse>? ListFloors { get; set; }
         public FloorAddRequest? AddFloor { get; set; } = new();
         public FlatAddRequest? AddFlat { get; set; } = new();
+        public RoomAddRequest? AddRoom { get; set; }
     }
 }

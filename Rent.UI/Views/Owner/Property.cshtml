@@ -250,7 +250,7 @@
                                     <div role="cell">@fl.MonthlyRent</div>
                                     <div role="cell"><span class="pill pill-grey">Blocked</span></div>
                                     <div class="tree-actions" role="cell">
-                                        <button type="button" class="btn-icon" title="Add space inside @fl.Name" aria-label="Add space inside @fl.Name" data-modal-open="space-modal">
+                                        <button type="button" class="btn-icon" data-flat-id="@fl.Id" title="Add space inside @fl.Name" aria-label="Add space inside @fl.Name" data-modal-open="space-modal-room">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("plus")'></use></svg>
                                         </button>
                                         <button type="button" class="btn-icon" aria-label="Edit @fl.Name" data-modal-open="space-modal">
@@ -261,8 +261,8 @@
 
                                 @foreach(var r in fl.Rooms)
                                 {
-                                    @* ├── Room *@
-                                    <div class="tree-row" role="row" data-id="@r.Id" data-parent="@fl.Id" data-depth="2">
+                                        @* ├── Room *@
+                                        <div class="tree-row" role="row" data-id="@r.Id" data-parent="@fl.Id" data-depth="2">
                                         <div class="tree-name" role="cell">
                                             <button type="button" class="tree-toggle" aria-label="Collapse @r.Name" aria-expanded="true">
                                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("chevron-down")'></use></svg>
@@ -275,7 +275,7 @@
                                         <div role="cell">@r.MonthlyRent</div>
                                         <div role="cell"><span class="pill pill-grey">Blocked</span></div>
                                         <div class="tree-actions" role="cell">
-                                            <button type="button" class="btn-icon" title="Add space inside @r.Name" aria-label="Add space inside @r.Name" data-modal-open="space-modal">
+                                                                        <button type="button" class="btn-icon" title="Add space inside @r.Name" aria-label="Add space inside @r.Name" data-modal-open="space-modal-room">
                                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("plus")'></use></svg>
                                             </button>
                                             <button type="button" class="btn-icon" aria-label="Edit @r.Name" data-modal-open="space-modal">
@@ -525,6 +525,125 @@
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
                             <button type="submit" class="btn btn-primary">Add space</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            @* Add room modal *@
+            <div class="modal" id="space-modal-room" role="dialog" aria-modal="true" aria-labelledby="space-modal-title" aria-hidden="true">
+                <div class="modal-dialog">
+                    <form id="space-form-room">
+
+                        <div class="modal-head">
+                            <div>
+                                <h2 id="space-modal-title">Add room</h2>
+                                <p id="space-modal-sub">Inside @Model.Property.Name</p>
+                            </div>
+                            <button type="button" class="btn-icon" data-modal-close aria-label="Close">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="form-grid">
+
+                                <div class="field">
+                                    <label for="s-type">Type</label>
+                                    <select readonly class="select" id="s-type" name="SpaceType">
+                                        <option>Floor</option>
+                                        <option>Flat</option>
+                                        <option selected>Room</option>
+                                        <option>Bed</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="s-name">Name</label>
+                                    <input class="input" id="s-name" asp-for="@Model.AddRoom.Name" placeholder="For example, Room C">
+                                    <span class="field-error">Enter a name.</span>
+                                </div>
+
+                                <div class="field">
+                                    <label for="s-cap">Capacity (people)</label>
+                                    <input class="input" id="s-cap" name="Capacity" type="number" min="1" value="1">
+                                    <span class="help" id="cap-help">Spaces with smaller spaces inside calculate capacity automatically.</span>
+                                    <span class="field-error">Capacity must be at least 1.</span>
+                                </div>
+
+                                <div class="field" style="justify-content:flex-end">
+                                    <label class="switch">
+                                        <input type="checkbox" id="s-rentable" name="IsRentable" checked>
+                                        <span class="switch-track"></span>
+                                        <span>Rent this space as a whole</span>
+                                    </label>
+                                </div>
+
+                                <div class="field rent-field">
+                                    <label for="s-rent">Monthly rent</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">₹</span>
+                                        <input class="input" id="s-rent" name="MonthlyRent" type="number" min="0" placeholder="8000">
+                                    </div>
+                                    <span class="field-error">Enter a rent of 0 or more.</span>
+                                </div>
+
+                                <div class="field rent-field">
+                                    <label for="s-dep">Security deposit</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">₹</span>
+                                        <input class="input" id="s-dep" name="SecurityDeposit" type="number" min="0" placeholder="8000">
+                                    </div>
+                                    <span class="field-error">Enter a deposit of 0 or more.</span>
+                                </div>
+
+                                <div class="field span-2">
+                                    <span class="label">Amenities</span>
+                                    <div class="chip-group">
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="1">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="2">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="3">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="4">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="5">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="6">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
+                                        </label>
+                                        <label class="chip">
+                                            <input type="checkbox" name="AmenityIds" value="7">
+                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="alert alert-warning hidden" id="type-note">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("info")'></use></svg>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="modal-foot">
+                            <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="space-submit">Add space</button>
                         </div>
 
                     </form>

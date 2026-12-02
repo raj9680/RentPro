@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\wwwroot\\assets\\js\\custom\\property.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\wwwroot\\assets\\js\\custom\\property.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
@@ -11,12 +15,12 @@
       "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\viewmodels\\singlepropertyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\viewmodels\\singlepropertyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\raj.kumar\\desktop\\rentpro\\rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,8 +30,64 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Property.cshtml",
+              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
+              "RelativeDocumentMoniker": "Rent.UI\\Views\\Owner\\Property.cshtml",
+              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
+              "RelativeToolTip": "Rent.UI\\Views\\Owner\\Property.cshtml",
+              "ViewState": "AQIAAGwCAAAAAAAAAAAuwIoCAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T11:20:51.251Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "property.js",
+              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
+              "RelativeDocumentMoniker": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
+              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
+              "RelativeToolTip": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
+              "ViewState": "AQIAAKQAAAAAAAAAAAAUwLsAAABRAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-30T10:19:14.789Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OwnerController.cs",
+              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
+              "RelativeDocumentMoniker": "Rent.UI\\Controllers\\OwnerController.cs",
+              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
+              "RelativeToolTip": "Rent.UI\\Controllers\\OwnerController.cs",
+              "ViewState": "AQIAAEwAAAAAAAAAAAAuwGIAAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T10:41:51.361Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OwnerService.cs",
+              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
+              "RelativeDocumentMoniker": "Rent.UI\\Services\\OwnerService.cs",
+              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
+              "RelativeToolTip": "Rent.UI\\Services\\OwnerService.cs",
+              "ViewState": "AQIAAAIBAAAAAAAAAAAAADQBAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T10:52:27.792Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
@@ -38,58 +98,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Property.cshtml",
-              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
-              "RelativeDocumentMoniker": "Rent.UI\\Views\\Owner\\Property.cshtml",
-              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
-              "RelativeToolTip": "Rent.UI\\Views\\Owner\\Property.cshtml",
-              "ViewState": "AQIAAKoAAAAAAAAAAAAAAAcBAAAiAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-30T10:02:25.368Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "property.js",
-              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "RelativeDocumentMoniker": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "RelativeToolTip": "Rent.UI\\wwwroot\\assets\\js\\custom\\property.js",
-              "ViewState": "AQIAACcAAAAAAAAAAAAYwJYAAABzAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-30T10:19:14.789Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "OwnerController.cs",
-              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
-              "RelativeDocumentMoniker": "Rent.UI\\Controllers\\OwnerController.cs",
-              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
-              "RelativeToolTip": "Rent.UI\\Controllers\\OwnerController.cs",
-              "ViewState": "AQIAAD8AAAAAAAAAAAAuwEcAAAAAAAAA",
+              "Title": "SinglePropertyViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "RelativeDocumentMoniker": "Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "RelativeToolTip": "Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAXAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T10:41:51.361Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "OwnerService.cs",
-              "DocumentMoniker": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
-              "RelativeDocumentMoniker": "Rent.UI\\Services\\OwnerService.cs",
-              "ToolTip": "C:\\Users\\raj.kumar\\Desktop\\RentPro\\Rent.UI\\Services\\OwnerService.cs",
-              "RelativeToolTip": "Rent.UI\\Services\\OwnerService.cs",
-              "ViewState": "AQIAABYAAAAAAAAAAAAYwBEBAAAFAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T10:52:27.792Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-02T11:28:37.702Z",
               "EditorCaption": ""
             }
           ]

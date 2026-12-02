@@ -4,6 +4,7 @@ using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services;
 using Rent.UI.Services.Api;
 using Rent.UI.ViewModels;
+using System.Linq.Expressions;
 
 namespace Rent.UI.Controllers
 {
@@ -60,6 +61,11 @@ namespace Rent.UI.Controllers
         [Authorize(Roles = "Owner")]
         public async Task<IActionResult> AddFloor(int propId, SinglePropertyViewModel model)
         {
+            if(model.AddFloor.Name == null)
+            {
+                return new JsonResult(model.AddFloor);
+            }
+
             var result = await _ownerService.AddFloorResponseAsync(propId, model.AddFloor);
 
             if(result != null && result.Data != null && result.Data.Id > 0)
@@ -74,9 +80,34 @@ namespace Rent.UI.Controllers
         [Authorize(Roles = "Owner")]
         public async Task<ActionResult> AddFlat(int floorId, SinglePropertyViewModel model)
         {
+            if (model.AddFlat.Name == null)
+            {
+                return new JsonResult(model.AddFlat);
+            }
+
             var result = await _ownerService.AddFlatAsync(floorId, model.AddFlat);
 
             if(result != null && result.Data != null && result.Data.Id > 0)
+            {
+                return new JsonResult(result.Data);
+            }
+
+            return new JsonResult(result);
+        }
+
+
+        [HttpPost]
+        [Authorize(Roles = "Owner")]
+        public async Task<IActionResult> AddRoom(int flatId, SinglePropertyViewModel model)
+        {
+            if(model.AddRoom.Name == null)
+            {
+                return new JsonResult(model.AddRoom);
+            }
+
+            var result = await _ownerService.AddRoomAsync(flatId, model.AddRoom);
+
+            if (result != null && result.Data != null && result.Data.Id > 0)
             {
                 return new JsonResult(result.Data);
             }
