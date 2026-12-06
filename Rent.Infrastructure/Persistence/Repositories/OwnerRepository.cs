@@ -13,9 +13,13 @@ namespace Rent.Infrastructure.Persistence.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<(IEnumerable<Property> Properties, int TotalRecords)> ListAllPropertiesAsync(string propType, int page, int pageSize, int id)
+        public async Task<(IEnumerable<PropertyResponse> Properties, int TotalRecords)> ListAllPropertiesAsync(string propType, int page, int pageSize, int id)
         {
             IQueryable<Property> query = _dbContext.Properties
+                .Include(f => f.Floors)
+                .ThenInclude(fl => fl.Flats)
+                .ThenInclude(r => r.Rooms)
+                .ThenInclude(b => b.Beds)
                 .AsNoTracking()
                 .Where(x => x.OwnerId == id);
 
@@ -26,6 +30,21 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 .ThenBy(p => p.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
+                .Select(p => new PropertyResponse
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Address = p.Address,
+                    City = p.City,
+                    EmptySpace = 5,
+                    Capacity = p.Floors
+                    .SelectMany(f => f.Flats)
+                    .SelectMany(r => r.Rooms)
+                    .SelectMany(b => b.Beds)
+                    .Count(),
+                    Occupied = 12,
+                    Status = p.Status.ToString(),
+                })
                 .ToListAsync();
             
             return (properties, totalRecords);

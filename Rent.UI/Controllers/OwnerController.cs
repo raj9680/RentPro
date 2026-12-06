@@ -4,7 +4,6 @@ using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services;
 using Rent.UI.Services.Api;
 using Rent.UI.ViewModels;
-using System.Linq.Expressions;
 
 namespace Rent.UI.Controllers
 {
@@ -16,12 +15,14 @@ namespace Rent.UI.Controllers
             _ownerService = ownerService;
         }
 
+
         [HttpGet]
         [Authorize(Roles = "Owner")]
         public IActionResult Dashboard()
         {
             return View();
         }
+
 
         [HttpGet]
         [Authorize(Roles = "Owner")]
@@ -54,6 +55,13 @@ namespace Rent.UI.Controllers
             };
 
             return View(data);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> AddProperty()
+        {
+            return View();
         }
 
 
@@ -108,6 +116,26 @@ namespace Rent.UI.Controllers
             var result = await _ownerService.AddRoomAsync(flatId, model.AddRoom);
 
             if (result != null && result.Data != null && result.Data.Id > 0)
+            {
+                return new JsonResult(result.Data);
+            }
+
+            return new JsonResult(result);
+        }
+
+
+        [HttpPost]
+        [Authorize(Roles ="Owner")]
+        public async Task<IActionResult> AddBed(int roomId,  SinglePropertyViewModel model)
+        {
+            if(model.AddBed.Name == null)
+            {
+                return new JsonResult(model.AddBed);
+            }
+
+            var result = await _ownerService.AddBedAsync(roomId, model.AddBed);
+
+            if( result != null && result.Data != null && result.Data.Id > 0)
             {
                 return new JsonResult(result.Data);
             }

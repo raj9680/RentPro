@@ -1,0 +1,86 @@
+﻿@model PropertySummaryResponse
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="app">
+
+    @* Partial Sidebar *@
+    <partial name="_SidebarPartial" />
+
+    <div class="main">
+
+        <header class="topbar">
+            <button type="button" class="menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+            <label class="command-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><span class="sr-only">Search</span><input type="search" placeholder="Search tenants, spaces or bills"></label>
+            <div class="topbar-right">
+                <div class="dropdown">
+                    <button type="button" class="icon-btn" data-dropdown aria-label="Notifications" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg><span class="dot"></span></button>
+                    <div class="dropdown-menu" style="min-width:320px">
+                        <div class="dropdown-head"><strong>Notifications</strong><span>3 unread</span></div>
+                        <a class="notice-item" href="#"><span class="notice-icon pill-red"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" /><path d="M12 10v5M12 18v.01" /></svg></span><span>Sahil Gupta's October bill is overdue (₹8,000).<time>2 hours ago</time></span></a><a class="notice-item" href="#"><span class="notice-icon pill-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5" /><path d="M5.5 5h13l2.5 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z" /></svg></span><span>New inquiry for Room 201 from Priya Nair.<time>Yesterday</time></span></a><a class="notice-item" href="#"><span class="notice-icon pill-orange"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><span>Arjun Nair moves out on 2 Dec 2026.<time>2 days ago</time></span></a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button type="button" class="user-btn" data-dropdown aria-expanded="false" aria-label="Account menu">
+                        <span class="user-name">Rajesh Mehta</span><span class="avatar avatar-lg av-5" aria-hidden="true">RM</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-head"><strong>Rajesh Mehta</strong><span>rajesh.mehta@example.com (Owner)</span></div>
+                        <a class="dropdown-item" href="../owner/account.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" /></svg>Account settings</a>
+                        <a class="dropdown-item" href="../auth/change-password.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3" /></svg>Change password</a>
+                        <a class="dropdown-item danger" href="../auth/logged-out.html" data-confirm="Log out of StayNest?" data-confirm-message="You will need to log in again to continue." data-confirm-text="Log out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" /><path d="m10 17 5-5-5-5" /><path d="M15 12H4" /></svg>Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="content" id="main">
+
+            <div class="page-head">
+                <div>
+                    <div class="breadcrumb"><a href="properties.html">Properties</a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg><span>Add property</span></div>
+                    <h1>Add property</h1><p>Enter the building details. You can add floors, flats, rooms and beds after saving.</p>
+                </div>
+            </div>
+            <div class="grid grid-main-side">
+                <form class="card" id="property-form" novalidate>
+                    <input type="hidden" name="__RequestVerificationToken" value="template-token">
+                    <div class="form-grid">
+                        <div class="field span-2"><label for="p-name">Property name</label><input class="input" id="p-name" name="Name" required placeholder="For example, Sunrise Residency"><span class="field-error">Enter the property name.</span></div>
+                        <div class="field span-2"><label for="p-address">Address</label><input class="input" id="p-address" name="AddressLine" required placeholder="House number, street, area"><span class="field-error">Enter the address.</span></div>
+                        <div class="field">
+                            <label for="p-pin">PIN code</label>
+                            <input class="input" id="p-pin" name="PinCode" required data-rule="pin" inputmode="numeric" maxlength="6" placeholder="6 digits, for example 122001">
+                            <span class="help" id="pin-status" aria-live="polite">City and state fill in automatically.</span>
+                            <span class="field-error">Enter a 6-digit PIN code.</span>
+                        </div>
+                        <div class="field"><label for="p-city">City</label><input class="input" id="p-city" name="City" required><span class="field-error">Enter the city.</span></div>
+                        <div class="field"><label for="p-state">State</label><input class="input" id="p-state" name="State" required><span class="field-error">Enter the state.</span></div>
+                        <div class="field"><label for="p-status">Status</label><select class="select" id="p-status" name="IsActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                        <div class="field span-2"><label for="p-desc">Description <span class="text-muted">(optional)</span></label><textarea class="textarea" id="p-desc" name="Description" maxlength="1000" placeholder="Nearby landmarks, house rules or anything tenants should know"></textarea></div>
+                    </div>
+                    <div class="wizard-foot" style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+                        <a class="btn btn-light" href="properties.html">Cancel</a>
+                        <button class="btn btn-primary" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>Save property</button>
+                    </div>
+                </form>
+                <aside class="card stack">
+                    <h2 class="card-title">After you save</h2>
+                    <div class="alert alert-info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.01" /></svg><span>Add floors, flats, rooms and beds from the property page. Each level can be rented on its own.</span></div>
+                    <dl class="dl" style="grid-template-columns:90px 1fr">
+                        <dt>Floor</dt>
+                        <dd>Groups flats and rooms. Never rented.</dd>
+                        <dt>Flat</dt>
+                        <dd>Rent as a whole to a family or group.</dd>
+                        <dt>Room</dt>
+                        <dd>Rent to one person, a couple or friends.</dd>
+                        <dt>Bed</dt>
+                        <dd>Rent to one person in a shared room.</dd>
+                    </dl>
+                </aside>
+            </div>
+
+        </main>
+    </div>
+    
+</div>

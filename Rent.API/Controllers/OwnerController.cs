@@ -48,7 +48,7 @@ namespace Rent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult> GetPropertyHierarchy(int id, int page = 1, int pageSize = 2)
         {
-            var data = await _ownerService.ListPropertiesHierarchy(id, page, pageSize);
+            var data = await _ownerService.PropertyHierarchy(id, page, pageSize);
 
             if(data != null)
             {

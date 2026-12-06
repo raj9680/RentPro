@@ -1,6 +1,5 @@
 ﻿using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services.Api;
-using System.Linq.Expressions;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -336,6 +335,77 @@ namespace Rent.UI.Services
             catch (Exception)
             {
                 return new ApiResult<RoomAddResponse>
+                {
+                    Success = false,
+                    Message = "An unexpected error occurred."
+                };
+            }
+        }
+
+
+        public async Task<ApiResult<BedAddResponse>> AddBedAsync(int roomId, BedAddRequest model)
+        {
+            try
+            {
+                HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+                string requestJson = JsonSerializer.Serialize(model, _jsonOptions);
+
+                using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+
+                using HttpResponseMessage response = await httpClient.PostAsync($"api/owner/addbed/{roomId}", content);
+
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(responseJson))
+                {
+                    return new ApiResult<BedAddResponse>
+                    {
+                        Success = false,
+                        Message = "API returned an empty response."
+                    };
+                }
+
+                ApiResponse<BedAddResponse>? body = JsonSerializer.Deserialize<ApiResponse<BedAddResponse>>(responseJson, _jsonOptions);
+
+                if (body == null)
+                {
+                    return new ApiResult<BedAddResponse>
+                    {
+                        Success = false,
+                        Message = "Unable to process API response."
+                    };
+                }
+
+                // return
+                return new ApiResult<BedAddResponse>
+                {
+                    Success = body.Success,
+                    Data = body.Data,
+                    Message = body.Message,
+                    Errors = body.Errors
+                };
+
+            }
+            catch (HttpRequestException)
+            {
+                return new ApiResult<BedAddResponse>
+                {
+                    Success = false,
+                    Message = "Unable to communicate with the API."
+                };
+            }
+            catch (JsonException)
+            {
+                return new ApiResult<BedAddResponse>
+                {
+                    Success = false,
+                    Message = "Invalid JSON response received from API."
+                };
+            }
+            catch (Exception)
+            {
+                return new ApiResult<BedAddResponse>
                 {
                     Success = false,
                     Message = "An unexpected error occurred."

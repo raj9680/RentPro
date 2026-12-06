@@ -19,17 +19,7 @@ namespace Rent.Application.Services
 
             int totalPages = (int)Math.Ceiling(((double)totalRecords/pageSize));
 
-            var items = properties.Select(p => new PropertyResponse
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Address = p.Address,
-                City = p.City,
-                EmptySpace = 5,
-                Capacity = 20,
-                Occupied = 12,
-                Status = p.Status.ToString(),
-            }).ToList();
+            var items = properties.ToList();
 
             return new PropertySummaryResponse
             {
@@ -41,7 +31,7 @@ namespace Rent.Application.Services
         }
 
         // change
-        public async Task<PropertyHierarchyResponse> ListPropertiesHierarchy(int id, int page, int pageSize)
+        public async Task<PropertyHierarchyResponse> PropertyHierarchy(int id, int page, int pageSize)
         {
             var data = await _ownerRepository.ListPropertiesHierarchyAsync(id, page, pageSize);
 
@@ -54,14 +44,18 @@ namespace Rent.Application.Services
                 Id = data.Id,
                 Name = data.Name,
                 Address = data.Address,
-                Capacity = 40,
+                Capacity = data.Floors
+                    .SelectMany( fl => fl.Flats)
+                    .SelectMany(d => d.Rooms)
+                    .SelectMany(b=>b.Beds)
+                    .Count(),
                 Status = "Active",
                 Floors = data.Floors.Select(f => new FloorResponse
                 {
                     Id = f.Id,
                     Name = f.Name,
                     Type = "Floor",
-                    Capacity = 8,
+                    Capacity = f.Flats.SelectMany(ff => ff.Rooms).SelectMany(rr => rr.Beds).Count(),
                     MonthlyRent = 4,
                     Status = "Active",
                     Flats = f.Flats.Select(fl => new FlatResponse
@@ -69,15 +63,15 @@ namespace Rent.Application.Services
                         Id = fl.Id,
                         Name = fl.Name,
                         Type = "Flat",
-                        Capacity = 10,
+                        Capacity = fl.Rooms.SelectMany(r => r.Beds).Count(),
                         MonthlyRent = 2000,
                         Status = "Inactive",
                         Rooms = fl.Rooms.Select(r => new RoomResponse
                         {
                             Id = r.Id,
                             Name = r.Name,
-                            Type = "Vacant",
-                            Capacity = 2,
+                            Type = "Bed",
+                            Capacity = r.Beds.Count(),
                             MonthlyRent = 5000,
                             Status = "Vacant",
                             Beds = r.Beds.Select(b => new BedResponse
@@ -85,7 +79,7 @@ namespace Rent.Application.Services
                                 Id = b.Id,
                                 Name = b.Name,
                                 Type = "Bed",
-                                Capacity = 4,
+                                Capacity = 1,
                                 MonthlyRent = 2500,
                                 Status = "Active"
                             }).ToList()

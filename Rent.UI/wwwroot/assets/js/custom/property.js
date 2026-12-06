@@ -1,4 +1,48 @@
-﻿// Add Floor AJAX
+﻿// misc
+$(function () {
+
+    function syncRentFields($item) {
+        const isChecked = $item.find("#s-rentable").is(":checked");
+        const rentFields = $item.find(".rent-field");
+        const $inputs = $item.find("#s-rent, #d-rent");
+
+        if (isChecked) {
+            rentFields.show();
+        } else {
+            rentFields.hide();
+            $inputs.val("");
+        }
+    };
+
+
+    function resetModal($modal) {
+        $modal.find(".form-grid").each(function () {
+            const $group = $(this);
+            $group.find("#s-rentable").prop("checked", false);
+            syncRentFields($group);
+        });
+    }
+
+
+    $(document).on('change', "#s-rentable", function () {
+        const $group = $(this).closest(".form-grid");
+        syncRentFields($group)
+    })
+
+
+    $(document).on("click", ".popup [data-modal-close]", function () {
+        const $modal = $(this).closest(".popup");
+        resetModal($modal);
+    });
+
+    $(".popup").each(function () {
+        resetModal($(this));
+    });
+});
+
+
+
+// Add Floor AJAX
 $('#space-form-floor').on('submit', function (e) {
     e.preventDefault();
     var propId = parseInt($('#propId').val(), 10);
@@ -55,10 +99,10 @@ function buildFloorRow(f) {
         '<div role="cell">' + f.monthlyRent + '</div>' +
         '<div role="cell"><span class="pill pill-grey">Not rentable</span></div>' +
         '<div class="tree-actions" role="cell">' +
-        '<button type="button" class="btn-icon" title="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal">' +
+        '<button type="button" class="btn-icon" data-floor-id="'+f.id+'" title="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal-flat">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#plus"></use></svg>' +
         '</button>' +
-        '<button type="button" class="btn-icon" aria-label="Edit ' + escapeHtml(f.name) + '" data-modal-open="space-modal">' +
+        '<button type="button" class="btn-icon" aria-label="Edit ' + escapeHtml(f.name) + '" data-modal-open="space-modal-flat">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#edit"></use></svg>' +
         '</button>' +
         '<button type="button" class="btn-icon" aria-label="Deactivate ' + escapeHtml(f.name) + '" ' +
@@ -133,7 +177,7 @@ function buildFlatRow(f, floorId) {
     var iconBase = $('use[href*="#chevron-down"]').first().attr('href').split('#')[0];
 
     return '' +
-        '<div class="tree-row" role="row" data-id="' + f.id + '" data-parent="' + floorId + '" data-depth="1">' +
+        '<div class="tree-row" role="row" data-id="'+f.id+'" data-parent="'+floorId+'" data-depth="1">' +
         '<div class="tree-name" role="cell">' +
         '<button type="button" class="tree-toggle" aria-label="Collapse ' + escapeHtml(f.name) + '" aria-expanded="true">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#chevron-down"></use></svg>' +
@@ -143,14 +187,14 @@ function buildFlatRow(f, floorId) {
         '<use href="' + iconBase + '#apartment"></use>' +
         '</svg>' +
         '</span>' +
-        '<span>' + escapeHtml(f.name) + '</span>' +
+        '<span>' + escapeHtml(f.name) +'</span>' +
         '</div>' +
         '<div role="cell">' + escapeHtml(f.type) + '</div>' +
         '<div role="cell">' + escapeHtml(f.capacity) + ' people</div>' +
         '<div role="cell">' + escapeHtml(f.monthlyRent) + '</div>' +
         '<div role="cell"><span class="pill pill-grey">Blocked</span></div>' +
         '<div class="tree-actions" role="cell">' +
-        '<button type="button" class="btn-icon" title="Add space inside ' + escapeHtml(f.name) + '" aria-label="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal-room">' +
+        '<button type="button" class="btn-icon" data-flat-id="'+f.id+'" title="Add space inside ' + escapeHtml(f.name) + '" aria-label="Add space inside ' + escapeHtml(f.name) + '" data-modal-open="space-modal-room">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#plus"></use></svg>' +
         '</button>' +
         '<button type="button" class="btn-icon" aria-label="Edit ' + escapeHtml(f.name) + '" data-modal-open="space-modal">' +
@@ -165,53 +209,49 @@ function buildFlatRow(f, floorId) {
 
 // Add Room AJAX
 let flatId = null;
+
 $(document).on('click', '[data-modal-open="space-modal-room"]', function () {
-    flatId = $(this).data('flat-id');
+    flatId = String($(this).attr('data-flat-id') ?? '').trim();
     console.log(flatId);
 });
 
-
-$('#space-form-room').on('submit', function (e) {
+$('#space-form-room').off('submit').on('submit', function (e) {
     e.preventDefault();
+    const form = this;
+    const currentId = flatId;
 
     $.ajax({
-        url: '/owner/AddRoom?flatId=' + flatId,
+        url: '/owner/AddRoom?flatId=' + encodeURIComponent(currentId),
         type: 'POST',
-        data: $(this).serialize(),
-
+        data: $(form).serialize(),
         success: function (res) {
-            if (res.success == false || res.id == 0) {
-                return 0;
-            }
-
-            // find specific flat
-            var $flat = $('.tree-row[data-id="' + flatId + '"][data-depth="1"]');
-
-            if (!$flat.length) {
-                console.log('Flat not found:', $flat);
+            if (res.success === false || res.id == 0) {
+                alert('Room was not added');
                 return;
             }
 
-            // Build Flat row with its parent Floor ID
-            var $row = $(buildRoomRow(res, flatId));
+            const $flat = $('.tree-row').filter(function () {
+                return String($(this).attr('data-id')).trim() === currentId;
+            }).first();
 
-            // Find the last row before the next Flat
-            // Rows that belong to this flat = everything until the next row with depth <= 1
-            var $lastChild = $flat.nextUntil('.tree-row[data-depth="0"], .tree-row[data-depth="1"]').last();
-
-            // Insert Room under the selected Flat
-            if ($lastChild.length) {
-                $lastChild.after($row);
-            } else {
-                $flat.after($row);
+            if (!$flat.length) {
+                console.log('ROOM v2: no row for', JSON.stringify(currentId),
+                    'rows on page:', $('.tree-row[data-id]').map(function () {
+                        return JSON.stringify($(this).attr('data-id'));
+                    }).get().join(', '));
+                window.location.reload(); // room is saved, so show it
+                return;
             }
 
-            // Expand Flat if collapsed
-            var $toggle = $flat.find('.tree-toggle');
+            const $row = $(buildRoomRow(res, currentId));
+            const $last = $flat.nextUntil('.tree-row[data-depth="0"], .tree-row[data-depth="1"]').last();
+            ($last.length ? $last : $flat).after($row);
 
-            if ($toggle.attr('aria-expanded') === 'false') {
-                $toggle.trigger('click');
-            }
+            const $toggle = $flat.find('.tree-toggle');
+            if ($toggle.attr('aria-expanded') === 'false') $toggle.trigger('click');
+
+            form.reset();
+            $('#space-modal-room [data-modal-close]')[0].click();
         },
         error: function () {
             alert('Something went wrong');
@@ -221,10 +261,10 @@ $('#space-form-room').on('submit', function (e) {
 
 
 function buildRoomRow(f, flatId) {
-    var iconBase = $('use[href*="#chevron-down"]').first().attr('href').split('#')[0];;
+    var iconBase = $('use[href*="#chevron-down"]').first().attr('href').split('#')[0];
 
     return '' +
-        '<div class="tree-row" role="row" data-id="' + f.id + '" data-parent="' + flatId + '" data-depth="2">' +
+        '<div class="tree-row" role="row" data-id="'+f.id+'" data-parent="'+flatId+'" data-depth="2">' +
         '<div class="tree-name" role="cell">' +
         '<button type="button" class="tree-toggle" aria-label="Collapse ' + escapeHtml(f.name) + '" aria-expanded="true">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href = "' + iconBase + '#chevron-down"></use ></svg >' +
@@ -239,7 +279,7 @@ function buildRoomRow(f, flatId) {
         '<span class="pill pill-grey">Blocked</span>' +
         '</div>' +
         '<div class="tree-actions" role="cell">' +
-        '<button type="button" class="btn-icon" title="Add space inside ' + f.name + '" aria-label="Add space inside ' + f.name + '" data-modal-open="space-modal-bed">' +
+        '<button type="button" class="btn-icon" data-room-id="'+f.id+'" title="Add space inside ' + f.name + '" aria-label="Add space inside ' + f.name + '" data-modal-open="space-modal-bed">' +
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#plus"></use></svg>' +
         '</button>' +
         '<button type="button" class="btn-icon" aria-label="Edit ' + f.name + '" data-modal-open="space-modal">' +
@@ -248,3 +288,75 @@ function buildRoomRow(f, flatId) {
         '</div>' +
         '</div>'
 };
+
+
+
+// Add Bed AJAX
+let roomId = null;
+
+$(document).on('click', '[data-modal-open="space-modal-bed"]', function () {
+    roomId = String($(this).attr('data-room-id') ?? '').trim();
+});
+
+$('#space-form-bed').off('submit').on('submit', function (e) {
+    e.preventDefault();
+    const form = this;
+    const currentId = roomId;
+
+    $.ajax({
+        url: '/owner/AddBed?roomId=' + encodeURIComponent(currentId),
+        type: 'POST',
+        data: $(form).serialize(),
+        success: function (res) {
+            if (res.success === false || res.id == 0) {
+                alert('Bed was not added');
+                return;
+            }
+
+            const $room = $('.tree-row[data-id="' + currentId + '"][data-depth="2"]');
+
+            if (!$room.length) {
+                window.location.reload(); // bed is saved, so show it
+                return;
+            }
+             
+            const $row = $(buildBedRow(res, currentId));
+
+            // last row belonging to this room
+            const $last = $room.nextUntil('.tree-row[data-depth="0"], .tree-row[data-depth="1"], .tree-row[data-depth="2"]').last();
+            ($last.length ? $last : $room).after($row);
+
+            const $toggle = $room.find('.tree-toggle');
+            if ($toggle.attr('aria-expanded') === 'false') $toggle.trigger('click');
+
+            form.reset();
+            $('#space-modal-bed [data-modal-close]')[0].click();
+        },
+        error: function () {
+            alert('Something went wrong');
+        }
+    });
+});
+
+function buildBedRow(b, roomId) {
+    const iconBase = $('use[href*="#chevron-down"]').first().attr('href').split('#')[0];
+    const name = escapeHtml(b.name);
+
+    return '' +
+        '<div class="tree-row" role="row" data-id="' + escapeHtml(b.id) + '" data-parent="' + escapeHtml(roomId) + '" data-depth="3">' +
+        '<div class="tree-name" role="cell">' +
+        '<span class="tree-spacer"></span>' +
+        '<span class="type-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#bed"></use></svg></span>' +
+        '<span>' + name + '</span>' +
+        '</div>' +
+        '<div role="cell">' + escapeHtml(b.type) + '</div>' +
+        '<div role="cell">' + escapeHtml(b.capacity) + ' people</div>' +
+        '<div role="cell">₹' + escapeHtml(b.monthlyRent) + '</div>' +
+        '<div role="cell"><span class="pill pill-red">' + escapeHtml(b.status) + '</span></div>' +
+        '<div class="tree-actions" role="cell">' +
+        '<button type="button" class="btn-icon" aria-label="Edit ' + name + '" data-modal-open="space-modal">' +
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + iconBase + '#edit"></use></svg>' +
+        '</button>' +
+        '</div>' +
+        '</div>';
+}

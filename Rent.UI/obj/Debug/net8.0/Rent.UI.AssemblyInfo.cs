@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Rent.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fa39961996ae253d077cebf6d3b5aa7c333ace81")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7dffa9c02ffc74827d0035fd407ca35f96813086")]
 [assembly: System.Reflection.AssemblyProductAttribute("Rent.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Rent.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
