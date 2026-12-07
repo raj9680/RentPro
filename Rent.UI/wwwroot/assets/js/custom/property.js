@@ -1,45 +1,33 @@
 ﻿// misc
 $(function () {
+    function syncRentFields($scope) {
+        const on = $scope.find(".js-rentable").is(":checked");
+        const $fields = $scope.find(".rent-field");
+        const $inputs = $fields.find("input");
 
-    function syncRentFields($item) {
-        const isChecked = $item.find("#s-rentable").is(":checked");
-        const rentFields = $item.find(".rent-field");
-        const $inputs = $item.find("#s-rent, #d-rent");
-
-        if (isChecked) {
-            rentFields.show();
-        } else {
-            rentFields.hide();
-            $inputs.val("");
-        }
-    };
-
-
-    function resetModal($modal) {
-        $modal.find(".form-grid").each(function () {
-            const $group = $(this);
-            $group.find("#s-rentable").prop("checked", false);
-            syncRentFields($group);
-        });
+        $fields.toggle(on);
+        $inputs.prop("disabled", !on);   // hidden fields are not posted
+        if (!on) $inputs.val("");
     }
 
+    function resetModal($modal) {
+        const form = $modal.find("form")[0];
+        if (form) form.reset();          // each modal goes back to its own default
+        syncRentFields($modal);
+    }
 
-    $(document).on('change', "#s-rentable", function () {
-        const $group = $(this).closest(".form-grid");
-        syncRentFields($group)
-    })
-
-
-    $(document).on("click", ".popup [data-modal-close]", function () {
-        const $modal = $(this).closest(".popup");
-        resetModal($modal);
+    $(document).on("change", ".js-rentable", function () {
+        syncRentFields($(this).closest(".modal"));
     });
 
-    $(".popup").each(function () {
+    $(document).on("click", ".modal [data-modal-close]", function () {
+        resetModal($(this).closest(".modal"));
+    });
+
+    $(".modal").each(function () {
         resetModal($(this));
     });
 });
-
 
 
 // Add Floor AJAX

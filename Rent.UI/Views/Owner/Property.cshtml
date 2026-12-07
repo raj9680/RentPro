@@ -315,14 +315,14 @@
 
 
             @* ========================= Add floor modal =====================*@
-            <div class="modal" id="space-modal-floor" role="dialog" aria-modal="true" aria-labelledby="space-modal-title" aria-hidden="true">
+            <div class="modal" id="space-modal-floor" role="dialog" aria-modal="true" aria-labelledby="floor-modal-title" aria-hidden="true">
                 <div class="modal-dialog">
                     <form id="space-form-floor">
 
                         <div class="modal-head">
                             <div>
-                                <h2 id="space-modal-title">Add space</h2>
-                                <p id="space-modal-sub">Inside @Model.Property.Name</p>
+                                <h2 id="floor-modal-title">Add floor</h2>
+                                <p id="floor-modal-sub">Inside @Model.Property.Name</p>
                             </div>
                             <button type="button" class="btn-icon" data-modal-close aria-label="Close">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
@@ -333,73 +333,76 @@
                             <div class="form-grid">
 
                                 <div class="field">
-                                    <label for="s-type">Type</label>
-                                    <select readonly class="select" id="s-type" name="SpaceType">
-                                        <option selected>Floor</option>
-                                    </select>
-                                </div>
-                                         
-                                <div class="field">
-                                    <label asp-for="@Model.AddFloor.Name">Name</label>
-                                    <input class="input" asp-for="@Model.AddFloor.Name" placeholder="For example, Floor 1">
+                                    <label for="floor-name">Name</label>
+                                    <input class="input" id="floor-name" asp-for="@Model.AddFloor.Name" placeholder="For example, Floor 1">
                                     <span class="field-error">Enter a name.</span>
                                 </div>
 
+                                <div class="field">
+                                    <label for="floor-type">Status</label>
+                                    <select class="select" id="floor-status" disabled>
+                                        <option selected>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                    <input type="hidden" name="AddFloor.SpaceType" value="Floor">
+                                </div>
+
                                 <div class="field rent-field">
-                                    <label for="s-rent">Monthly rent</label>
+                                    <label for="floor-rent">Monthly rent</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-rent" name="MonthlyRent" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="floor-rent" name="AddFloor.MonthlyRent" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a rent of 0 or more.</span>
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-dep">Security deposit</label>
+                                    <label for="floor-dep">Security deposit</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-dep" name="SecurityDeposit" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="floor-dep" name="AddFloor.SecurityDeposit" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a deposit of 0 or more.</span>
                                 </div>
 
                                 <div class="field" style="justify-content:flex-end">
-                                    <label class="switch">
-                                        <input type="checkbox" id="s-rentable" name="IsRentable" checked>
+                                    <label class="switch" for="floor-rentable">
+                                        <input type="checkbox" class="js-rentable" id="floor-rentable" name="AddFloor.IsRentable" value="true">
                                         <span class="switch-track"></span>
                                         <span>Rent this space as a whole</span>
                                     </label>
+                                    <input type="hidden" name="AddFloor.IsRentable" value="false">
                                 </div>
 
                                 <div class="field span-2">
                                     <span class="label">Amenities</span>
                                     <div class="chip-group">
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="1">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="1">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="2">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="2">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="3">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="3">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="4">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="4">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="5">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="5">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="6">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="6">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="7">
+                                            <input type="checkbox" name="AddFloor.AmenityIds" value="7">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
                                         </label>
                                     </div>
@@ -407,7 +410,7 @@
 
                             </div>
 
-                            <div class="alert alert-warning hidden" id="type-note">
+                            <div class="alert alert-warning hidden" id="floor-type-note">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("info")'></use></svg>
                                 <span></span>
                             </div>
@@ -415,7 +418,7 @@
 
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
-                            <button type="submit" class="btn btn-primary">Add space</button>
+                            <button type="submit" class="btn btn-primary" id="floor-submit">Add floor</button>
                         </div>
 
                     </form>
@@ -424,14 +427,14 @@
 
 
             @* ========================= Add flat modal =====================*@
-            <div class="modal popup" id="space-modal-flat" role="dialog" aria-modal="true" aria-labelledby="space-modal-title" aria-hidden="true">
+            <div class="modal" id="space-modal-flat" role="dialog" aria-modal="true" aria-labelledby="flat-modal-title" aria-hidden="true">
                 <div class="modal-dialog">
                     <form id="space-form-flat">
 
                         <div class="modal-head">
                             <div>
-                                <h2 id="space-modal-title">Add Flat</h2>
-                                <p id="space-modal-sub">Inside @Model.Property.Name</p>
+                                <h2 id="flat-modal-title">Add flat</h2>
+                                <p id="flat-modal-sub">Inside @Model.Property.Name</p>
                             </div>
                             <button type="button" class="btn-icon" data-modal-close aria-label="Close">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
@@ -442,76 +445,82 @@
                             <div class="form-grid">
 
                                 <div class="field">
-                                    <label asp-for="@Model.AddFlat.Name">Name</label>
-                                    <input class="input" asp-for="@Model.AddFlat.Name" placeholder="For example, Floor 1">
+                                    <label for="flat-name">Name</label>
+                                    <input class="input" id="flat-name" asp-for="@Model.AddFlat.Name" placeholder="For example, Flat 101">
                                     <span class="field-error">Enter a name.</span>
                                 </div>
 
                                 <div class="field">
-                                    <label for="s-type">Type</label>
-                                    <select readonly class="select" id="s-status" name="status">
+                                    <label for="flat-status">Status</label>
+                                    <select class="select" id="flat-status" disabled>
                                         <option selected>Active</option>
                                         <option>Rented</option>
                                         <option>Not rentable</option>
                                         <option>Blocked</option>
                                     </select>
+                                    <input type="hidden" name="AddFlat.Status" value="Active">
                                 </div>
 
+                                
+
                                 <div class="field rent-field">
-                                    <label for="s-rent">Monthly rent</label>
+                                    <label for="flat-rent">Monthly rent</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-rent" name="MonthlyRent" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="flat-rent" name="AddFlat.MonthlyRent" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a rent of 0 or more.</span>
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-dep">Security deposit</label>
+                                    <label for="flat-dep">Security deposit</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-dep" name="SecurityDeposit" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="flat-dep" name="AddFlat.SecurityDeposit" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a deposit of 0 or more.</span>
                                 </div>
 
+
                                 <div class="field" style="justify-content:flex-end">
-                                    <label class="switch">
-                                        <input type="checkbox" id="s-rentable" name="IsRentable" >
+                                    <label class="switch" for="flat-rentable">
+                                        <input type="checkbox" class="js-rentable" id="flat-rentable" name="AddFlat.IsRentable" value="true">
                                         <span class="switch-track"></span>
                                         <span>Rent this space as a whole</span>
                                     </label>
+                                    <input type="hidden" name="AddFlat.IsRentable" value="false">
                                 </div>
+
 
                                 <div class="field span-2">
                                     <span class="label">Amenities</span>
                                     <div class="chip-group">
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="1">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="1">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="2">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="2">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="3">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="3">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="4">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="4">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="5">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="5">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="6">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="6">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="7">
+                                            <input type="checkbox" name="AddFlat.AmenityIds" value="7">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
                                         </label>
                                     </div>
@@ -519,7 +528,7 @@
 
                             </div>
 
-                            <div class="alert alert-warning hidden" id="type-note">
+                            <div class="alert alert-warning hidden" id="flat-type-note">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("info")'></use></svg>
                                 <span></span>
                             </div>
@@ -527,7 +536,7 @@
 
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
-                            <button type="submit" class="btn btn-primary">Add space</button>
+                            <button type="submit" class="btn btn-primary" id="flat-submit">Add flat</button>
                         </div>
 
                     </form>
@@ -536,14 +545,14 @@
 
 
             @* ========================= Add room modal =====================*@
-            <div class="modal" id="space-modal-room" role="dialog" aria-modal="true" aria-labelledby="space-modal-title" aria-hidden="true">
+            <div class="modal" id="space-modal-room" role="dialog" aria-modal="true" aria-labelledby="room-modal-title" aria-hidden="true">
                 <div class="modal-dialog">
                     <form id="space-form-room">
 
                         <div class="modal-head">
                             <div>
-                                <h2 id="space-modal-title">Add room</h2>
-                                <p id="space-modal-sub">Inside @Model.Property.Name</p>
+                                <h2 id="room-modal-title">Add room</h2>
+                                <p id="room-modal-sub">Inside @Model.Property.Name</p>
                             </div>
                             <button type="button" class="btn-icon" data-modal-close aria-label="Close">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
@@ -554,83 +563,76 @@
                             <div class="form-grid">
 
                                 <div class="field">
-                                    <label for="s-type">Type</label>
-                                    <select readonly class="select" id="s-type" name="SpaceType">
-                                        <option>Floor</option>
-                                        <option>Flat</option>
-                                        <option selected>Room</option>
-                                        <option>Bed</option>
-                                    </select>
-                                </div>
-
-                                <div class="field">
-                                    <label for="s-name">Name</label>
-                                    <input class="input" id="s-name" asp-for="@Model.AddRoom.Name" placeholder="For example, Room C">
+                                    <label for="room-name">Name</label>
+                                    <input class="input" id="room-name" asp-for="@Model.AddRoom.Name" placeholder="For example, Room C">
                                     <span class="field-error">Enter a name.</span>
                                 </div>
 
                                 <div class="field">
-                                    <label for="s-cap">Capacity (people)</label>
-                                    <input class="input" id="s-cap" name="Capacity" type="number" min="1" value="1">
-                                    <span class="help" id="cap-help">Spaces with smaller spaces inside calculate capacity automatically.</span>
-                                    <span class="field-error">Capacity must be at least 1.</span>
-                                </div>
-
-                                <div class="field" style="justify-content:flex-end">
-                                    <label class="switch">
-                                        <input type="checkbox" id="s-rentable" name="IsRentable" checked>
-                                        <span class="switch-track"></span>
-                                        <span>Rent this space as a whole</span>
-                                    </label>
+                                    <label for="room-type">Status</label>
+                                    <select class="select" id="room-status" disabled>
+                                        <option selected>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                    <input type="hidden" name="AddRoom.SpaceType" value="Room">
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-rent">Monthly rent</label>
+                                    <label for="room-rent">Monthly rent</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-rent" name="MonthlyRent" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="room-rent" name="AddRoom.MonthlyRent" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a rent of 0 or more.</span>
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-dep">Security deposit</label>
+                                    <label for="room-dep">Security deposit</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-dep" name="SecurityDeposit" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="room-dep" name="AddRoom.SecurityDeposit" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a deposit of 0 or more.</span>
+                                </div>
+
+                                <div class="field" style="justify-content:flex-end">
+                                    <label class="switch" for="room-rentable">
+                                        <input type="checkbox" class="js-rentable" id="room-rentable" name="AddRoom.IsRentable" value="true">
+                                        <span class="switch-track"></span>
+                                        <span>Rent this space as a whole</span>
+                                    </label>
+                                    <input type="hidden" name="AddRoom.IsRentable" value="false">
                                 </div>
 
                                 <div class="field span-2">
                                     <span class="label">Amenities</span>
                                     <div class="chip-group">
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="1">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="1">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="2">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="2">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="3">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="3">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="4">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="4">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="5">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="5">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="6">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="6">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="7">
+                                            <input type="checkbox" name="AddRoom.AmenityIds" value="7">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
                                         </label>
                                     </div>
@@ -638,7 +640,7 @@
 
                             </div>
 
-                            <div class="alert alert-warning hidden" id="type-note">
+                            <div class="alert alert-warning hidden" id="room-type-note">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("info")'></use></svg>
                                 <span></span>
                             </div>
@@ -646,7 +648,7 @@
 
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
-                            <button type="submit" class="btn btn-primary" id="space-submit">Add space</button>
+                            <button type="submit" class="btn btn-primary" id="room-submit">Add room</button>
                         </div>
 
                     </form>
@@ -655,14 +657,14 @@
 
 
             @* ========================= Add bed modal ==================== *@
-            <div class="modal" id="space-modal-bed" role="dialog" aria-modal="true" aria-labelledby="space-modal-title" aria-hidden="true">
+            <div class="modal" id="space-modal-bed" role="dialog" aria-modal="true" aria-labelledby="bed-modal-title" aria-hidden="true">
                 <div class="modal-dialog">
                     <form id="space-form-bed">
 
                         <div class="modal-head">
                             <div>
-                                <h2 id="space-modal-title">Add Room</h2>
-                                <p id="space-modal-sub">Inside @Model.Property.Name</p>
+                                <h2 id="bed-modal-title">Add bed</h2>
+                                <p id="bed-modal-sub">Inside @Model.Property.Name</p>
                             </div>
                             <button type="button" class="btn-icon" data-modal-close aria-label="Close">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
@@ -673,83 +675,76 @@
                             <div class="form-grid">
 
                                 <div class="field">
-                                    <label for="s-type">Type</label>
-                                    <select disabled class="select" id="s-type" name="SpaceType">
-                                        <option>Floor</option>
-                                        <option>Flat</option>
-                                        <option>Room</option>
-                                        <option selected >Bed</option>
-                                    </select>
-                                </div>
-
-                                <div class="field">
-                                    <label for="s-name">Name</label>
-                                    <input class="input" id="s-name" asp-for="@Model.AddBed.Name" placeholder="For example, Room C">
+                                    <label for="bed-name">Name</label>
+                                    <input class="input" id="bed-name" asp-for="@Model.AddBed.Name" placeholder="For example, Bed 1">
                                     <span class="field-error">Enter a name.</span>
                                 </div>
 
                                 <div class="field">
-                                    <label for="s-cap">Capacity (people)</label>
-                                    <input class="input" id="s-cap" name="Capacity" type="number" min="1" value="1">
-                                    <span class="help" id="cap-help">Spaces with smaller spaces inside calculate capacity automatically.</span>
-                                    <span class="field-error">Capacity must be at least 1.</span>
-                                </div>
-
-                                <div class="field" style="justify-content:flex-end">
-                                    <label class="switch">
-                                        <input type="checkbox" id="s-rentable" name="IsRentable" checked>
-                                        <span class="switch-track"></span>
-                                        <span>Rent this space as a whole</span>
-                                    </label>
+                                    <label for="bed-type">Status</label>
+                                    <select class="select" id="bed-status" disabled>
+                                        <option selected>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                    <input type="hidden" name="AddBed.SpaceType" value="Bed">
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-rent">Monthly rent</label>
+                                    <label for="bed-rent">Monthly rent</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-rent" name="MonthlyRent" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="bed-rent" name="AddBed.MonthlyRent" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a rent of 0 or more.</span>
                                 </div>
 
                                 <div class="field rent-field">
-                                    <label for="s-dep">Security deposit</label>
+                                    <label for="bed-dep">Security deposit</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="s-dep" name="SecurityDeposit" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="bed-dep" name="AddBed.SecurityDeposit" type="number" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a deposit of 0 or more.</span>
+                                </div>
+
+                                <div class="field" style="justify-content:flex-end">
+                                    <label class="switch" for="bed-rentable">
+                                        <input type="checkbox" class="js-rentable" id="bed-rentable" name="AddBed.IsRentable" value="true">
+                                        <span class="switch-track"></span>
+                                        <span>Rent this space as a whole</span>
+                                    </label>
+                                    <input type="hidden" name="AddBed.IsRentable" value="false">
                                 </div>
 
                                 <div class="field span-2">
                                     <span class="label">Amenities</span>
                                     <div class="chip-group">
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="1">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="1">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="2">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="2">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="3">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="3">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="4">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="4">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="5">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="5">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="6">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="6">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
                                         </label>
                                         <label class="chip">
-                                            <input type="checkbox" name="AmenityIds" value="7">
+                                            <input type="checkbox" name="AddBed.AmenityIds" value="7">
                                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
                                         </label>
                                     </div>
@@ -757,7 +752,7 @@
 
                             </div>
 
-                            <div class="alert alert-warning hidden" id="type-note">
+                            <div class="alert alert-warning hidden" id="bed-type-note">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("info")'></use></svg>
                                 <span></span>
                             </div>
@@ -765,7 +760,7 @@
 
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
-                            <button type="submit" class="btn btn-primary" id="space-submit">Add space</button>
+                            <button type="submit" class="btn btn-primary" id="bed-submit">Add bed</button>
                         </div>
 
                     </form>
