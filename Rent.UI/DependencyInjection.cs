@@ -8,6 +8,7 @@ namespace Rent.UI
         {
             services.AddScoped<AuthService, AuthService>();
             services.AddScoped<OwnerService, OwnerService>();
+            services.AddScoped<AmenityService, AmenityService>();
             return services;
         }
     }

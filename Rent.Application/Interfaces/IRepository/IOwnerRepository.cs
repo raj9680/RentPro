@@ -7,7 +7,7 @@ namespace Rent.Application.Interfaces.IRepository
     {
         Task<(IEnumerable<PropertyResponse> Properties, int TotalRecords)> ListAllPropertiesAsync(string propType, int page, int pageSize, int id);
 
-        Task<Property>? ListPropertiesHierarchyAsync(int id, int page, int pageSize);
+        Task<Property>? SinglePropertyHierarchyAsync(int id, int page, int pageSize);
 
         Task<int> AddFloorAsync(int id, Floor floor);
 

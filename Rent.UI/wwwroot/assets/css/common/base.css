@@ -12,7 +12,10 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4, p { margin: 0; }
+.dyn{display:none;}
+h1, h2, h3, h4, p {
+    margin: 0;
+}
 h1 { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -.01em; }
 h2 { font-size: var(--fs-lg); font-weight: 600; }
 h3 { font-size: var(--fs-md); font-weight: 600; }

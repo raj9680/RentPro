@@ -6,7 +6,7 @@ namespace Rent.Application.Interfaces.IService
     {
         Task<PropertySummaryResponse> ListProperties(string propType, int page, int pageSize, int claimId);
 
-        Task<PropertyHierarchyResponse> PropertyHierarchy(int id, int page, int pageSize);
+        Task<PropertyHierarchyResponse> SinglePropertyHierarchy(int id, int page, int pageSize);
 
         Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model);
 

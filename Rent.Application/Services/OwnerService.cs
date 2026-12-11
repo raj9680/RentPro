@@ -31,9 +31,9 @@ namespace Rent.Application.Services
         }
 
         // change
-        public async Task<PropertyHierarchyResponse> PropertyHierarchy(int id, int page, int pageSize)
+        public async Task<PropertyHierarchyResponse> SinglePropertyHierarchy(int id, int page, int pageSize)
         {
-            var data = await _ownerRepository.ListPropertiesHierarchyAsync(id, page, pageSize);
+            var data = await _ownerRepository.SinglePropertyHierarchyAsync(id, page, pageSize);
 
             //PropertyHierarchyResponse result = PropertyHierarchyResponseExtention.ToPropertyHierarchy(data);
 
@@ -58,6 +58,11 @@ namespace Rent.Application.Services
                     Capacity = f.Flats.SelectMany(ff => ff.Rooms).SelectMany(rr => rr.Beds).Count(),
                     MonthlyRent = 4,
                     Status = "Active",
+                    Amenities = f.FloorAmenities.Select(fa => new AmenityResponse
+                    {
+                        Id = fa.Amenity.Id,
+                        Name = fa.Amenity.Name
+                    }).ToList(),
                     Flats = f.Flats.Select(fl => new FlatResponse
                     {
                         Id = fl.Id,
@@ -93,13 +98,21 @@ namespace Rent.Application.Services
             return result;
         }
 
-
         public async Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model)
         {
             Floor data = new Floor
             {
                 Name = model.Name,
+                FloorAmenities = new List<FloorAmenity>()
             };
+            
+            foreach(int amenityId in model.AmenityIds ?? new List<int>())
+            {
+                data.FloorAmenities.Add(new FloorAmenity
+                {
+                    AmenityId = amenityId
+                });
+            }
 
             int result = await _ownerRepository.AddFloorAsync(propId, data);
 

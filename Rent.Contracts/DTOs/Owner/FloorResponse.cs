@@ -9,6 +9,7 @@
         public decimal MonthlyRent { get; set; }
         public string? Status { get; set; }
 
+        public List<AmenityResponse>? Amenities { get; set; }
         public List<FlatResponse>? Flats { get; set; }
     }
 }

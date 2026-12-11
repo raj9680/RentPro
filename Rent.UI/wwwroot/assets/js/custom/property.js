@@ -30,6 +30,33 @@ $(function () {
 });
 
 
+// Dynamic append chips
+$(document).on("click", '[data-modal-open="space-modal-flat"]', function () {
+    const floorId = $(this).data("floor-id");
+    const $modal = $("#space-modal-flat");
+    const $group = $modal.find(".chip-group").empty();
+
+    const $chips = $("#dynamic-amenities-" + floorId).find(".chip").clone();
+    $group.append($chips.length ? $chips
+        : '<span class="chip chip--empty">No amenities for this floor</span>');
+
+    $modal.find('input[name="AddFlat.FloorId"]').val(floorId);
+});
+
+// Dynamic edit chips floor
+$(document).on("click", '[data-modal-open="space-modal-floor-edit"]', function () {
+    const floorId = $(this).data("floor-id");
+    const $modal = $("#space-modal-floor-edit");
+    const $group = $modal.find(".chip-group").empty();
+
+    const $chips = $("#edit-dynamic-amenities-" + floorId).find(".chip").clone();
+    $group.append($chips.length ? $chips
+        : '<span class="chip chip--empty">No amenities for this floor</span>');
+
+    $modal.find('input[name="AddFloor.Id"]').val(floorId);
+});
+
+
 // Add Floor AJAX
 $('#space-form-floor').on('submit', function (e) {
     e.preventDefault();

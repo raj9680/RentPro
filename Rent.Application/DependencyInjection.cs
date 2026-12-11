@@ -11,6 +11,7 @@ namespace Rent.Application
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IOwnerService, OwnerService>();
+            services.AddScoped<IAmenityService, AmenityService>();
 
             return services;
         }

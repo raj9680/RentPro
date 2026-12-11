@@ -51,7 +51,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
         }
 
 
-        public async Task<Property>? ListPropertiesHierarchyAsync(int id, int page, int pageSize)
+        public async Task<Property>? SinglePropertyHierarchyAsync(int id, int page, int pageSize)
         {
             // page = Math.Max(page, 1);
             // pageSize = Math.Clamp(pageSize, 1, 100);
@@ -62,15 +62,20 @@ namespace Rent.Infrastructure.Persistence.Repositories
 
                 .Where(f => f.Id == id)
                 .OrderBy(f => f.Id)
-                .ThenBy(f => f.Id)
 
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+                //.ThenBy(f => f.Id)
+
+                //.Skip((page - 1) * pageSize)
+                //.Take(pageSize)
 
                 .Include(f => f.Floors)
-                    .ThenInclude(fl => fl.Flats)
-                        .ThenInclude(r => r.Rooms)
-                            .ThenInclude(r => r.Beds)
+                    .ThenInclude(fa => fa.FloorAmenities)
+                        .ThenInclude(a => a.Amenity)
+
+                    .Include(p => p.Floors)
+                        .ThenInclude(fl => fl.Flats)
+                            .ThenInclude(f => f.Rooms)
+                                .ThenInclude(b => b.Beds)
 
                 .FirstOrDefaultAsync();
 

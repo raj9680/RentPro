@@ -11,6 +11,7 @@ namespace Rent.Infrastructure
         {
             services.AddScoped<IAuthRepository, AuthRepository>();
             services.AddScoped<IOwnerRepository, OwnerRepository>();
+            services.AddScoped<IAmenityRepository, AmenityRepository>();
             return services;
         }
     }
