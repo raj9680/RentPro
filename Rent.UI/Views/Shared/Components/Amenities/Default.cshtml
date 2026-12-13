@@ -3,6 +3,7 @@
 
 @{
     var fieldName = ViewData["FieldName"] as string ?? "AmenityIds";
+    var floorId = ViewData["FloorId"];
 }
 
 @foreach(var amenity in Model)
@@ -10,10 +11,10 @@
     <label class="chip">
         @if (amenity.IsAssigned)
         {
-            <input type="checkbox" name="@fieldName" value="@amenity.Id" checked>
+            <input type="checkbox" name="@fieldName" data-floor-id="@floorId" value="@amenity.Id" checked>
         } else
         {
-            <input type="checkbox" name="@fieldName" value="@amenity.Id">
+            <input type="checkbox" name="@fieldName" data-floor-id="@floorId" value="@amenity.Id">
         }
         <span>
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">

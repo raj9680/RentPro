@@ -35,5 +35,10 @@ namespace Rent.Domain.Entities
         // NVP
         [InverseProperty(nameof(Occupancy.User))]
         public ICollection<Occupancy> Occupancies { get; set; } = new List<Occupancy>();
+
+
+        // NVP
+        [InverseProperty(nameof(Bed.User))]
+        public Bed? Bed { get; set; } = new Bed();
     }
 }

@@ -155,15 +155,25 @@
                 </div>
                 <div class="card">
                     <div class="stat-label">People staying</div>
-                    <div class="stat-value">7</div>
+                    <div class="stat-value">@Model.Property.PeopleStaying</div>
                 </div>
                 <div class="card">
                     <div class="stat-label">Vacant spaces</div>
-                    <div class="stat-value">2</div>
+                    <div class="stat-value">@Model.Property.EmptySpaces</div>
                 </div>
                 <div class="card">
                     <div class="stat-label">Occupancy</div>
-                    <div class="stat-value text-green">70.0%</div>
+                    <div class="stat-value text-green">
+                        @{
+                            decimal percentage = 0;
+
+                            if (Model.Property.Capacity > 0)
+                            {
+                                percentage = (decimal)Model.Property.PeopleStaying * 100 / Model.Property.Capacity;
+                            }
+                        }
+                        @Math.Round(percentage, 2)%
+                    </div>
                 </div>
             </div>
 
@@ -296,7 +306,15 @@
                                             <div role="cell">@b.Type</div>
                                             <div role="cell">@b.Capacity person</div>
                                             <div role="cell">₹@b.MonthlyRent</div>
-                                            <div role="cell"><span class="pill pill-red">@b.Status</span></div>
+                                            @if(b.Rented)
+                                            {
+                                                <div role="cell"><span class="pill pill-red">Rented</span></div>
+                                            } else
+                                            {
+                                                <div role="cell"><span class="pill pill-green">Vacant</span></div>
+                                            }
+
+
                                             <div class="tree-actions" role="cell">
                                                 <button type="button" class="btn-icon" aria-label="Edit @b.Name" data-modal-open="space-modal">
                                                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("edit")'></use></svg>
@@ -319,7 +337,7 @@
                     @foreach(var amenity in item.Amenities)
                     {
                         <label class="chip">
-                            <input type="checkbox" name="@amenity.Id" value="@amenity.Id">
+                            <input type="checkbox" name="@amenity.Id" value="@amenity.Id" readonly checked>
                             <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>@amenity.Name</span>
                         </label>
                     }
@@ -497,7 +515,7 @@
 
                         <div class="modal-foot">
                             <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
-                            <button type="submit" class="btn btn-primary" id="floor-submit">Add floor</button>
+                            <button type="submit" class="btn btn-primary" id="floor-submit-update">Update floor</button>
                         </div>
 
                     </form>
@@ -574,34 +592,7 @@
                                 <div class="field span-2">
                                     <span class="label">Amenities</span>
                                     <div class="chip-group">
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="1">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("snowflake")'></use></svg>AC</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="2">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("bath")'></use></svg>Attached bathroom</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="3">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("wifi")'></use></svg>Wi-Fi</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="4">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("sofa")'></use></svg>Furnished</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="5">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("car")'></use></svg>Parking</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="6">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("zap")'></use></svg>Power backup</span>
-                                        </label>
-                                        <label class="chip">
-                                            <input type="checkbox" name="AddFlat.AmenityIds" value="7">
-                                            <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("utensils")'></use></svg>Meals</span>
-                                        </label>
+                                        @* chips to render here *@
                                     </div>
                                 </div>
 

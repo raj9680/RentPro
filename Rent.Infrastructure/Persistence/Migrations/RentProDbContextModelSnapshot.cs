@@ -49,10 +49,20 @@ namespace Rent.Infrastructure.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("RentedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("RenterId")
+                        .HasColumnType("int");
+
                     b.Property<int>("RoomId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("RenterId")
+                        .IsUnique()
+                        .HasFilter("[RenterId] IS NOT NULL");
 
                     b.HasIndex("RoomId");
 
@@ -392,6 +402,10 @@ namespace Rent.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Rent.Domain.Entities.Bed", b =>
                 {
+                    b.HasOne("Rent.Domain.Entities.User", "User")
+                        .WithOne("Bed")
+                        .HasForeignKey("Rent.Domain.Entities.Bed", "RenterId");
+
                     b.HasOne("Rent.Domain.Entities.Room", "Room")
                         .WithMany("Beds")
                         .HasForeignKey("RoomId")
@@ -399,6 +413,8 @@ namespace Rent.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Room");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Rent.Domain.Entities.Bill", b =>
@@ -603,6 +619,8 @@ namespace Rent.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Rent.Domain.Entities.User", b =>
                 {
+                    b.Navigation("Bed");
+
                     b.Navigation("Occupancies");
 
                     b.Navigation("Properties");

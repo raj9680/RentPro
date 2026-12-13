@@ -7,6 +7,7 @@ using Rent.UI.ViewModels;
 
 namespace Rent.UI.Controllers
 {
+    [Route("[controller]/[action]")]
     public class OwnerController : Controller
     {
         private readonly OwnerService _ownerService;

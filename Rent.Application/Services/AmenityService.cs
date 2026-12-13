@@ -16,5 +16,24 @@ namespace Rent.Application.Services
         {
             return await _amenityRepository.GetAllAmenityAsync(propId, floorId);
         }
+
+        public async Task<int> AddAmenityAsync(int floorId, int amenityId)
+        {
+            int result = 0;
+            if (floorId > 0 && amenityId != 0)
+            {
+                result = await _amenityRepository.AddAmenity(floorId, amenityId);
+            }
+
+            if (result > 0)
+                return result;
+
+            return 0;
+        }
+
+        public async Task<int> RemoveAmenityAsync(int amenityId, int floorId)
+        {
+            return await _amenityRepository.RemoveAmenity(amenityId, floorId);
+        }
     }
 }

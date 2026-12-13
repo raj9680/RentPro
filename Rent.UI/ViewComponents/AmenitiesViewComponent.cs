@@ -16,7 +16,8 @@ namespace Rent.UI.ViewComponents
         {
             var amenities = await _amenityService.ListAllAmenities(propId, floorId);
             ViewData["FieldName"] = fieldName;
-            return View(amenities ?? new List<AmenityResponse>());
+            ViewData["FloorId"] = floorId;
+            return View(amenities);
         }
     }
 }

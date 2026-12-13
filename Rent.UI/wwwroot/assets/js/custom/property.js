@@ -57,6 +57,49 @@ $(document).on("click", '[data-modal-open="space-modal-floor-edit"]', function (
 });
 
 
+// Edit chips AJAX
+let checkbox;
+
+$('#space-modal-floor-edit').on('change', 'input[type="checkbox"]', function () {
+    checkbox = $(this);
+});
+
+$('#floor-submit-update').on('click', function (e) {
+    e.preventDefault();
+
+    if (!checkbox) return;
+
+    let floorId = checkbox.data('floor-id');
+    let amenityId = checkbox.val();
+
+    if (checkbox.prop('checked')) {
+        $.ajax({
+            url: '/amenity/addamenity/' + floorId + '/' + amenityId,
+            type: 'POST',
+            success: function (res) {
+                if (res) location.reload();
+            },
+            error: function () {
+                alert("Something went wrong. Try later");
+            }
+        });
+    }
+    else {
+        $.ajax({
+            url: '/amenity/removeamenity/' + amenityId + '/' + floorId,
+            type: 'POST',
+            success: function (res) {
+                if (res) location.reload();
+            },
+            error: function () {
+                alert("Something went wrong. Try later");
+            }
+        });
+    }
+});
+
+
+
 // Add Floor AJAX
 $('#space-form-floor').on('submit', function (e) {
     e.preventDefault();
@@ -77,9 +120,11 @@ $('#space-form-floor').on('submit', function (e) {
             if ($last.length) {
                 // put the new floor after the last floor AND its children
                 var $after = $last.nextUntil('.tree-row[data-depth="0"]').last();
-                ($after.length ? $after : $last).after($row);
+                ($after.length ? $after : $last).after($row); 
+                location.reload();
             } else {
                 $('.tree').append($row);   // replace with your list container
+                location.reload();
             }
 
             $('#space-form-floor')[0].reset();

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Rent.Application.Interfaces.IRepository;
 using Rent.Contracts.DTOs.Owner;
+using Rent.Domain.Entities;
 
 namespace Rent.Infrastructure.Persistence.Repositories
 {
@@ -10,6 +11,22 @@ namespace Rent.Infrastructure.Persistence.Repositories
         public AmenityRepository(RentProDbContext dbContext)
         {
             _context = dbContext;
+        }
+
+        public async Task<int> AddAmenity(int floorId, int amenityId)
+        {
+            FloorAmenity floorAmenity = new FloorAmenity();
+
+            if (floorId != 0 && amenityId != 0)
+            {
+                floorAmenity.FloorId = floorId;
+                floorAmenity.AmenityId = amenityId;
+
+                var id = _context.FloorAmenities.Add(floorAmenity);
+                await _context.SaveChangesAsync();
+            }
+
+            return floorAmenity.Id;
         }
 
         public async Task<List<AmenityResponse>> GetAllAmenityAsync(int propId, int floorId)
@@ -50,6 +67,20 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 IsAssigned = a.FloorAmenities.Any(fa => fa.Floor.PropId == propId)
             })
             .ToListAsync();
+        }
+
+        public async Task<int> RemoveAmenity(int amenityId, int floorId)
+        {
+            var data = await _context.FloorAmenities.FirstOrDefaultAsync(x =>  x.AmenityId == amenityId && x.FloorId == floorId);
+
+            if(data != null)
+            {
+                _context.FloorAmenities.Remove(data);
+                await _context.SaveChangesAsync();
+                return 1;
+            }
+
+            return 0;
         }
     }
 }

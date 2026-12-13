@@ -1,5 +1,68 @@
 [
   {
+    "ContainingType": "Rent.API.Controllers.AmenityController",
+    "Method": "AddAmenity",
+    "RelativePath": "api/Amenity/AddAmenity/{floorId}/{amenityId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "floorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "amenityId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.AmenityController",
+    "Method": "ListAmenities",
+    "RelativePath": "api/Amenity/ListAmenities/{propId}/{floorId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "propId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "floorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.AmenityController",
+    "Method": "RemoveAmenity",
+    "RelativePath": "api/Amenity/RemoveAmenity/{amenityId}/{floorId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "amenityId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "floorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Rent.API.Controllers.AuthController",
     "Method": "Login",
     "RelativePath": "api/Auth/Login",

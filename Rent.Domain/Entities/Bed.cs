@@ -15,6 +15,13 @@ namespace Rent.Domain.Entities
 
         public string? Name { get; set; }
 
+        public int? RenterId { get; set; }
+        [ForeignKey(nameof(RenterId))]
+        [InverseProperty(nameof(User.Bed))]
+        public User? User { get; set; }
+
+        public DateTime? RentedOn { get; set; }
+
 
         // NVP
         [InverseProperty(nameof(Occupancy.Bed))]

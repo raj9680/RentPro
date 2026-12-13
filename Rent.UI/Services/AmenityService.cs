@@ -26,62 +26,114 @@ namespace Rent.UI.Services
 
         public async Task<List<AmenityResponse>> ListAllAmenities(int propId, int floorId)
         {
-            ApiResult<List<AmenityResponse>> result = new ApiResult<List<AmenityResponse>>();
+            var httpClient = _httpClientFactory.CreateClient("RentApi");
+
+            try
+            {
+                using var response = await httpClient.GetAsync(
+                    $"api/amenity/ListAmenities/{propId}/{floorId}");
+
+                var json = await response.Content.ReadAsStringAsync();
+
+                var body = JsonSerializer.Deserialize<ApiResponse<List<AmenityResponse>>>(
+                    json, _jsonOptions);
+
+                var data =  new ApiResult<List<AmenityResponse>>
+                {
+                    Success = response.IsSuccessStatusCode && body != null,
+                    StatusCode = response.StatusCode,
+                    Data = body?.Data ?? new(),
+                    Message = body?.Message ?? "Could not load amenities.",
+                    Errors = body?.Errors
+                };
+
+                return data.Data;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+            {
+                var data =  new ApiResult<List<AmenityResponse>>
+                {
+                    Success = false,
+                    StatusCode = ex is TaskCanceledException
+                        ? HttpStatusCode.GatewayTimeout
+                        : HttpStatusCode.ServiceUnavailable,
+                    Message = "Unable to load amenities."
+                };
+
+                return data.Data;
+            }
+        }
+
+
+
+        public async Task<ApiResult<int>> AddAmenity(int floorId, int amenityId)
+        {
+            var httpClient = _httpClientFactory.CreateClient("RentApi");
+
+            try
+            {
+                using var response = await httpClient.PostAsync(
+                    $"api/amenity/addamenity/{floorId}/{amenityId}", null);
+
+                var json = await response.Content.ReadAsStringAsync();
+
+                var body = JsonSerializer.Deserialize<ApiResponse<int>>(json, _jsonOptions);
+
+                return new ApiResult<int>
+                {
+                    Success = response.IsSuccessStatusCode && body != null,
+                    StatusCode = response.StatusCode,
+                    Data = body?.Data ?? 0,
+                    Message = body?.Message ?? "Request failed.",
+                    Errors = body?.Errors
+                };
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+            {
+                return new ApiResult<int>
+                {
+                    Success = false,
+                    StatusCode = ex is TaskCanceledException
+                        ? HttpStatusCode.GatewayTimeout
+                        : HttpStatusCode.ServiceUnavailable,
+                    Message = "Unable to process request."
+                };
+            }
+        }
+
+
+        public async Task<ApiResult<int>> RemoveAmenity(int amenityId, int floorId)
+        {
             HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
 
             try
             {
-                using (HttpResponseMessage response = await httpClient.GetAsync($"api/amenity/ListAmenities/{propId}/{floorId}"))
+                using var response = await httpClient.PostAsync($"api/amenity/removeamenity/{amenityId}/{floorId}", null);
+                
+                var json = await response.Content.ReadAsStringAsync();
+
+                var body = JsonSerializer.Deserialize<ApiResult<int>>(json, _jsonOptions);
+
+                return new ApiResult<int>
                 {
-                    string responseJson = await response.Content.ReadAsStringAsync();
-
-                    try
-                    {
-                        if (!string.IsNullOrEmpty(responseJson))
-                        {
-                            using var doc = JsonDocument.Parse(responseJson);
-                            List<AmenityResponse>? amenities = doc.RootElement.GetProperty("data").Deserialize<List<AmenityResponse>>(_jsonOptions) ?? new();
-
-                            if (amenities != null)
-                            {
-                                try
-                                {
-                                    result.Success = true;
-                                    result.Data = amenities;
-                                }
-                                catch (JsonException)
-                                {
-                                    result.Success = false;
-                                }
-                            }
-                        }
-                    }
-                    catch (JsonException)
-                    {
-                        result.Success = false;
-                        result.Message = "Unexpected response from the server.";
-                    }
-                }
+                    Success = response.IsSuccessStatusCode && body != null,
+                    StatusCode = response.StatusCode,
+                    Data = body?.Data ?? 0,
+                    Message = body?.Message ?? "Request failed.",
+                    Errors = body?.Errors
+                };
             }
-            catch (HttpRequestException)
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
             {
-                result.StatusCode = HttpStatusCode.ServiceUnavailable;
-                result.Success = false;
-                result.Message = "Service is not available. Try again later.";
+                return new ApiResult<int>
+                {
+                    Success = false,
+                    StatusCode = ex is TaskCanceledException
+                        ? HttpStatusCode.GatewayTimeout
+                        : HttpStatusCode.ServiceUnavailable,
+                    Message = "Unable to process request."
+                };
             }
-            catch (TaskCanceledException)
-            {
-                result.StatusCode = HttpStatusCode.GatewayTimeout;
-                result.Success = false;
-                result.Message = "Service took too long to respond. Try again later.";
-            }
-
-            if (!result.Success && result.Message == null)
-            {
-                result.Message = "Could not load the property. Please try again.";
-            }
-
-            return result.Data;
         }
     }
 }
