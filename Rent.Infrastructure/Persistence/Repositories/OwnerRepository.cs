@@ -36,10 +36,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
                     Name = p.Name,
                     Address = p.Address,
                     City = p.City,
-                    EmptySpace = p.Floors
-                    .SelectMany(f => f.Flats)
-                    .SelectMany(r => r.Rooms)
-                    .SelectMany(b => b.Beds).Where(x => x.RenterId == null).Count(),
+                    EmptySpace = 01,
                     Capacity = p.Floors
                     .SelectMany(f => f.Flats)
                     .SelectMany(r => r.Rooms)

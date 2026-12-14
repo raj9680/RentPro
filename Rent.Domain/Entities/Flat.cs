@@ -15,6 +15,8 @@ namespace Rent.Domain.Entities
 
         public string? Name { get; set; }
 
+        public decimal? RegularRent { get; set; }
+
 
         // NVP
         [InverseProperty(nameof(Room.Flat))]

@@ -10,6 +10,10 @@ namespace Rent.Infrastructure.Persistence.Configurations
             modelBuilder.Entity<Room>()
                 .Property(x => x.Id)
                 .UseIdentityColumn(seed: 900001, increment: 1);
+
+            modelBuilder.Entity<Room>()
+                .Property(x => x.RegularRent)
+                .HasPrecision(18, 2);
         }
     }
 }

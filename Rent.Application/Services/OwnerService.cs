@@ -41,8 +41,8 @@ namespace Rent.Application.Services
                 .SelectMany(r => r.Beds);
 
             int capacity = beds.Count();
-            int peopleStaying = beds.Count(b => b.RenterId != null);
-            int emptySpaces = beds.Count(b => b.RenterId == null);
+            //int peopleStaying = beds.Count(b => b.RenterId != null);
+            //int emptySpaces = beds.Count(b => b.RenterId == null);
 
             //PropertyHierarchyResponse result = PropertyHierarchyResponseExtention.ToPropertyHierarchy(data);
 
@@ -54,8 +54,8 @@ namespace Rent.Application.Services
                 Name = data.Name,
                 Address = data.Address,
 
-                EmptySpaces = emptySpaces,
-                PeopleStaying = peopleStaying,
+                EmptySpaces = 01,
+                PeopleStaying = 01,
                 Capacity = capacity,
 
                 Status = "Active",
@@ -108,8 +108,8 @@ namespace Rent.Application.Services
                                 Type = "Bed",
                                 Capacity = 1,
                                 MonthlyRent = 2500,
-                                Rented = b.RenterId != null,
-                                RentedDate = b.RentedOn,
+                                Rented = false,
+                                RentedDate = DateTime.Now,
                                 Status = "Active"
                             }).ToList()
 

@@ -46,6 +46,7 @@ namespace Rent.Infrastructure.Persistence
             FloorAmenityConfiguration.Configure(modelBuilder);
             BillConfiguration.Configure(modelBuilder);
             PaymentConfiguration.Configure(modelBuilder);
+            RentalPriceHistoryConfiguration.Configure(modelBuilder);
         }
     }
 }
