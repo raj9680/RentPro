@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "zxd8cFIpH8Q=",
+  "dgSpecHash": "OIv3nK3by8Q=",
   "success": true,
-  "projectFilePath": "C:\\Users\\aryan\\OneDrive\\Desktop\\RentPro\\Rent.Contracts\\Rent.Contracts.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\Rent.Contracts.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
+  ],
   "logs": []
 }

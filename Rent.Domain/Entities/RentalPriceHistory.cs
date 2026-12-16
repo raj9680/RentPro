@@ -16,8 +16,8 @@ namespace Rent.Domain.Entities
 
         public decimal RentalPrice { get; set; }
         public decimal AgreedRent { get; set; }
-        public DateTime RentedOn { get; set; }
-        public DateTime ApplicableOn { get; set; }
-        public DateTime ExitedOn { get; set; }
+        public DateTime? RentedOn { get; set; }
+        public DateTime? ApplicableOn { get; set; }
+        public DateTime? ExitedOn { get; set; }
     }
 }

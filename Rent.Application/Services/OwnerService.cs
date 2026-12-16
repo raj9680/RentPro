@@ -33,16 +33,14 @@ namespace Rent.Application.Services
         // change
         public async Task<PropertyHierarchyResponse> SinglePropertyHierarchy(int id, int page, int pageSize)
         {
-            var data = await _ownerRepository.SinglePropertyHierarchyAsync(id, page, pageSize);
+            var (data, rentalHistory) = await _ownerRepository.SinglePropertyHierarchyAsync(id, page, pageSize);
 
-            var beds = data.Floors
+            var beds = data.Floors.Where(f => f.PropId == id)
                 .SelectMany(f => f.Flats)
                 .SelectMany(f => f.Rooms)
                 .SelectMany(r => r.Beds);
 
             int capacity = beds.Count();
-            //int peopleStaying = beds.Count(b => b.RenterId != null);
-            //int emptySpaces = beds.Count(b => b.RenterId == null);
 
             //PropertyHierarchyResponse result = PropertyHierarchyResponseExtention.ToPropertyHierarchy(data);
 
@@ -54,8 +52,8 @@ namespace Rent.Application.Services
                 Name = data.Name,
                 Address = data.Address,
 
-                EmptySpaces = 01,
-                PeopleStaying = 01,
+                EmptySpaces = capacity - rentalHistory.Count(),
+                PeopleStaying = rentalHistory.Count(),
                 Capacity = capacity,
 
                 Status = "Active",

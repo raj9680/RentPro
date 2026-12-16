@@ -26,4 +26,8 @@
     <ProjectReference Include="..\Rent.Application\Rent.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Persistence\Migrations\" />
+  </ItemGroup>
+
 </Project>

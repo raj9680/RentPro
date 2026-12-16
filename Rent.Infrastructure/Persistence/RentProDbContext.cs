@@ -25,6 +25,7 @@ namespace Rent.Infrastructure.Persistence
         public DbSet<Occupancy> Occupancies { get; set; }
         public DbSet<Amenity> Amenities { get; set; }
         public DbSet<FloorAmenity> FloorAmenities { get; set; }
+        public DbSet<RentalPriceHistory> RentalPriceHistory { get; set; }
         public DbSet<Bill> Bills { get; set; }
         public DbSet<Payment> Payments { get; set; }
 

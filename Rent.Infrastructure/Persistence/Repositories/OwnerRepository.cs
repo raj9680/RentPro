@@ -2,6 +2,7 @@
 using Rent.Application.Interfaces.IRepository;
 using Rent.Contracts.DTOs.Owner;
 using Rent.Domain.Entities;
+using Rent.Domain.Enums;
 
 namespace Rent.Infrastructure.Persistence.Repositories
 {
@@ -23,6 +24,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 .AsNoTracking()
                 .Where(x => x.OwnerId == id);
 
+            
             int totalRecords = await query.CountAsync();
 
             var properties = await query
@@ -36,13 +38,20 @@ namespace Rent.Infrastructure.Persistence.Repositories
                     Name = p.Name,
                     Address = p.Address,
                     City = p.City,
-                    EmptySpace = 01,
+
                     Capacity = p.Floors
                     .SelectMany(f => f.Flats)
                     .SelectMany(r => r.Rooms)
                     .SelectMany(b => b.Beds)
                     .Count(),
-                    Occupied = 12,
+
+                    Occupied = _dbContext.RentalPriceHistory
+                    .Where(x => x.Type == SpaceType.Bed && x.ExitedOn == null && _dbContext.Beds
+                    .Any(b => b.Id == x.SpaceId && b.Room.Flat.Floor.PropId == p.Id))
+                    .Select(x => x.SpaceId)
+                    .Distinct()
+                    .Count(),
+
                     Status = p.Status.ToString(),
                 })
                 .ToListAsync();
@@ -51,22 +60,14 @@ namespace Rent.Infrastructure.Persistence.Repositories
         }
 
 
-        public async Task<Property>? SinglePropertyHierarchyAsync(int id, int page, int pageSize)
+        public async Task<(Property property, List<RentalPriceHistory> rentalPriceHistory)> SinglePropertyHierarchyAsync(int id, int page, int pageSize)
         {
-            // page = Math.Max(page, 1);
-            // pageSize = Math.Clamp(pageSize, 1, 100);
-
-            var properties = await _dbContext.Properties
+            var properties= await _dbContext.Properties
                 .AsNoTracking()
                 .AsSplitQuery()
 
                 .Where(f => f.Id == id)
                 .OrderBy(f => f.Id)
-
-                //.ThenBy(f => f.Id)
-
-                //.Skip((page - 1) * pageSize)
-                //.Take(pageSize)
 
                 .Include(f => f.Floors)
                     .ThenInclude(fa => fa.FloorAmenities)
@@ -76,10 +77,15 @@ namespace Rent.Infrastructure.Persistence.Repositories
                         .ThenInclude(fl => fl.Flats)
                             .ThenInclude(f => f.Rooms)
                                 .ThenInclude(b => b.Beds)
-
                 .FirstOrDefaultAsync();
 
-            return properties;
+            var rentalHistory = await _dbContext.RentalPriceHistory
+                .Where(x => x.Type == SpaceType.Bed && x.ExitedOn == null
+                    && _dbContext.Beds.Any(b => b.Id == x.SpaceId && b.Room.Flat.Floor.PropId == id))
+                .ToListAsync();
+
+
+            return (properties, rentalHistory);
         }
 
 

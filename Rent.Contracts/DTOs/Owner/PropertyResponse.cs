@@ -8,7 +8,6 @@
         public string? Address { get; set; }
         public string? City { get; set; }
 
-        public int EmptySpace { get; set; }
         public int Capacity { get; set; }
         public int Occupied { get; set; }
 

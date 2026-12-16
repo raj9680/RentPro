@@ -285,17 +285,17 @@ namespace Rent.Infrastructure.Persistence.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("ApplicableOn")
+                    b.Property<DateTime?>("ApplicableOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("ExitedOn")
+                    b.Property<DateTime?>("ExitedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("RentalPrice")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("RentedOn")
+                    b.Property<DateTime?>("RentedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("RenterId")
