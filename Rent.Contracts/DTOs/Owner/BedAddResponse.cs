@@ -6,7 +6,7 @@
         public string? Name { get; set; }
         public string? Type { get; set; }
         public int Capacity { get; set; }
-        public int MonthlyRent { get; set; }
+        public decimal? RegularRent { get; set; }
         public int SecurityDeposit { get; set; }
         public string? Status { get; set; }
     }

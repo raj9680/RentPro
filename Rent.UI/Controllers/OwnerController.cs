@@ -66,6 +66,13 @@ namespace Rent.UI.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> SpaceStatus()
+        {
+            return View();
+        }
+
+
         [HttpPost]
         [Authorize(Roles = "Owner")]
         public async Task<IActionResult> AddFloor(int propId, SinglePropertyViewModel model)

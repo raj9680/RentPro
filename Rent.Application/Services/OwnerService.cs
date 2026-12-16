@@ -105,7 +105,7 @@ namespace Rent.Application.Services
                                 Name = b.Name,
                                 Type = "Bed",
                                 Capacity = 1,
-                                MonthlyRent = 2500,
+                                RegularRent = b.RegularRent,
                                 Rented = false,
                                 RentedDate = DateTime.Now,
                                 Status = "Active"
@@ -182,6 +182,7 @@ namespace Rent.Application.Services
             Bed bed = new Bed
             {
                 Name = model.Name,
+                RegularRent = model.RegularRent
             };
 
             int result = await _ownerRepository.BedAddAsync(roomId, bed);

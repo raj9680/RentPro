@@ -305,7 +305,7 @@
                                             </div>
                                             <div role="cell">@b.Type</div>
                                             <div role="cell">@b.Capacity person</div>
-                                            <div role="cell">₹@b.MonthlyRent</div>
+                                            <div role="cell">₹@b.RegularRent</div>
                                             @if(b.Rented)
                                             {
                                                 <div role="cell"><span class="pill pill-red">Rented</span></div>
@@ -728,7 +728,7 @@
                                     <label for="bed-rent">Monthly rent</label>
                                     <div class="input-group">
                                         <span class="input-prefix">₹</span>
-                                        <input class="input" id="bed-rent" name="AddBed.MonthlyRent" type="number" min="0" placeholder="8000">
+                                        <input class="input" id="bed-rent" asp-for="@Model.AddBed.RegularRent" name="AddBed.RegularRent" min="0" placeholder="8000">
                                     </div>
                                     <span class="field-error">Enter a rent of 0 or more.</span>
                                 </div>
@@ -744,7 +744,7 @@
 
                                 <div class="field" style="justify-content:flex-end">
                                     <label class="switch" for="bed-rentable">
-                                        <input type="checkbox" class="js-rentable" id="bed-rentable" name="AddBed.IsRentable" value="true">
+                                        <input type="checkbox" class="js-rentable" id="bed-rentable" name="AddBed.IsRentable" value="true" checked>
                                         <span class="switch-track"></span>
                                         <span>Rent this space as a whole</span>
                                     </label>
@@ -767,7 +767,7 @@
                 </div>
             </div>
 
-        </main>
+        </main> 
     </div>
 </div>
 

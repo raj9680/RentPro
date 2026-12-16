@@ -259,8 +259,8 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 Id = data.Id,
                 Name = data.Name,
                 Type = "Bed",
-                Capacity = 8,
-                MonthlyRent = 2200,
+                Capacity = 1,
+                RegularRent = data.RegularRent,
                 SecurityDeposit = 2100,
                 Status = "Active"
             };

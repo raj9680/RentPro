@@ -3,20 +3,48 @@
   "WorkspaceRootPath": "C:\\Users\\13236K\\Desktop\\RentPro\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.api\\extensions\\propertyhierarchyresponseextention.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|solutionrelative:rent.api\\extensions\\propertyhierarchyresponseextention.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.application\\extensions\\propertyhierarchyresponseextention.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|solutionrelative:rent.application\\extensions\\propertyhierarchyresponseextention.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.application\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|solutionrelative:rent.application\\services\\ownerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\views\\owner\\property.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.contracts\\dtos\\owner\\bedresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|solutionrelative:rent.contracts\\dtos\\owner\\bedresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{047D3B44-CCE5-48BB-BE1E-B70815DD2FCB}|Rent.Infrastructure\\Rent.Infrastructure.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.infrastructure\\persistence\\repositories\\ownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{047D3B44-CCE5-48BB-BE1E-B70815DD2FCB}|Rent.Infrastructure\\Rent.Infrastructure.csproj|solutionrelative:rent.infrastructure\\persistence\\repositories\\ownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.application\\interfaces\\irepository\\iownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{15AA7D93-2FBD-4E36-A7C6-76E5E94FD92A}|Rent.Application\\Rent.Application.csproj|solutionrelative:rent.application\\interfaces\\irepository\\iownerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.api\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F86CA1A1-A8F3-4071-BE56-C1E1C1A6E52E}|Rent.API\\Rent.API.csproj|solutionrelative:rent.api\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\controllers\\ownercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.contracts\\dtos\\owner\\bedaddrequest.cs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|solutionrelative:rent.contracts\\dtos\\owner\\bedaddrequest.cs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.ui\\viewmodels\\singlepropertyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7C7C320-26AE-45BC-B061-4FD4A092164B}|Rent.UI\\Rent.UI.csproj|solutionrelative:rent.ui\\viewmodels\\singlepropertyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|c:\\users\\13236k\\desktop\\rentpro\\rent.contracts\\dtos\\owner\\bedaddresponse.cs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{9ECEC080-A36F-4F70-AA22-A34EDD7171BE}|Rent.Contracts\\Rent.Contracts.csproj|solutionrelative:rent.contracts\\dtos\\owner\\bedaddresponse.cs||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,65 +54,160 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "Property.cshtml",
               "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
               "RelativeDocumentMoniker": "Rent.UI\\Views\\Owner\\Property.cshtml",
               "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\Views\\Owner\\Property.cshtml",
               "RelativeToolTip": "Rent.UI\\Views\\Owner\\Property.cshtml",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAAAKEAAABHAAAAAAAAAA==",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAAADMBAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-16T18:23:44.875Z",
+              "WhenOpened": "2026-12-16T19:58:27.985Z",
               "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PropertyHierarchyResponseExtention.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.API\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "RelativeDocumentMoniker": "Rent.API\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.API\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "RelativeToolTip": "Rent.API\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwDYAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:21:57.07Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "OwnerService.cs",
-              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Services\\OwnerService.cs",
-              "RelativeDocumentMoniker": "Rent.Application\\Services\\OwnerService.cs",
-              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Services\\OwnerService.cs",
-              "RelativeToolTip": "Rent.Application\\Services\\OwnerService.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAmwDcAAAA2AAAAAAAAAA==",
+              "Title": "PropertyHierarchyResponseExtention.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "RelativeDocumentMoniker": "Rent.Application\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "RelativeToolTip": "Rent.Application\\Extensions\\PropertyHierarchyResponseExtention.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwDUAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T18:29:18.39Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-16T20:21:30.64Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BedAddResponse.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedAddResponse.cs",
+              "RelativeDocumentMoniker": "Rent.Contracts\\DTOs\\Owner\\BedAddResponse.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedAddResponse.cs",
+              "RelativeToolTip": "Rent.Contracts\\DTOs\\Owner\\BedAddResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:17:04.008Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OwnerController.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.API\\Controllers\\OwnerController.cs",
+              "RelativeDocumentMoniker": "Rent.API\\Controllers\\OwnerController.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.API\\Controllers\\OwnerController.cs",
+              "RelativeToolTip": "Rent.API\\Controllers\\OwnerController.cs",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAwwJ8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:11:35.319Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OwnerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "RelativeDocumentMoniker": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "RelativeToolTip": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAWwAgBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:06:57.195Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "OwnerRepository.cs",
-              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
-              "RelativeDocumentMoniker": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
-              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
-              "RelativeToolTip": "Rent.Infrastructure\\Persistence\\Repositories\\OwnerRepository.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAcwE4AAAA5AAAAAAAAAA==",
+              "Title": "OwnerService.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Services\\OwnerService.cs",
+              "RelativeDocumentMoniker": "Rent.Application\\Services\\OwnerService.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Services\\OwnerService.cs",
+              "RelativeToolTip": "Rent.Application\\Services\\OwnerService.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAmwGsAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T11:05:50.03Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-16T20:06:27.566Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "IOwnerRepository.cs",
-              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Interfaces\\IRepository\\IOwnerRepository.cs",
-              "RelativeDocumentMoniker": "Rent.Application\\Interfaces\\IRepository\\IOwnerRepository.cs",
-              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Application\\Interfaces\\IRepository\\IOwnerRepository.cs",
-              "RelativeToolTip": "Rent.Application\\Interfaces\\IRepository\\IOwnerRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA1AAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "BedResponse.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedResponse.cs",
+              "RelativeDocumentMoniker": "Rent.Contracts\\DTOs\\Owner\\BedResponse.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedResponse.cs",
+              "RelativeToolTip": "Rent.Contracts\\DTOs\\Owner\\BedResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T18:35:02.306Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-16T20:20:18.312Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OwnerController.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
+              "RelativeDocumentMoniker": "Rent.UI\\Controllers\\OwnerController.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\Controllers\\OwnerController.cs",
+              "RelativeToolTip": "Rent.UI\\Controllers\\OwnerController.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAIwI8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:05:27.861Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BedAddRequest.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedAddRequest.cs",
+              "RelativeDocumentMoniker": "Rent.Contracts\\DTOs\\Owner\\BedAddRequest.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.Contracts\\DTOs\\Owner\\BedAddRequest.cs",
+              "RelativeToolTip": "Rent.Contracts\\DTOs\\Owner\\BedAddRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:04:03.022Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SinglePropertyViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "RelativeDocumentMoniker": "Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "ToolTip": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "RelativeToolTip": "Rent.UI\\ViewModels\\SinglePropertyViewModel.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAwAsAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T20:03:51.438Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

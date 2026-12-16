@@ -1,13 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "tZ+bNnOmBmU=",
+  "dgSpecHash": "O9klHFxI9VA=",
   "success": true,
   "projectFilePath": "C:\\Users\\13236K\\Desktop\\RentPro\\Rent.UI\\Rent.UI.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\13236K\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.34\\microsoft.netcore.app.host.win-x64.8.0.34.nupkg.sha512"
-  ],
+  "expectedPackageFiles": [],
   "logs": []
 }

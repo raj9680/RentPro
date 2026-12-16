@@ -51,7 +51,7 @@ namespace Rent.API.Extensions
                             bedResponse.Name = bed.Name;
                             bedResponse.Type = "Bed";
                             bedResponse.Capacity = 1;
-                            bedResponse.MonthlyRent = 2400;
+                            bedResponse.RegularRent = bed.RegularRent;
                             bedResponse.Status = "Inactive";
                         }
 
