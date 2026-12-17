@@ -1,4 +1,5 @@
-﻿using Rent.Application.Interfaces.IRepository;
+﻿using Rent.Application.Extensions;
+using Rent.Application.Interfaces.IRepository;
 using Rent.Application.Interfaces.IService;
 using Rent.Contracts.DTOs.Owner;
 using Rent.Domain.Entities;
@@ -122,6 +123,23 @@ namespace Rent.Application.Services
 
             return result;
         }
+
+
+        public async Task<PropertyAddResponse> AddPropertyAsync(
+            PropertyAddRequest model)
+        {
+            Property property = PropertyAddExtension.ToProperty(model);
+
+            property = await _ownerRepository.AddProperty(property);
+
+            return new PropertyAddResponse
+            {
+                Id = property.Id,
+                Name = property.Name
+            };
+        }
+
+
 
         public async Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model)
         {

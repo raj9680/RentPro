@@ -108,7 +108,7 @@ namespace Rent.UI.Services
 
             try
             {
-                using var response = await httpClient.PostAsync($"api/amenity/removeamenity/{amenityId}/{floorId}", null);
+                using var response = await httpClient.DeleteAsync($"api/amenity/removeamenity/{amenityId}/{floorId}");
                 
                 var json = await response.Content.ReadAsStringAsync();
 

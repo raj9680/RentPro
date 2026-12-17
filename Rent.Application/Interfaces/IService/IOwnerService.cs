@@ -8,6 +8,8 @@ namespace Rent.Application.Interfaces.IService
 
         Task<PropertyHierarchyResponse> SinglePropertyHierarchy(int id, int page, int pageSize);
 
+        Task<PropertyAddResponse> AddPropertyAsync(PropertyAddRequest model);
+
         Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model);
 
         Task<FlatAddResponse> AddFlatAsync(int floorId, FlatAddRequest model);

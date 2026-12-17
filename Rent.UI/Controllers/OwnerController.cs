@@ -65,6 +65,22 @@ namespace Rent.UI.Controllers
             return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> AddProperty(PropertyAddRequest model)
+        {
+            if(model.Name != null)
+            {
+                var data = await _ownerService.AddProperty(model);
+
+                if(data.Data != null && data.Data.Name != null && data.Data.Id > 0)
+                {
+                    ViewBag.Id = data.Data.Id;
+                    ViewBag.Name = data.Data.Name;
+                }
+            }
+            return View();
+        }
+
 
         [HttpGet]
         public async Task<IActionResult> SpaceStatus()

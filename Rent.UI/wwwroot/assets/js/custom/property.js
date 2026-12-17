@@ -87,7 +87,7 @@ $('#floor-submit-update').on('click', function (e) {
     else {
         $.ajax({
             url: '/amenity/removeamenity/' + amenityId + '/' + floorId,
-            type: 'POST',
+            type: 'DELETE',
             success: function (res) {
                 if (res) location.reload();
             },

@@ -71,6 +71,22 @@ namespace Rent.API.Controllers
         }
 
 
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<ApiResponse<PropertyAddResponse>>> AddProperty(PropertyAddRequest property)
+        {
+            var data = await _ownerService.AddPropertyAsync(property);
+
+            return Ok(new ApiResponse<PropertyAddResponse>
+            {
+                Success = true,
+                Data = data,
+                Message = "Property added successfully!",
+                Errors = []
+            });
+        }
+
+
         [Authorize(Roles = "Owner")]
         [HttpPost("{id:int}")]
         public async Task<ActionResult> AddFloor(int id, FloorAddRequest model)

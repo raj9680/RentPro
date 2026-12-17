@@ -265,5 +265,16 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 Status = "Active"
             };
         }
+
+        public async Task<Property> AddProperty(Property property)
+        {
+            property.OwnerId = 100005;
+
+            _dbContext.Properties.Add(property);
+
+            await _dbContext.SaveChangesAsync();
+
+            return property;
+        }
     }
 }

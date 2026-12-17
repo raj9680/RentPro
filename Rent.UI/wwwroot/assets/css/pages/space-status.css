@@ -26,4 +26,97 @@
 .status-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .panel-sticky { position: sticky; top: calc(var(--topbar-h) + 8px); }
 .panel-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 30px 10px; }
+.prop-switch {
+    position: relative;
+    display: block;
+    width: 230px;
+    height: 46px;
+    background: var(--surface, #fff);
+    border: 1px solid var(--border, #E2E2E8);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 16, 24, .06);
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+    .prop-switch:hover {
+        border-color: #C4C4CE;
+    }
+
+    .prop-switch:focus-within {
+        border-color: var(--text, #1a1a1a);
+        box-shadow: 0 0 0 3px rgba(26, 26, 26, .08);
+    }
+
+.prop-switch-icon {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--text, #1a1a1a);
+    color: #fff;
+    pointer-events: none;
+}
+
+    .prop-switch-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+.prop-switch-label {
+    position: absolute;
+    left: 49px;
+    top: 7px;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .01em;
+    color: var(--text-muted, #8a8a93);
+    pointer-events: none;
+}
+
+.prop-switch-select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 15px 34px 0 49px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text, #1a1a1a);
+    cursor: pointer;
+    border-radius: 12px;
+    outline: none;
+    text-overflow: ellipsis;
+}
+
+    .prop-switch-select option {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+.prop-switch-chevron {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    color: var(--text-muted, #8a8a93);
+    pointer-events: none;
+}
+
+@@media (max-width: 640px) {
+    .prop-switch {
+        width: 100%;
+    }
+}
 @media (max-width: 1200px) { .status-layout { grid-template-columns: minmax(0, 1fr); } .panel-sticky { position: static; } }

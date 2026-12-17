@@ -38,7 +38,24 @@
             <div class="page-head">
                 <div><h1>Space status</h1><p>Select a space to see who is staying or to move someone in.</p></div>
                 <div class="page-actions">
-                    <select class="select" id="property-switch" aria-label="Property" style="width:220px;height:40px"><option value="sunrise">Sunrise Residency</option><option value="gv">Green Valley PG</option></select>
+                    <label class="prop-switch" for="property-switch">
+                        <span class="prop-switch-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16" />
+                                <path d="M14 10h5a1 1 0 0 1 1 1v10" />
+                                <path d="M3 21h18" />
+                                <path d="M8 8h2M8 12h2M8 16h2" />
+                            </svg>
+                        </span>
+                        <span class="prop-switch-label">Property</span>
+                        <select class="prop-switch-select" id="property-switch" aria-label="Property">
+                            <option value="sunrise">Sunrise Residency</option>
+                            <option value="gv">Green Valley PG</option>
+                        </select>
+                        <svg class="prop-switch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </label>
                 </div>
             </div>
             <div class="status-legend" aria-label="Legend">

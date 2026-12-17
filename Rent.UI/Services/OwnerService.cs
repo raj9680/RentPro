@@ -146,6 +146,80 @@ namespace Rent.UI.Services
             return result;
         }
 
+
+        public async Task<ApiResult<PropertyAddResponse>> AddProperty(PropertyAddRequest property)
+        {
+            try
+            {
+                // Create a client
+                HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+                // format the modal to required format
+                string requestJson = JsonSerializer.Serialize(property, _jsonOptions);
+
+                // convert it to json
+                using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+
+                // hit API and get response
+                using HttpResponseMessage response = await httpClient.PostAsync($"api/owner/addproperty/", content);
+
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(responseJson))
+                {
+                    return new ApiResult<PropertyAddResponse>
+                    {
+                        Success = false,
+                        Message = "API returned an empty response."
+                    };
+                }
+
+                ApiResponse<PropertyAddResponse>? body =
+                    JsonSerializer.Deserialize<ApiResponse<PropertyAddResponse>>(responseJson, _jsonOptions);
+
+                if(body == null)
+                {
+                    return new ApiResult<PropertyAddResponse>
+                    {
+                        Success = false,
+                        Message = "Unable to process API response"
+                    };
+                }
+
+                // return final
+                return new ApiResult<PropertyAddResponse>
+                {
+                    Success = body.Success,
+                    Data = body.Data,
+                    Message = body.Message,
+                    Errors = body.Errors
+                };
+
+            } catch (HttpRequestException)
+            {
+                return new ApiResult<PropertyAddResponse>
+                {
+                    Success = false,
+                    Message = "Unable to communicate with API"
+                };
+            } catch(JsonException)
+            {
+                return new ApiResult<PropertyAddResponse>
+                {
+                    Success = false,
+                    Message = "API retuend invalid JSON"
+                };
+            } catch(Exception)
+            {
+                return new ApiResult<PropertyAddResponse>
+                {
+                    Success = false,
+                    Message = "An unexpected error occured"
+                };
+            }
+        } 
+
+
         public async Task<ApiResult<FloorAddResponse>> AddFloorResponseAsync(int propId, FloorAddRequest model)
         {
             ApiResult<FloorAddResponse> result = new ApiResult<FloorAddResponse>();

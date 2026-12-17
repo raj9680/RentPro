@@ -1,4 +1,4 @@
-﻿@model PropertySummaryResponse
+﻿@model PropertyAddRequest
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -43,21 +43,37 @@
                 </div>
             </div>
             <div class="grid grid-main-side">
-                <form class="card" id="property-form" novalidate>
-                    <input type="hidden" name="__RequestVerificationToken" value="template-token">
+                <form class="card" asp-controller="Owner" asp-action="AddProperty" method="post">
                     <div class="form-grid">
-                        <div class="field span-2"><label for="p-name">Property name</label><input class="input" id="p-name" name="Name" required placeholder="For example, Sunrise Residency"><span class="field-error">Enter the property name.</span></div>
-                        <div class="field span-2"><label for="p-address">Address</label><input class="input" id="p-address" name="AddressLine" required placeholder="House number, street, area"><span class="field-error">Enter the address.</span></div>
+                        <div class="field span-2"><label for="p-name">Property name</label>
+                            <input class="input" asp-for="@Model.Name" required placeholder="For example, Sunrise Residency">
+                            <span class="field-error">Enter the property name.</span>
+                        </div>
+                        <div class="field span-2"><label for="p-address">Address</label>
+                            <input class="input" asp-for="@Model.Address" required placeholder="House number, street, area">
+                            <span class="field-error">Enter the address.</span>
+                        </div>
                         <div class="field">
                             <label for="p-pin">PIN code</label>
-                            <input class="input" id="p-pin" name="PinCode" required data-rule="pin" inputmode="numeric" maxlength="6" placeholder="6 digits, for example 122001">
-                            <span class="help" id="pin-status" aria-live="polite">City and state fill in automatically.</span>
+                            <input class="input" asp-for="@Model.PinCode" required placeholder="6 digits, for example 122001">
                             <span class="field-error">Enter a 6-digit PIN code.</span>
                         </div>
-                        <div class="field"><label for="p-city">City</label><input class="input" id="p-city" name="City" required><span class="field-error">Enter the city.</span></div>
-                        <div class="field"><label for="p-state">State</label><input class="input" id="p-state" name="State" required><span class="field-error">Enter the state.</span></div>
-                        <div class="field"><label for="p-status">Status</label><select class="select" id="p-status" name="IsActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
-                        <div class="field span-2"><label for="p-desc">Description <span class="text-muted">(optional)</span></label><textarea class="textarea" id="p-desc" name="Description" maxlength="1000" placeholder="Nearby landmarks, house rules or anything tenants should know"></textarea></div>
+                        <div class="field"><label for="p-city">City</label>
+                            <input class="input" asp-for="@Model.City" required>
+                            <span class="field-error">Enter the city.</span>
+                        </div>
+                        <div class="field"><label for="p-state">State</label>
+                            <input class="input" asp-for="@Model.State" required>
+                            <span class="field-error">Enter the state.</span>
+                        </div>
+                        <div class="field"><label for="p-status">Status</label>
+                            <select class="select" asp-for="@Model.Status">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="field span-2"><label for="p-desc">Description <span class="text-muted">(optional)</span></label>
+                            <textarea class="textarea" asp-for="@Model.Description" placeholder="Nearby landmarks, house rules or anything tenants should know"></textarea></div>
                     </div>
                     <div class="wizard-foot" style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
                         <a class="btn btn-light" href="properties.html">Cancel</a>
@@ -84,3 +100,8 @@
     </div>
     
 </div>
+
+@if (ViewBag.Id > 0)
+{
+    <div class="toast-stack" aria-live="polite"><div class="toast">Property added!</div></div>
+}

@@ -57,10 +57,13 @@ namespace Rent.API.Extensions
 
                         flatResponse.Rooms.Add(roomResponse);
                     }
+
                     floorResponse.Flats.Add(flatResponse);
                 }
+
                 result.Floors.Add(floorResponse);
             }
+
             return result;
         }
     }

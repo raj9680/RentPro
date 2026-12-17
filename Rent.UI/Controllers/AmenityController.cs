@@ -29,7 +29,7 @@ namespace Rent.UI.Controllers
 
 
         [Authorize(Roles ="Owner")]
-        [HttpPost("{amenityId:int}/{floorId:int}")]
+        [HttpDelete("{amenityId:int}/{floorId:int}")]
         public async Task<JsonResult> RemoveAmenity(int amenityId, int floorId)
         {
             if (floorId <= 0 || amenityId <= 0)

@@ -9,6 +9,8 @@ namespace Rent.Application.Interfaces.IRepository
 
         Task<(Property property, List<RentalPriceHistory> rentalPriceHistory)>? SinglePropertyHierarchyAsync(int id, int page, int pageSize);
 
+        Task<Property> AddProperty(Property property);
+
         Task<int> AddFloorAsync(int id, Floor floor);
 
         Task<FloorAddResponse> ListFloorHierarchyResponse(int propId, int floorId);

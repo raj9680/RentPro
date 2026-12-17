@@ -45,7 +45,7 @@
     "ContainingType": "Rent.API.Controllers.AmenityController",
     "Method": "RemoveAmenity",
     "RelativePath": "api/Amenity/RemoveAmenity/{amenityId}/{floorId}",
-    "HttpMethod": "POST",
+    "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -156,6 +156,32 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Rent.API.Controllers.OwnerController",
+    "Method": "AddProperty",
+    "RelativePath": "api/Owner/AddProperty",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "property",
+        "Type": "Rent.Contracts.DTOs.Owner.PropertyAddRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Rent.API.Common.ApiResponse\u00601[[Rent.Contracts.DTOs.Owner.PropertyAddResponse, Rent.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "Rent.API.Controllers.OwnerController",
