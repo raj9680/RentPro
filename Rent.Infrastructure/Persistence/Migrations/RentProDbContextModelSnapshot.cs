@@ -162,6 +162,42 @@ namespace Rent.Infrastructure.Persistence.Migrations
                     b.ToTable("FloorAmenities");
                 });
 
+            modelBuilder.Entity("Rent.Domain.Entities.InvoiceHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("InvoiceName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Paid")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("PeriodEnd")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("PeriodStart")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PriceHistoryId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PriceHistoryId");
+
+                    b.ToTable("InvoiceHistory");
+                });
+
             modelBuilder.Entity("Rent.Domain.Entities.Occupancy", b =>
                 {
                     b.Property<int>("Id")
@@ -234,46 +270,7 @@ namespace Rent.Infrastructure.Persistence.Migrations
                     b.ToTable("Payments");
                 });
 
-            modelBuilder.Entity("Rent.Domain.Entities.Property", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 600001L);
-
-                    b.Property<string>("Address")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("OwnerId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("PinCode")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("State")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("OwnerId");
-
-                    b.ToTable("Properties");
-                });
-
-            modelBuilder.Entity("Rent.Domain.Entities.RentalPriceHistory", b =>
+            modelBuilder.Entity("Rent.Domain.Entities.PriceHistory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -311,7 +308,46 @@ namespace Rent.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("RenterId");
 
-                    b.ToTable("RentalPriceHistory");
+                    b.ToTable("PriceHistory");
+                });
+
+            modelBuilder.Entity("Rent.Domain.Entities.Property", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 600001L);
+
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OwnerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PinCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("State")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("Properties");
                 });
 
             modelBuilder.Entity("Rent.Domain.Entities.Room", b =>
@@ -506,6 +542,17 @@ namespace Rent.Infrastructure.Persistence.Migrations
                     b.Navigation("Floor");
                 });
 
+            modelBuilder.Entity("Rent.Domain.Entities.InvoiceHistory", b =>
+                {
+                    b.HasOne("Rent.Domain.Entities.PriceHistory", "PriceHistory")
+                        .WithMany("InvoiceHistories")
+                        .HasForeignKey("PriceHistoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PriceHistory");
+                });
+
             modelBuilder.Entity("Rent.Domain.Entities.Occupancy", b =>
                 {
                     b.HasOne("Rent.Domain.Entities.Bed", "Bed")
@@ -556,6 +603,17 @@ namespace Rent.Infrastructure.Persistence.Migrations
                     b.Navigation("Bill");
                 });
 
+            modelBuilder.Entity("Rent.Domain.Entities.PriceHistory", b =>
+                {
+                    b.HasOne("Rent.Domain.Entities.User", "User")
+                        .WithMany("Renter")
+                        .HasForeignKey("RenterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Rent.Domain.Entities.Property", b =>
                 {
                     b.HasOne("Rent.Domain.Entities.User", "Owner")
@@ -565,17 +623,6 @@ namespace Rent.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Owner");
-                });
-
-            modelBuilder.Entity("Rent.Domain.Entities.RentalPriceHistory", b =>
-                {
-                    b.HasOne("Rent.Domain.Entities.User", "User")
-                        .WithMany("Renter")
-                        .HasForeignKey("RenterId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Rent.Domain.Entities.Room", b =>
@@ -651,6 +698,11 @@ namespace Rent.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Rent.Domain.Entities.Occupancy", b =>
                 {
                     b.Navigation("Bills");
+                });
+
+            modelBuilder.Entity("Rent.Domain.Entities.PriceHistory", b =>
+                {
+                    b.Navigation("InvoiceHistories");
                 });
 
             modelBuilder.Entity("Rent.Domain.Entities.Property", b =>

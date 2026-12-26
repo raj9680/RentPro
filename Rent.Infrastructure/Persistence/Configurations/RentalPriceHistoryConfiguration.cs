@@ -7,11 +7,11 @@ namespace Rent.Infrastructure.Persistence.Configurations
     {
         public static void Configure(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<RentalPriceHistory>()
+            modelBuilder.Entity<PriceHistory>()
                 .Property(x => x.RentalPrice)
                 .HasPrecision(18, 2);
 
-            modelBuilder.Entity<RentalPriceHistory>()
+            modelBuilder.Entity<PriceHistory>()
                 .Property(x => x.AgreedRent)
                 .HasPrecision(18, 2);
         }

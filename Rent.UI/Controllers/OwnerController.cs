@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services;
 using Rent.UI.Services.Api;
@@ -37,15 +38,13 @@ namespace Rent.UI.Controllers
         }
 
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> Property(int id)
+        private async Task<SinglePropertyViewModel?> GetPropertyDataAsync(int id)
         {
             ApiResult<PropertyHierarchyResponse> result = await _ownerService.GetPropertyHierarchyAsync(id);
-
-            if(!result.Success || result.Data == null)
+            if (!result.Success || result.Data == null)
             {
                 TempData["Error"] = result.Message;
-                return RedirectToAction("Properties");
+                return null;
             }
 
             var data = new SinglePropertyViewModel
@@ -54,6 +53,16 @@ namespace Rent.UI.Controllers
                 ListFloors = result.Data.Floors,
                 AddFloor = new FloorAddRequest()
             };
+
+            return data;
+        }
+
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Property(int id)
+        {
+            var data = await GetPropertyDataAsync(id);
+            if (data == null) return RedirectToAction("Properties");
 
             return View(data);
         }
@@ -64,6 +73,7 @@ namespace Rent.UI.Controllers
         {
             return View();
         }
+
 
         [HttpPost]
         public async Task<IActionResult> AddProperty(PropertyAddRequest model)
@@ -85,7 +95,33 @@ namespace Rent.UI.Controllers
         [HttpGet]
         public async Task<IActionResult> SpaceStatus()
         {
-            return View();
+            PropertySummaryResponse res = await _ownerService.ListPropertiesAsync(1);
+
+            List<SelectListItem> propertyItems = res.Items.Select((p, index) => new SelectListItem
+            {
+                Text = p.Name,
+                Value = p.Id.ToString(),
+                Selected = index == 0
+            }).ToList();
+
+            return View(propertyItems);
+        }
+
+
+
+        [HttpGet("{id}")]
+        public async Task<PropertyHierarchyResponse> PropertyData(int id)
+        {
+            var data = await GetPropertyDataAsync(id);
+            if (data == null) return new PropertyHierarchyResponse();
+
+            return new PropertyHierarchyResponse
+            {
+                Id = data.Property.Id,
+                Name = data.Property.Name,
+                Address = data.Property.Address,
+                Floors = data.ListFloors
+            };
         }
 
 
@@ -165,6 +201,23 @@ namespace Rent.UI.Controllers
             }
 
             return new JsonResult(result);
+        }
+
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> Tenancies()
+        {
+            var data = await _ownerService.AllTenants();
+            return View(data.Data);
+        }
+
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> TenancyDetail(int id)
+        {
+            var data = await _ownerService.TenantDetail(id);
+            return View(data.Data);
         }
     }
 }

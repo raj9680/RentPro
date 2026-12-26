@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Rent.Domain.Entities
 {
-    public class RentalPriceHistory
+    public class PriceHistory
     {
         public int Id { get; set; }
         public SpaceType Type { get; set; }
@@ -19,5 +19,9 @@ namespace Rent.Domain.Entities
         public DateTime? RentedOn { get; set; }
         public DateTime? ApplicableOn { get; set; }
         public DateTime? ExitedOn { get; set; }
+
+        // NVP
+        [InverseProperty(nameof(InvoiceHistory.PriceHistory))]
+        public ICollection<InvoiceHistory>? InvoiceHistories { get; set; }
     }
 }

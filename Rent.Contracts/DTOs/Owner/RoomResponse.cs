@@ -7,7 +7,7 @@
         public string? Type { get; set; } = "Room";
         public int Capacity { get; set; }
         public decimal MonthlyRent { get; set; }
-        public string? Status { get; set; }
+        public bool? Status { get; set; }
 
         public List<BedResponse>? Beds { get; set; } = [];
     }

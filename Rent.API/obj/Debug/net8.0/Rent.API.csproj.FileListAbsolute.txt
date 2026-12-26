@@ -315,6 +315,7 @@ C:\Users\raj.kumar\Desktop\RentPro\Rent.API\obj\Debug\net8.0\refint\Rent.API.dll
 C:\Users\raj.kumar\Desktop\RentPro\Rent.API\obj\Debug\net8.0\Rent.API.pdb
 C:\Users\raj.kumar\Desktop\RentPro\Rent.API\obj\Debug\net8.0\Rent.API.genruntimeconfig.cache
 C:\Users\raj.kumar\Desktop\RentPro\Rent.API\obj\Debug\net8.0\ref\Rent.API.dll
+C:\Users\13236K\Desktop\RentPro\Rent.API\obj\Debug\net8.0\Rent.API.csproj.AssemblyReference.cache
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\appsettings.json
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\Rent.API.staticwebassets.runtime.json
@@ -452,7 +453,6 @@ C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\Rent.Application.pdb
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\Rent.Infrastructure.pdb
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\Rent.Contracts.pdb
 C:\Users\13236K\Desktop\RentPro\Rent.API\bin\Debug\net8.0\Rent.Domain.pdb
-C:\Users\13236K\Desktop\RentPro\Rent.API\obj\Debug\net8.0\Rent.API.csproj.AssemblyReference.cache
 C:\Users\13236K\Desktop\RentPro\Rent.API\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
 C:\Users\13236K\Desktop\RentPro\Rent.API\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
 C:\Users\13236K\Desktop\RentPro\Rent.API\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js

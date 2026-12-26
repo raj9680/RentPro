@@ -10,6 +10,10 @@ namespace Rent.Application.Interfaces.IService
 
         Task<PropertyAddResponse> AddPropertyAsync(PropertyAddRequest model);
 
+        Task<List<TenantsResponse>> TenantsAsync();
+
+        Task<TenancyDetailResponse> TenantDetails(int id);
+
         Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model);
 
         Task<FlatAddResponse> AddFlatAsync(int floorId, FlatAddRequest model);

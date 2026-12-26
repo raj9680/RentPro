@@ -66,6 +66,7 @@ wwwroot\assets\icons\svg\zap.svg
 wwwroot\assets\js\common\ajax.js
 wwwroot\assets\js\common\app.js
 wwwroot\assets\js\common\charts.js
+wwwroot\assets\js\custom\property-space-status.js
 wwwroot\assets\js\custom\property.js
 wwwroot\assets\js\pages\account.js
 wwwroot\assets\js\pages\admin-owners.js

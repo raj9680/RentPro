@@ -41,6 +41,9 @@ namespace Rent.Application.Services
                 .SelectMany(f => f.Rooms)
                 .SelectMany(r => r.Beds);
 
+            var flats = data.Floors.Where(f => f.PropId == id)
+                .SelectMany(f => f.Flats);
+
             int capacity = beds.Count();
 
             //PropertyHierarchyResponse result = PropertyHierarchyResponseExtention.ToPropertyHierarchy(data);
@@ -88,7 +91,7 @@ namespace Rent.Application.Services
                             .Count(),
 
                         MonthlyRent = 2000,
-                        Status = "Inactive",
+                        Status = "Active",
 
                         Rooms = fl.Rooms.Select(r => new RoomResponse
                         {
@@ -98,7 +101,7 @@ namespace Rent.Application.Services
                             Capacity = r.Beds.Count(),
 
                             MonthlyRent = 5000,
-                            Status = "Vacant",
+                            Status = rentalHistory.Any(x => x.ExitedOn == null && r.Beds.Any(b => b.Id == x.SpaceId)),
 
                             Beds = r.Beds.Select(b => new BedResponse
                             {
@@ -107,9 +110,10 @@ namespace Rent.Application.Services
                                 Type = "Bed",
                                 Capacity = 1,
                                 RegularRent = b.RegularRent,
-                                Rented = false,
+                                Rented = rentalHistory.Any(x => x.SpaceId == b.Id),
                                 RentedDate = DateTime.Now,
                                 Status = "Active"
+
                             }).ToList()
 
                         }).ToList()
@@ -125,8 +129,7 @@ namespace Rent.Application.Services
         }
 
 
-        public async Task<PropertyAddResponse> AddPropertyAsync(
-            PropertyAddRequest model)
+        public async Task<PropertyAddResponse> AddPropertyAsync(PropertyAddRequest model)
         {
             Property property = PropertyAddExtension.ToProperty(model);
 
@@ -138,8 +141,6 @@ namespace Rent.Application.Services
                 Name = property.Name
             };
         }
-
-
 
         public async Task<FloorAddResponse> AddFloorAsync(int propId, FloorAddRequest model)
         {
@@ -209,6 +210,20 @@ namespace Rent.Application.Services
                 return new BedAddResponse();
 
             return await _ownerRepository.BedAddResponseAsync(roomId, result);
+        }
+
+        public async Task<List<TenantsResponse>> TenantsAsync()
+        {
+            var data = await _ownerRepository.ListAllTenantsAsync();
+
+            return data;
+        }
+
+        public async Task<TenancyDetailResponse> TenantDetails(int id)
+        {
+            var data = await _ownerRepository.TenantsDetailsAsync(id);
+
+            return data;
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Rent.API.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Owner")]
-        public async Task<ActionResult> Property(string? propType, int page = 1, int pageSize = 4)
+        public async Task<ActionResult> Property(string? propType, int page = 1, [FromQuery] int pageSize = 4)
         {
             Claim? idClaim = User.FindFirst(ClaimTypes.NameIdentifier);
 
@@ -71,7 +71,37 @@ namespace Rent.API.Controllers
         }
 
 
-        [Authorize]
+        [HttpGet]
+        [Authorize(Roles ="Owner")]
+        public async Task<ActionResult> AllTenants()
+        {
+            var data = await _ownerService.TenantsAsync();
+
+            return Ok(new ApiResponse<List<TenantsResponse>>
+            {
+                Success = true,
+                Data = data,
+                Message = "",
+                Errors = []
+            });
+        }
+
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult> TenantDetail(int id)
+        {
+            var data = await _ownerService.TenantDetails(id);
+            return Ok(new ApiResponse<TenancyDetailResponse>
+            {
+                Success = true,
+                Data = data,
+                Message = "NA",
+                Errors = []
+            });
+        }
+
+
+        [Authorize(Roles = "Owner")]
         [HttpPost]
         public async Task<ActionResult<ApiResponse<PropertyAddResponse>>> AddProperty(PropertyAddRequest property)
         {

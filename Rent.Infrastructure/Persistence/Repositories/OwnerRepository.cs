@@ -45,7 +45,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
                     .SelectMany(b => b.Beds)
                     .Count(),
 
-                    Occupied = _dbContext.RentalPriceHistory
+                    Occupied = _dbContext.PriceHistory
                     .Where(x => x.Type == SpaceType.Bed && x.ExitedOn == null && _dbContext.Beds
                     .Any(b => b.Id == x.SpaceId && b.Room.Flat.Floor.PropId == p.Id))
                     .Select(x => x.SpaceId)
@@ -60,7 +60,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
         }
 
 
-        public async Task<(Property property, List<RentalPriceHistory> rentalPriceHistory)> SinglePropertyHierarchyAsync(int id, int page, int pageSize)
+        public async Task<(Property property, List<PriceHistory> rentalPriceHistory)> SinglePropertyHierarchyAsync(int id, int page, int pageSize)
         {
             var properties= await _dbContext.Properties
                 .AsNoTracking()
@@ -79,7 +79,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
                                 .ThenInclude(b => b.Beds)
                 .FirstOrDefaultAsync();
 
-            var rentalHistory = await _dbContext.RentalPriceHistory
+            var rentalHistory = await _dbContext.PriceHistory
                 .Where(x => x.Type == SpaceType.Bed && x.ExitedOn == null
                     && _dbContext.Beds.Any(b => b.Id == x.SpaceId && b.Room.Flat.Floor.PropId == id))
                 .ToListAsync();
@@ -275,6 +275,128 @@ namespace Rent.Infrastructure.Persistence.Repositories
             await _dbContext.SaveChangesAsync();
 
             return property;
+        }
+
+        public async Task<List<TenantsResponse>> ListAllTenantsAsync()
+        {
+            var data = await _dbContext.PriceHistory.Select(p => new TenantsResponse
+            {
+                Id = p.Id,
+                Name = _dbContext.UserIdentifications.Where(u => u.UserId == p.RenterId).Select(u => u.FullName).FirstOrDefault(),
+
+                PropertyName = _dbContext.Properties
+                                .Where(pp => pp.Floors
+                                    .Any(fl => fl.Flats
+                                        .Any(f => f.Rooms
+                                            .Any(r => r.Beds
+                                                .Any(b => b.Id == p.SpaceId)))))
+                                .Select(pp => pp.Name)
+                                .FirstOrDefault(),
+
+               RentedAs = p.Type.ToString(),
+               MoveIn = p.RentedOn,
+               ExitedOn = p.ExitedOn.ToString(),
+               PeopleStaying = 0,
+               Status = "",
+               PaymentMade = ""
+            }).ToListAsync();
+
+            return data;
+        }
+
+        public async Task<TenancyDetailResponse?> TenantsDetailsAsync(int id)
+        {
+            var tenancy = await _dbContext.PriceHistory
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (tenancy == null) return null;
+
+            var renter = await _dbContext.UserIdentifications
+                .AsNoTracking()
+                .Where(u => u.UserId == tenancy.RenterId)
+                .Select(u => new { u.FullName, u.PhoneNumber })
+                .FirstOrDefaultAsync();
+
+            var email = await _dbContext.Users
+                .AsNoTracking()
+                .Where(u => u.Id == tenancy.RenterId)
+                .Select(u => u.Email)
+                .FirstOrDefaultAsync();
+
+            var bed = await _dbContext.Beds
+                .AsNoTracking()
+                .Where(b => b.Id == tenancy.SpaceId)
+                .Select(b => new
+                {
+                    BedName = b.Name,
+                    RoomName = b.Room!.Name,
+                    FlatName = b.Room.Flat!.Name,
+                    FloorName = b.Room.Flat.Floor!.Name,
+                    PropertyName = b.Room.Flat.Floor.Property!.Name,
+                    Address = b.Room.Flat.Floor.Property.Address
+                })
+                .FirstOrDefaultAsync();
+
+            var people = await _dbContext.PriceHistory
+                .AsNoTracking()
+                .Where(h => h.SpaceId == tenancy.SpaceId)
+                .Select(h => new PeopleStaying
+                {
+                    Name = _dbContext.UserIdentifications.Where(u => u.UserId == h.RenterId).Select(u => u.FullName).FirstOrDefault() ?? "",
+                    Phone = _dbContext.UserIdentifications.Where(u => u.UserId == h.RenterId).Select(u => u.PhoneNumber).FirstOrDefault() ?? "",
+                    Relation = h.RenterId == tenancy.RenterId ? "Self" : "Co-tenant",
+                    Role = h.RenterId == tenancy.RenterId ? "Primary Tenant" : "Tenant"
+                })
+                .ToListAsync();
+
+            var invoiceHistory = await _dbContext.InvoiceHistory.AsNoTracking().Where(i => i.PriceHistoryId == tenancy.Id).Select(ii => new InvoiceHistory
+            {
+                InvoiceName = ii.InvoiceName,
+                PeriodStart = ii.PeriodStart,
+                PeriodEnd = ii.PeriodEnd,
+                Amount = ii.Amount,
+                Paid = ii.Paid,
+                Status = ii.Status
+            }).ToListAsync();
+
+            return new TenancyDetailResponse
+            {
+                RentorName = renter?.FullName ?? "",
+                RentorPhone = renter?.PhoneNumber ?? "",
+                RentorEmail = email ?? "",
+                MoveIn = tenancy.RentedOn,
+
+                SpaceName = bed == null ? null : new SpaceName
+                {
+                    PropertyName = bed.PropertyName,
+                    FloorName = bed.FloorName,
+                    FlatName = bed.FlatName,
+                    RoomName = bed.RoomName,
+                    BedName = bed.BedName
+                },
+
+                Overview = new Overview
+                {
+                    Space = bed?.BedName ?? "",
+                    Location = bed?.Address ?? "",
+                    BillsDueOn = null,
+                    MonthlyRent = tenancy.RentalPrice.ToString(),
+                    Notice = "NA",
+                    PeopleStaying = people,
+                    SecurityDeposit = "NA"
+                },
+
+                Bills = invoiceHistory.Select(b => new Bills
+                {
+                    InvoiceName = b.InvoiceName,
+                    Period = b.PeriodStart.ToString() + " " + b.PeriodEnd.ToString(),
+                    DueDate = DateOnly.MinValue,
+                    Amount = b.Amount,
+                    Paid = b.Paid,
+                    Status = b.Status
+                }).ToList()
+            };
         }
     }
 }

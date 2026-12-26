@@ -42,7 +42,7 @@ namespace Rent.API.Extensions
                         roomResponse.Type = "Room";
                         roomResponse.Capacity = 2;
                         roomResponse.MonthlyRent = 4400;
-                        roomResponse.Status = "Active";
+                        //roomResponse.Status = "Active";
 
                         foreach (Bed bed in room.Beds.OrderBy(f => f.Id))
                         {

@@ -1,6 +1,7 @@
 ﻿using Rent.Contracts.DTOs.Owner;
 using Rent.UI.Services.Api;
 using System.Net;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 
@@ -146,7 +147,6 @@ namespace Rent.UI.Services
             return result;
         }
 
-
         public async Task<ApiResult<PropertyAddResponse>> AddProperty(PropertyAddRequest property)
         {
             try
@@ -218,7 +218,6 @@ namespace Rent.UI.Services
                 };
             }
         } 
-
 
         public async Task<ApiResult<FloorAddResponse>> AddFloorResponseAsync(int propId, FloorAddRequest model)
         {
@@ -345,7 +344,6 @@ namespace Rent.UI.Services
             return result;
         }
 
-
         public async Task<ApiResult<RoomAddResponse>> AddRoomAsync(int flatId, RoomAddRequest model)
         {
             try
@@ -415,7 +413,6 @@ namespace Rent.UI.Services
                 };
             }
         }
-
 
         public async Task<ApiResult<BedAddResponse>> AddBedAsync(int roomId, BedAddRequest model)
         {
@@ -487,5 +484,133 @@ namespace Rent.UI.Services
             }
         }
 
+        public async Task<ApiResult<List<TenantsResponse>>> AllTenants()
+        {
+            try
+            {
+                HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+                using HttpResponseMessage response = await httpClient.GetAsync($"api/owner/AllTenants");
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(responseJson))
+                {
+                    return new ApiResult<List<TenantsResponse>>
+                    {
+                        Success = false,
+                        Message = "Empty response"
+                    };
+                }
+
+                    ApiResponse<List<TenantsResponse>>? body =
+                        JsonSerializer.Deserialize<ApiResponse<List<TenantsResponse>>>(responseJson, _jsonOptions);
+
+                    return new ApiResult<List<TenantsResponse>>
+                    {
+                        Success = response.IsSuccessStatusCode && (body?.Success ?? false),
+                        Data = body?.Data,
+                        Message = body?.Message,
+                        Errors = body?.Errors
+                    };
+            }
+
+            catch (HttpRequestException)
+            {
+                return new ApiResult<List<TenantsResponse>>
+                {
+                    Success = false,
+                    Message = "Api not reachable"
+                };
+            }
+
+            catch (TaskCanceledException)
+            {
+                return new ApiResult<List<TenantsResponse>>
+                {
+                    Success = false,
+                    Message = "Api timed out"
+                };
+            }
+
+            catch (JsonException)
+            {
+                return new ApiResult<List<TenantsResponse>>
+                {
+                    Success = false,
+                    Message = "Invalid Json"
+                };
+            }
+
+            catch (Exception)
+            {
+                return new ApiResult<List<TenantsResponse>>
+                {
+                    Success = false,
+                    Message = "Unexpected error"
+                };
+            }
+        }
+
+        public async Task<ApiResult<TenancyDetailResponse>> TenantDetail(int id)
+        {
+            try
+            {
+                HttpClient httpClient = _httpClientFactory.CreateClient("RentApi");
+
+                using HttpResponseMessage response = await httpClient.GetAsync($"api/owner/TenantDetail/{id}");
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(responseJson))
+                {
+                    return new ApiResult<TenancyDetailResponse>
+                    {
+                        Success = false,
+                        Message = "Empty response"
+                    };
+                }
+
+                ApiResponse<TenancyDetailResponse>? body = JsonSerializer.Deserialize<ApiResponse<TenancyDetailResponse>>(responseJson, _jsonOptions);
+
+                return new ApiResult<TenancyDetailResponse>
+                {
+                    Success = response.IsSuccessStatusCode && (body?.Success ?? false),
+                    Data = body?.Data,
+                    Message = body?.Message,
+                    Errors = body?.Errors
+                };
+            }
+            catch (HttpRequestException)
+            {
+                return new ApiResult<TenancyDetailResponse>
+                {
+                    Success = false,
+                    Message = "Api not reachable"
+                };
+            }
+            catch (TaskCanceledException)
+            {
+                return new ApiResult<TenancyDetailResponse>
+                {
+                    Success = false,
+                    Message = "Api timed out"
+                };
+            }
+            catch (JsonException)
+            {
+                return new ApiResult<TenancyDetailResponse>
+                {
+                    Success = false,
+                    Message = "Invalid Json"
+                };
+            }
+            catch(Exception)
+            {
+                return new ApiResult<TenancyDetailResponse>
+                {
+                    Success = false,
+                    Message = "Unexpected Error"
+                };
+            }
+        }
     }
 }

@@ -1,0 +1,86 @@
+﻿@model List<TenantsResponse>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="app">
+
+    @* Partial Sidebar *@
+    <partial name="_SidebarPartial" />
+
+    <div class="main">
+
+        <header class="topbar">
+            <button type="button" class="menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+            <label class="command-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><span class="sr-only">Search</span><input type="search" placeholder="Search tenants, spaces or bills"></label>
+            <div class="topbar-right">
+                <div class="dropdown">
+                    <button type="button" class="icon-btn" data-dropdown aria-label="Notifications" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg><span class="dot"></span></button>
+                    <div class="dropdown-menu" style="min-width:320px">
+                        <div class="dropdown-head"><strong>Notifications</strong><span>3 unread</span></div>
+                        <a class="notice-item" href="#"><span class="notice-icon pill-red"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" /><path d="M12 10v5M12 18v.01" /></svg></span><span>Sahil Gupta's October bill is overdue (₹8,000).<time>2 hours ago</time></span></a><a class="notice-item" href="#"><span class="notice-icon pill-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5" /><path d="M5.5 5h13l2.5 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z" /></svg></span><span>New inquiry for Room 201 from Priya Nair.<time>Yesterday</time></span></a><a class="notice-item" href="#"><span class="notice-icon pill-orange"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><span>Arjun Nair moves out on 2 Dec 2026.<time>2 days ago</time></span></a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button type="button" class="user-btn" data-dropdown aria-expanded="false" aria-label="Account menu">
+                        <span class="user-name">Rajesh Mehta</span><span class="avatar avatar-lg av-5" aria-hidden="true">RM</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-head"><strong>Rajesh Mehta</strong><span>rajesh.mehta@example.com (Owner)</span></div>
+                        <a class="dropdown-item" href="../owner/account.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" /></svg>Account settings</a>
+                        <a class="dropdown-item" href="../auth/change-password.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3" /></svg>Change password</a>
+                        <a class="dropdown-item danger" href="../auth/logged-out.html" data-confirm="Log out of StayNest?" data-confirm-message="You will need to log in again to continue." data-confirm-text="Log out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" /><path d="m10 17 5-5-5-5" /><path d="M15 12H4" /></svg>Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="content" id="main">
+
+            <div class="page-head">
+                <div><h1>Tenants</h1><p>Everyone staying, on notice or moved out across your properties.</p></div>
+                <div class="page-actions"><a class="btn btn-primary" href="move-in.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" /><path d="M2 21c.8-4 4-6 8-6 1.5 0 2.9.3 4 .8M18 14v6M15 17h6" /></svg>Move in a tenant</a></div>
+            </div>
+            <section class="card card-flush">
+                <div class="card-head">
+                    <div class="toolbar">
+                        <label class="search-sm"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><span class="sr-only">Search tenants</span><input type="search" placeholder="Search by name or phone" data-table-search="#tenants-table"></label>
+                        <select class="select" aria-label="Property"><option>All properties</option><option>Sunrise Residency</option><option>Green Valley PG</option></select>
+                        <select class="select" aria-label="Status"><option>All statuses</option><option>Active</option><option>On notice</option><option>Ended</option></select>
+                        <select class="select" aria-label="Dues"><option>Any dues</option><option>Has unpaid dues</option><option>No dues</option></select>
+                    </div>
+                    <span class="pager-info">14 tenancies</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="table" id="tenants-table">
+                        <thead><tr><th scope="col"><button type="button" class="th-sort">Tenant<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th scope="col"><button type="button" class="th-sort">Property<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th scope="col"><button type="button" class="th-sort">Space<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th scope="col"><button type="button" class="th-sort">Rented as<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th class="num" scope="col"><button type="button" class="th-sort">People<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th scope="col"><button type="button" class="th-sort">Moved in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th scope="col"><button type="button" class="th-sort">Status<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th class="num" scope="col"><button type="button" class="th-sort">Unpaid<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></th><th class="actions" scope="col"></th></tr></thead>
+                        <tbody>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <td><a class="cell-user" href="tenancy-detail.html"><span class="avatar av-4" aria-hidden="true">AJ</span><span>@item.Name<span class="cell-sub">98110 23456</span></span></a></td>
+                                    <td>@item.PropertyName</td>
+                                    <td><a class="link-muted" href="space-status.html">Bed A1, Room A, Flat 101</a></td>
+                                    <td>@item.RentedAs</td>
+                                    <td class="num">1</td>
+                                    <td>@item.MoveIn?.ToString("dd MMM yyyy")</td>
+                                    @if (DateTime.TryParse(item.ExitedOn, out var exited) && exited <= DateTime.Now)
+                                    {
+                                        <td><span class="pill pill-red">Exited</span></td>
+                                    }
+                                    else
+                                    {
+                                        <td><span class="pill pill-green">Active</span></td>
+                                    }
+                                    <td class="num text-red fw-600">₹8,000</td>
+                                    <td class="actions"><a class="btn btn-sm btn-soft" asp-controller="Owner" asp-action="TenancyDetail" asp-route-id="@item.Id">View</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-foot"><span class="pager-info">Showing 1 to 10 of 14 tenancies</span><nav class="pager" aria-label="Pagination"><a href="#" aria-label="Previous page" class="disabled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a><span class="current" aria-current="page">1</span><a href="#">2</a><a href="#" aria-label="Next page" class=""><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></nav></div>
+            </section>
+
+        </main>
+    </div>
+</div>

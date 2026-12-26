@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Rent.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa63cbbef8de5ffafcf9f579587af1b8f65e3546")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fccbd063a0916f62f462a841e823a19e1827fe1d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Rent.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Rent.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

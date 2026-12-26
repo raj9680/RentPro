@@ -1,4 +1,8 @@
-﻿<aside class="sidebar" aria-label="Main navigation">
+﻿@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<aside class="sidebar" aria-label="Main navigation">
     <button type="button" class="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <use href='@Url.Icon("chevron-left")'></use>
@@ -37,7 +41,7 @@
 
                 <div class="subnav">
                     @* Active Nav *@
-                    <a class="subnav-link active"
+                    <a class="subnav-link @(action == "Properties" ? "active" : "")"
                        asp-controller="Owner"
                        asp-action="Properties"
                        aria-current="page">
@@ -47,13 +51,13 @@
                         </svg>
                     </a>
 
-                    <a class="subnav-link" 
+                    <a class="subnav-link @(action == "AddProperty" ? "active" : "")"
                         asp-controller="Owner"
                         asp-action="AddProperty">
                         <span>Add property</span>
                     </a>
 
-                    <a class="subnav-link" 
+                    <a class="subnav-link @(action == "SpaceStatus" ? "active" : "")"
                         asp-controller="Owner"
                         asp-action="SpaceStatus">
                         <span>Space status</span>
@@ -75,9 +79,9 @@
                 </button>
 
                 <div class="subnav">
-                    <a class="subnav-link" 
+                    <a class="subnav-link @(action == "Tenancies" ? "active" : "")"
                         asp-controller="Owner"
-                        asp-action="AllTenants">
+                        asp-action="Tenancies">
                         <span>All tenants</span>
                     </a>
 

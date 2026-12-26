@@ -38,7 +38,7 @@ namespace Rent.Domain.Entities
 
 
         // NVP
-        [InverseProperty(nameof(RentalPriceHistory.User))]
-        public ICollection<RentalPriceHistory> Renter { get; set; } = new List<RentalPriceHistory>();
+        [InverseProperty(nameof(PriceHistory.User))]
+        public ICollection<PriceHistory> Renter { get; set; } = new List<PriceHistory>();
     }
 }
