@@ -1,6 +1,9 @@
 ﻿@model TenancyDetailResponse
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string fromDate = Model.Overview.PaymentPeriod.StartDate.ToString("yyyy-MM-dd");
+    string toDate = Model.Overview.PaymentPeriod.EndDate.ToString("yyyy-MM-dd");
 }
 
 <div class="app">
@@ -68,7 +71,7 @@
                         <dt>Location</dt>
                         <dd>@Model.SpaceName.RoomName, @Model.SpaceName.FlatName, @Model.SpaceName.FloorName, @Model.SpaceName.PropertyName </dd>
                         <dt>Monthly rent</dt>
-                        <dd>@Model.Overview.MonthlyRent</dd>
+                        <dd>₹@Model.Overview.MonthlyRent?.ToString("0")</dd>
                         <dt>Security deposit</dt>
                         <dd>@Model.Overview.SecurityDeposit received on 16 Oct 2026</dd>
                         <dt>Notice</dt>
@@ -121,15 +124,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                    @foreach(var bill in Model.Bills)
+                                    @foreach(var bill in Model.Bills!)
                                     {
                                     <tr>
                                         <td>@bill.InvoiceName</td>
                                         <td>@bill.Period</td>
-                                        <td>@bill.DueDate</td>
-                                        <td class="num">₹@bill.Amount</td>
-                                        <td class="num">₹@bill.Paid</td>
-                                        <td><span class="pill pill-blue">Unpaid</span></td>
+                                        <td>@bill.DueDate.ToString("dd MMM yyyy")</td>
+                                        <td class="num">₹@bill.Amount?.ToString("0")</td>
+                                        <td class="num">₹@bill.Paid?.ToString("0")</td>
+                                            @if(bill.Paid == 0)
+                                            {
+                                            <td><span class="pill pill-red">Unpaid</span></td>
+                                            } else
+                                                    {
+                                            <td><span class="pill pill-green">Paid</span></td>
+                                            }
                                     </tr>
                                     }
 
@@ -190,17 +199,63 @@
         <div class="modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title" aria-hidden="true">
             <div class="modal-dialog">
                 <form id="payment-form">
-                    <div class="modal-head"><div><h2 id="payment-title">Record payment</h2><p id="payment-sub">Bill</p></div><button type="button" class="btn-icon" data-modal-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons/icons.svg#close" /></svg></button></div>
+                    <input type="hidden" id="pay-invoice-id" name="InvoiceId">
+
+                    <div class="modal-head">
+                        <div>
+                            <h2 id="payment-title">Record payment</h2>
+                            <p id="payment-sub">Bill</p>
+                        </div>
+                        <button type="button" class="btn-icon" data-modal-close aria-label="Close">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("close")'></use></svg>
+                        </button>
+                    </div>
+
                     <div class="modal-body">
-                        <div class="alert alert-info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons/icons.svg#info" /></svg><span>Outstanding on this bill: <strong id="payment-outstanding">-</strong></span></div>
                         <div class="form-grid">
-                            <div class="field"><label for="pay-amount">Amount</label><div class="input-group"><span class="input-prefix">₹</span><input class="input" id="pay-amount" name="Amount" type="number" min="1"></div><span class="field-error" id="pay-amount-error">Enter an amount greater than 0.</span></div>
-                            <div class="field"><label for="pay-date">Paid on</label><input class="input" id="pay-date" name="PaidOn" type="date"><span class="field-error">Choose the payment date.</span></div>
-                            <div class="field"><label for="pay-mode">Payment method</label><select class="select" id="pay-mode" name="Mode"><option>UPI</option><option>Cash</option><option>Bank transfer</option></select></div>
-                            <div class="field"><label for="pay-ref">Reference <span class="text-muted">(optional)</span></label><input class="input" id="pay-ref" name="Reference" placeholder="UPI transaction ID"></div>
+
+                            <div class="field span-2">
+                                <label for="pay-amount">Amount</label>
+                                <div class="input-group">
+                                    <span class="input-prefix">₹</span>
+                                    <input class="input" id="pay-amount" name="Amount" type="text">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="pay-from">From</label>
+                                <input class="input" id="pay-from" name="PeriodStart" value="@fromDate" type="date" readonly>
+                                <span class="field-error">Choose the start date.</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="pay-to">To</label>
+                                <input class="input" id="pay-to" name="PeriodEnd" value="@toDate" type="date" readonly>
+                                <span class="field-error">Choose an end date on or after the start date.</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="pay-mode">Payment method</label>
+                                <select class="select" id="pay-mode" name="PaymentMethod">
+                                    <option value="UPI">UPI</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="BankTransfer">Bank transfer</option>
+                                    <option value="Card">Card</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="pay-ref">Reference <span class="text-muted">(optional)</span></label>
+                                <input class="input" id="pay-ref" name="Reference" placeholder="UPI transaction ID">
+                            </div>
+
                         </div>
                     </div>
-                    <div class="modal-foot"><button type="button" class="btn btn-light" data-modal-close>Cancel</button><button type="submit" class="btn btn-primary">Record payment</button></div>
+
+                    <div class="modal-foot">
+                        <button type="button" class="btn btn-light" data-modal-close>Cancel</button>
+                        <button type="submit" class="btn btn-primary">Record payment</button>
+                    </div>
                 </form>
             </div>
         </div>

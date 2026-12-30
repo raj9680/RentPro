@@ -168,7 +168,7 @@ namespace Rent.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 800001L, 2);
 
                     b.Property<decimal?>("Amount")
                         .HasColumnType("decimal(18,2)");
@@ -195,7 +195,10 @@ namespace Rent.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("PriceHistoryId");
 
-                    b.ToTable("InvoiceHistory");
+                    b.ToTable("InvoiceHistory", t =>
+                        {
+                            t.HasCheckConstraint("CK_InvoiceHistory_Period", "[PeriodEnd] >= [PeriodStart] AND DATEDIFF(day, [PeriodStart], [PeriodEnd]) <= 31");
+                        });
                 });
 
             modelBuilder.Entity("Rent.Domain.Entities.Occupancy", b =>

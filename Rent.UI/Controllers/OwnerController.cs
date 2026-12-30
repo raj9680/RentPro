@@ -219,5 +219,13 @@ namespace Rent.UI.Controllers
             var data = await _ownerService.TenantDetail(id);
             return View(data.Data);
         }
+
+
+        public async Task<IActionResult> MoveInTenant()
+        {
+            return View();
+        }
+
+
     }
 }

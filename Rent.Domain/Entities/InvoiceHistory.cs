@@ -12,8 +12,8 @@ namespace Rent.Domain.Entities
         public PriceHistory? PriceHistory { get; set; }
         
         public string? InvoiceName { get; set; }
-        public DateTime? PeriodStart { get; set; }
-        public DateTime? PeriodEnd { get; set; }
+        public DateTime PeriodStart { get; set; }
+        public DateTime PeriodEnd { get; set; }
         public decimal? Amount { get; set; }
         public decimal? Paid { get; set; }
         public bool Status { get; set; }

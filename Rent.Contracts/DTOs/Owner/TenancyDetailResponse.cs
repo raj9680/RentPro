@@ -16,11 +16,21 @@
     {
         public string? Space { get; set; }
         public string? Location { get; set; }
-        public string? MonthlyRent { get; set; }
+        public decimal? MonthlyRent { get; set; }
         public string? SecurityDeposit { get; set; }
         public string? Notice { get; set; }
+
+        public PaymentPeriod? PaymentPeriod { get; set; }
+
         public DateOnly? BillsDueOn { get; set; }
         public List<PeopleStaying>? PeopleStaying { get; set; }
+    }
+
+
+    public class PaymentPeriod
+    {
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 
     public class PeopleStaying
@@ -35,7 +45,7 @@
     {
         public string? InvoiceName { get; set; }
         public string? Period { get; set; }
-        public DateOnly? DueDate { get; set; }
+        public DateOnly DueDate { get; set; }
         public decimal? Amount { get; set; }
         public decimal? Paid { get; set; }
         public bool? Status { get; set; }

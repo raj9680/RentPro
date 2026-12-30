@@ -1,12 +1,17 @@
 ﻿@{
-    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    bool Is(params string[] names) => names.Contains(action, StringComparer.OrdinalIgnoreCase);
+
+    var propertiesOpen = Is("Properties", "AddProperty", "SpaceStatus", "PropertyDetail");
+    var tenantsOpen = Is("Tenancies", "TenancyDetail", "MoveInTenant");
+    var billingOpen = Is("BillsAndPayments");
+    var reportsOpen = Is("CollectionReports", "OccupancyReports");
 }
 
 <aside class="sidebar" aria-label="Main navigation">
     <button type="button" class="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <use href='@Url.Icon("chevron-left")'></use>
-
         </svg>
     </button>
     <a class="brand" href="/">
@@ -19,17 +24,18 @@
     <div class="sidebar-scroll">
 
         <nav class="nav">
-            <a class="nav-link" href="/">
+            <a class="nav-link @(Is("Index", "Dashboard") ? "active" : "")" href="/">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <use href='@Url.Icon("home")'></use>
                 </svg>
                 <span class="nav-text">Dashboard</span>
             </a>
 
-            <div class="nav-group open">
+            @* Properties *@
+            <div class="nav-group @(propertiesOpen ? "open" : "")">
                 <button type="button"
-                        class="nav-group-toggle has-active"
-                        aria-expanded="true">
+                        class="nav-group-toggle @(propertiesOpen ? "has-active" : "")"
+                        aria-expanded="@(propertiesOpen ? "true" : "false")">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <use href='@Url.Icon("building")'></use>
                     </svg>
@@ -40,35 +46,34 @@
                 </button>
 
                 <div class="subnav">
-                    @* Active Nav *@
-                    <a class="subnav-link @(action == "Properties" ? "active" : "")"
-                       asp-controller="Owner"
-                       asp-action="Properties"
-                       aria-current="page">
+                    <a class="subnav-link @(Is("Properties", "PropertyDetail") ? "active" : "")"
+                       asp-controller="Owner" asp-action="Properties"
+                       aria-current="@(Is("Properties", "PropertyDetail") ? "page" : "false")">
                         <span>All properties</span>
                         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                             <use href='@Url.Icon("chevron-right")'></use>
                         </svg>
                     </a>
 
-                    <a class="subnav-link @(action == "AddProperty" ? "active" : "")"
-                        asp-controller="Owner"
-                        asp-action="AddProperty">
+                    <a class="subnav-link @(Is("AddProperty") ? "active" : "")"
+                       asp-controller="Owner" asp-action="AddProperty"
+                       aria-current="@(Is("AddProperty") ? "page" : "false")">
                         <span>Add property</span>
                     </a>
 
-                    <a class="subnav-link @(action == "SpaceStatus" ? "active" : "")"
-                        asp-controller="Owner"
-                        asp-action="SpaceStatus">
+                    <a class="subnav-link @(Is("SpaceStatus") ? "active" : "")"
+                       asp-controller="Owner" asp-action="SpaceStatus"
+                       aria-current="@(Is("SpaceStatus") ? "page" : "false")">
                         <span>Space status</span>
                     </a>
                 </div>
             </div>
 
-            <div class="nav-group">
+            @* Tenants *@
+            <div class="nav-group @(tenantsOpen ? "open" : "")">
                 <button type="button"
-                        class="nav-group-toggle"
-                        aria-expanded="false">
+                        class="nav-group-toggle @(tenantsOpen ? "has-active" : "")"
+                        aria-expanded="@(tenantsOpen ? "true" : "false")">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <use href='@Url.Icon("users")'></use>
                     </svg>
@@ -79,24 +84,25 @@
                 </button>
 
                 <div class="subnav">
-                    <a class="subnav-link @(action == "Tenancies" ? "active" : "")"
-                        asp-controller="Owner"
-                        asp-action="Tenancies">
+                    <a class="subnav-link @(Is("Tenancies", "TenancyDetail") ? "active" : "")"
+                       asp-controller="Owner" asp-action="Tenancies"
+                       aria-current="@(Is("Tenancies", "TenancyDetail") ? "page" : "false")">
                         <span>All tenants</span>
                     </a>
 
-                    <a class="subnav-link" 
-                        asp-controller="Owner"
-                        asp-action="MoveInTenants">
+                    <a class="subnav-link @(Is("MoveInTenant") ? "active" : "")"
+                       asp-controller="Owner" asp-action="MoveInTenant"
+                       aria-current="@(Is("MoveInTenant") ? "page" : "false")">
                         <span>Move in a tenant</span>
                     </a>
                 </div>
             </div>
 
-            <div class="nav-group">
+            @* Billing *@
+            <div class="nav-group @(billingOpen ? "open" : "")">
                 <button type="button"
-                        class="nav-group-toggle"
-                        aria-expanded="false">
+                        class="nav-group-toggle @(billingOpen ? "has-active" : "")"
+                        aria-expanded="@(billingOpen ? "true" : "false")">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <use href='@Url.Icon("receipt")'></use>
                     </svg>
@@ -107,18 +113,17 @@
                 </button>
 
                 <div class="subnav">
-                    <a class="subnav-link"
-                        asp-controller="Owner"
-                        asp-action="BillsAndPayments">
+                    <a class="subnav-link @(Is("BillsAndPayments") ? "active" : "")"
+                       asp-controller="Owner" asp-action="BillsAndPayments"
+                       aria-current="@(Is("BillsAndPayments") ? "page" : "false")">
                         <span>Bills and payments</span>
                         <span class="count-badge orange" aria-label="1 new">1</span>
                     </a>
                 </div>
             </div>
 
-            <a class="nav-link" 
-                asp-controller="Owner"
-                asp-action="Inquiries">
+            <a class="nav-link @(Is("Inquiries") ? "active" : "")"
+               asp-controller="Owner" asp-action="Inquiries">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <use href='@Url.Icon("inbox")'></use>
                 </svg>
@@ -126,10 +131,11 @@
                 <span class="count-badge green" aria-label="2 new">2</span>
             </a>
 
-            <div class="nav-group">
+            @* Reports *@
+            <div class="nav-group @(reportsOpen ? "open" : "")">
                 <button type="button"
-                        class="nav-group-toggle"
-                        aria-expanded="false">
+                        class="nav-group-toggle @(reportsOpen ? "has-active" : "")"
+                        aria-expanded="@(reportsOpen ? "true" : "false")">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <use href='@Url.Icon("chart-pie")'></use>
                     </svg>
@@ -140,23 +146,22 @@
                 </button>
 
                 <div class="subnav">
-                    <a class="subnav-link"
-                        asp-controller="Owner"
-                        asp-action="CollectionReports">
+                    <a class="subnav-link @(Is("CollectionReports") ? "active" : "")"
+                       asp-controller="Owner" asp-action="CollectionReports"
+                       aria-current="@(Is("CollectionReports") ? "page" : "false")">
                         <span>Collections</span>
                     </a>
 
-                    <a class="subnav-link"
-                        asp-controller="Owner"
-                        asp-action="OccupancyReports">
+                    <a class="subnav-link @(Is("OccupancyReports") ? "active" : "")"
+                       asp-controller="Owner" asp-action="OccupancyReports"
+                       aria-current="@(Is("OccupancyReports") ? "page" : "false")">
                         <span>Occupancy</span>
                     </a>
                 </div>
             </div>
 
-            <a class="nav-link"
-                asp-controller="Owner"
-                asp-action="Settings">
+            <a class="nav-link @(Is("Settings") ? "active" : "")"
+               asp-controller="Owner" asp-action="Settings">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <use href='@Url.Icon("sliders")'></use>
                 </svg>
@@ -165,9 +170,7 @@
         </nav>
 
     </div>
-    <a class="sidebar-cta"
-        asp-controller="Owner"
-        asp-action="MoveInTenant">
+    <a class="sidebar-cta" asp-controller="Owner" asp-action="MoveInTenants">
         <span class="cta-plus"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href='@Url.Icon("plus")'></use></svg></span>
         <span class="cta-title">Move in a tenant</span>
         <span class="cta-sub">Allocate a vacant space</span>

@@ -49,6 +49,7 @@ namespace Rent.Infrastructure.Persistence
             BillConfiguration.Configure(modelBuilder);
             PaymentConfiguration.Configure(modelBuilder);
             RentalPriceHistoryConfiguration.Configure(modelBuilder);
+            InvoiceHistoryConfiguration.Configure(modelBuilder);
         }
     }
 }

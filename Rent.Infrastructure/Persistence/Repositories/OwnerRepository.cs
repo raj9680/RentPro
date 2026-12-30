@@ -59,7 +59,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
             return (properties, totalRecords);
         }
 
-
         public async Task<(Property property, List<PriceHistory> rentalPriceHistory)> SinglePropertyHierarchyAsync(int id, int page, int pageSize)
         {
             var properties= await _dbContext.Properties
@@ -88,7 +87,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
             return (properties, rentalHistory);
         }
 
-
         public async Task<int> AddFloorAsync(int propId, Floor request)
         {
             bool propertyExists = await _dbContext.Properties.AnyAsync(x => x.Id == propId);
@@ -102,7 +100,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
 
             return request.Id;
         }
-
 
         public async Task<FloorAddResponse>? ListFloorHierarchyResponse(int propId, int floorId)
         {
@@ -125,7 +122,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 Status = "Active"
             };
         }
-
 
         public async Task<int> AddFlatAsync(int floorId, Flat flat)
         {
@@ -153,7 +149,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
             }
         }
 
-
         public async Task<FlatAddResponse> FlatResponseAsync(int floorId, int flatId)
         {
             var data = await _dbContext.Flats.Where(fl => fl.Id == flatId && fl.FloorId == floorId).FirstOrDefaultAsync();
@@ -172,7 +167,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 Status = "Active"
             };
         }
-
 
         public async Task<int> AddRoomAsync(int flatId, Room model)
         {
@@ -197,7 +191,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
             return model.Id;
         }
 
-
         public async Task<RoomAddResponse> RoomAddResponseAsync(int flatId, int roomId)
         {
             var data = await _dbContext.Rooms.Where(r => r.Id == roomId && r.FlatId == flatId).FirstOrDefaultAsync();
@@ -219,7 +212,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
 
             return new RoomAddResponse();
         }
-
 
         public async Task<int> BedAddAsync(int roomId, Bed model)
         {
@@ -245,7 +237,6 @@ namespace Rent.Infrastructure.Persistence.Repositories
 
             return model.Id;
         }
-
 
         public async Task<BedAddResponse> BedAddResponseAsync(int roomId, int bedId)
         {
@@ -334,7 +325,8 @@ namespace Rent.Infrastructure.Persistence.Repositories
                     FlatName = b.Room.Flat!.Name,
                     FloorName = b.Room.Flat.Floor!.Name,
                     PropertyName = b.Room.Flat.Floor.Property!.Name,
-                    Address = b.Room.Flat.Floor.Property.Address
+                    Address = b.Room.Flat.Floor.Property.Address,
+                    BedPrice = b.RegularRent
                 })
                 .FirstOrDefaultAsync();
 
@@ -355,7 +347,7 @@ namespace Rent.Infrastructure.Persistence.Repositories
                 InvoiceName = ii.InvoiceName,
                 PeriodStart = ii.PeriodStart,
                 PeriodEnd = ii.PeriodEnd,
-                Amount = ii.Amount,
+                Amount = bed.BedPrice,
                 Paid = ii.Paid,
                 Status = ii.Status
             }).ToListAsync();
@@ -381,17 +373,22 @@ namespace Rent.Infrastructure.Persistence.Repositories
                     Space = bed?.BedName ?? "",
                     Location = bed?.Address ?? "",
                     BillsDueOn = null,
-                    MonthlyRent = tenancy.RentalPrice.ToString(),
+                    MonthlyRent = bed?.BedPrice,
                     Notice = "NA",
                     PeopleStaying = people,
-                    SecurityDeposit = "NA"
+                    SecurityDeposit = "NA",
+                    PaymentPeriod = invoiceHistory.Where(x => x.Paid == 0).OrderBy(x => x.PeriodStart).Select(x => new PaymentPeriod
+                    {
+                        StartDate = x.PeriodStart,
+                        EndDate = x.PeriodEnd
+                    }).FirstOrDefault()
                 },
 
                 Bills = invoiceHistory.Select(b => new Bills
                 {
                     InvoiceName = b.InvoiceName,
-                    Period = b.PeriodStart.ToString() + " " + b.PeriodEnd.ToString(),
-                    DueDate = DateOnly.MinValue,
+                    Period = b.PeriodStart.ToString("dd MMM") + " - " + b.PeriodEnd.ToString("dd MMM yyyy"),
+                    DueDate = DateOnly.FromDateTime(b.PeriodEnd.AddDays(1)),
                     Amount = b.Amount,
                     Paid = b.Paid,
                     Status = b.Status
